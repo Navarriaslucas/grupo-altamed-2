@@ -1,0 +1,10 @@
+- [x] Aplicar logo e fotos oficiais ao site.
+- [x] Atualizar a métrica para mais de 1.000 empresas.
+- [x] Renovar a aparência e tornar os diferenciais navegáveis.
+- [x] Conferir a experiência no computador e no celular.
+- [x] Animar os números de destaque (subindo) e adicionar seção Missão, Visão e Valores após eles.
+- [x] Trocar a foto da van pela nova (tratada) e atualizar o WhatsApp de São Paulo para (11) 98392-7335.
+- [x] Conferir o aviso antigo de página inicial 404 com a resposta pública e o Google Search Console.
+- [x] Corrigir a prévia genérica de compartilhamento preservando os dados próprios da página inicial.
+- [x] Indicar o sitemap existente no robots.txt, preservando as regras dos buscadores.
+- [x] Verificar as correções e atualizar os três avisos de SEO.

@@ -1,0 +1,76 @@
+/**
+ * Dados e regras puras do site que não dependem de React: domínio, unidades
+ * próprias (telefones), contadores do "Quem somos" e JSON-LD (SEO local).
+ * Sem aliases "@/" para rodar também em scripts/testar-site-forms.mjs.
+ */
+
+// Domínio oficial usado no canonical, no og:url e no JSON-LD. CONFIRME com a Altamed antes de publicar.
+export const SITE_URL = "https://grupoaltamed.com.br";
+export const INSTAGRAM_URL = "https://www.instagram.com/grupoaltamed";
+
+// Plataforma de vagas (Trabalhe Conosco). Vazio = o item mostra o aviso "ainda não está disponível".
+// Vazio = "Trabalhe Conosco" mostra o aviso "ainda não está disponível" (como estava desde 28/10).
+// Mantido travado de propósito: a plataforma ainda não está pronta. Para ligar, use "https://vagasgrupoaltamed.lovable.app".
+export const VAGAS_URL = "";
+
+// Unidades próprias: fonte única para telefones (contato, rodapé, "Quem somos" e JSON-LD)
+export const units = [
+  { city: "Campinas", display: "(19) 2515-4878", tel: "+551925154878" },
+  { city: "São Paulo", display: "(11) 98392-7335", tel: "+5511983927335" },
+  { city: "Valinhos", display: "(19) 3517-9797", tel: "+551935179797" },
+  { city: "Barra Bonita", display: "(14) 98807-4628", tel: "+5514988074628" },
+] as const;
+
+/**
+ * srcset para imagens do CDN do Lovable (`/__l5e/assets-v1/...`): o CDN redimensiona com `?w=` e entrega
+ * AVIF/WebP conforme o navegador. Use larguras menores ou iguais à da imagem original.
+ */
+export const srcSetCdn = (url: string, larguras: readonly number[]) =>
+  larguras.map((w) => `${url}?w=${w} ${w}w`).join(", ");
+
+/** Milhar com ponto (1000 → "1.000"), igual no servidor e no navegador (sem depender de ICU). */
+export const formatarNumero = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+/** Valor do contador: `progresso` de 0 a 1 (easing cúbico de saída). Em 1 é exatamente o alvo. */
+export function valorDoContador(alvo: number, progresso: number): number {
+  const p = Math.min(1, Math.max(0, progresso));
+  return Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+}
+
+/** JSON-LD: Organization + um LocalBusiness por unidade (só dados que já estão no site). */
+export function montarJsonLd(logoUrl: string) {
+  const orgId = `${SITE_URL}/#organizacao`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: "Grupo Altamed",
+        url: `${SITE_URL}/`,
+        logo: logoUrl,
+        description:
+          "Saúde Ocupacional, Segurança do Trabalho, treinamentos e gestão de SST integrada ao eSocial para empresas em todo o Brasil.",
+        sameAs: [INSTAGRAM_URL],
+      },
+      ...units.map((u) => ({
+        "@type": "LocalBusiness",
+        "@id": `${SITE_URL}/#unidade-${u.city.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-")}`,
+        name: `Grupo Altamed — ${u.city}`,
+        url: `${SITE_URL}/`,
+        telephone: u.tel,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: u.city,
+          addressRegion: "SP",
+          addressCountry: "BR",
+        },
+        areaServed: "BR",
+        parentOrganization: { "@id": orgId },
+      })),
+    ],
+  };
+}
+
+/** Serializa para <script type="application/ld+json"> sem permitir fechar a tag (escapa "<"). */
+export const jsonLdParaScript = (dados: unknown) => JSON.stringify(dados).replace(/</g, "\\u003c");
