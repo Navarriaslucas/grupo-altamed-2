@@ -2,8 +2,8 @@ import { useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { RESUMO, ServicosPainel, TEMA, TEMA_PADRAO } from "@/components/ServicosPainel";
-import { CtaFinal, PageHero } from "@/components/site/Blocos";
-import { TextoRotativo } from "@/components/TextoRotativo";
+import { CtaFinal } from "@/components/site/Blocos";
+import { ImagemServico } from "@/components/site/ServicoLayouts";
 import { serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
@@ -39,17 +39,8 @@ function PaginaServicos() {
   };
 
   return (
-    <>
-      <PageHero
-        etiqueta="Serviços"
-        titulo={
-          <>
-            Soluções completas para cuidar da sua{" "}
-            <TextoRotativo palavras={["empresa.", "equipe.", "operação.", "rotina de SST.", "conformidade."]} />
-          </>
-        }
-        texto="Da prevenção especializada à gestão contínua e integrada ao eSocial. Tudo o que sua operação precisa em um só lugar."
-      />
+    <div className="vitrine-servicos">
+      <section className="vitrine-abertura"><div className="container vitrine-abertura-grade"><div><p className="eyebrow"><span /> Soluções · Grupo Altamed</p><h1>Prevenção que cuida.<br /><em>Gestão que conecta.</em></h1><p>Da prevenção especializada à gestão contínua e integrada ao eSocial. Tudo o que sua operação precisa em um só lugar.</p><Link className="button" to="/contato">Pedir proposta <ArrowRight size={18} /></Link><div className="vitrine-indice">{serviceTabs.map(s => <Link key={s.id} to="/servicos/$servico" params={{ servico: s.id }}>{s.short} <ArrowRight size={14} /></Link>)}</div></div><div className="vitrine-colagem"><ImagemServico id="medicina" principal /><ImagemServico id="seguranca" /><span>Saúde · Segurança · Gestão</span></div></div></section>
 
       <section className="section section-reveal servicos-lista" aria-labelledby="servicos-lista-titulo">
         <div className="container">
@@ -59,7 +50,7 @@ function PaginaServicos() {
             </p>
             <h2 id="servicos-lista-titulo">Escolha por onde começar.</h2>
           </div>
-          <div className="need-grid">
+          <div className="vitrine-grade">
             {serviceTabs.map((s, i) => {
               const Icone = s.icon;
               const t = TEMA[s.id] ?? TEMA_PADRAO;
@@ -68,17 +59,18 @@ function PaginaServicos() {
                   key={s.id}
                   to="/servicos/$servico"
                   params={{ servico: s.id }}
-                  className="need-card reveal-item"
+                  className={`vitrine-card vitrine-card-${s.id} reveal-item`}
                   style={{ "--i": i, "--sv-cor": t.cor, "--sv-suave": t.suave } as CSSProperties}
                 >
-                  <span className="need-icone">
+                  <ImagemServico id={s.id} />
+                  <div className="vitrine-card-texto"><span className="need-icone">
                     <Icone size={26} aria-hidden={true} />
                   </span>
                   <h3>{s.title}</h3>
                   <p>{RESUMO[s.id]?.paraQuem}</p>
                   <span className="need-link">
                     Ver detalhes <ArrowRight size={16} aria-hidden="true" />
-                  </span>
+                  </span></div>
                 </Link>
               );
             })}
@@ -86,7 +78,7 @@ function PaginaServicos() {
         </div>
       </section>
 
-      <section className="section section-reveal services immersive-services-section" id="servicos">
+      <section className="section section-reveal services immersive-services-section vitrine-comparacao" id="servicos">
         <div className="container">
           <div className="section-heading centered light-heading">
             <p className="eyebrow highlight-eyebrow">
@@ -101,7 +93,7 @@ function PaginaServicos() {
             </p>
           </div>
           <ServicosPainel
-            servicos={serviceTabs as never}
+            servicos={serviceTabs}
             ativo={ativo}
             aoMudar={setAtivo}
             aoTeclar={aoTeclar}
@@ -110,6 +102,6 @@ function PaginaServicos() {
         </div>
       </section>
       <CtaFinal />
-    </>
+    </div>
   );
 }

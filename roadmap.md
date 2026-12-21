@@ -19,3 +19,7 @@
 - [ ] Confirmar recebimento dos contatos: OrkeSSTra recusou a chave atual; atualização recusada pelo usuário.
 - [ ] Telefone próprio de Blumenau (aguardando o Grupo Altamed).
 - [ ] Vincular Brevo e confirmar entrega de reserva (autorização recusada pelo usuário).
+
+- [x] Renovar a vitrine de Serviços com imagens.
+- [x] Cinco apresentações distintas para as páginas de serviço.
+- [x] Conferir imagens, teclado, links de proposta e visual nas três larguras.
