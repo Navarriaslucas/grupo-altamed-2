@@ -52,6 +52,7 @@ const NAV = [
   { to: "/calendario-sst", rotulo: "Calendário SST" },
   { to: "/entenda-sst", rotulo: "Entenda SST" },
   { to: "/contato", rotulo: "Contato" },
+  { to: "/seja-um-franqueado", rotulo: "Seja um franqueado" },
 ] as const;
 
 // Trabalhe Conosco: link da plataforma de vagas (VAGAS_URL); sem URL, vira botão com aviso (nunca href="#").
@@ -352,6 +353,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   <li>
                     <Link to="/contato">Fale Conosco / Orçamento</Link>
                   </li>
+                  <li>
+                    <Link to="/seja-um-franqueado">Seja um franqueado</Link>
+                  </li>
                 </ul>
               </div>
 
@@ -396,12 +400,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 <h4 className="footer-heading">
                   <Building2 size={16} color="var(--primary)" /> Nossas Unidades
                 </h4>
+                <p>Blumenau: duas operações distintas no mesmo local.</p>
                 <div className="footer-units-list">
                   {units.map((unit) => (
-                    <div key={unit.city}>
+                    <div key={unit.id}>
                       <strong>
                         {unit.city} — {unit.uf}
-                        {unit.tipo === "tecnologia" ? ` (${unit.papel})` : ""}:
+                        {unit.city === "Blumenau" ? ` (${unit.papel})` : ""}:
                       </strong>{" "}
                       {unit.display}
                     </div>

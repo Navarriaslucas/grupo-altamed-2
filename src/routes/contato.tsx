@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, LogIn } from "lucide-react";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
@@ -43,6 +43,7 @@ function PaginaContato() {
         titulo={s ? `Proposta de ${s.title}` : campanha ? `Ação de ${campanha}` : "Peça a sua proposta."}
         texto="Preencha o formulário e nossa equipe responde pelo canal que você escolher. Se preferir, chame uma das unidades no WhatsApp."
       />
+      <div className="container contato-franquia"><p>Quer ser franqueado? <Link className="text-link" to="/seja-um-franqueado">Fale com a equipe sobre franquias</Link></p></div>
       <ContatoSecao mensagemInicial={mensagem} />
       <section className="section acessos-secao section-reveal" aria-labelledby="acessos-titulo">
         <div className="container">

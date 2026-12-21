@@ -6,14 +6,17 @@ import { MapaCobertura } from "@/components/site/MapaCobertura";
 import { CampoVan } from "@/components/site/Secoes";
 import { linkWhatsapp } from "@/lib/site-conteudo";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
-import { cabecalhoDaPagina, units } from "@/lib/site-seo";
+import { cabecalhoDaPagina, srcSetCdn, units } from "@/lib/site-seo";
+
+import atendimento from "@/assets/blumenau-atendimento.png.asset.json";
+import tecnologiaImagem from "@/assets/blumenau-tecnologia.png.asset.json";
 
 export const Route = createFileRoute("/unidades")({
   staticData: { sitemap: true },
   head: () =>
     cabecalhoDaPagina(
       "Unidades e atuação nacional | Grupo Altamed",
-      "Unidades do Grupo Altamed em Campinas, São Paulo e Valinhos, Operações de Tecnologia em Blumenau e rede credenciada em todos os estados do Brasil.",
+      "Unidades do Grupo Altamed em Campinas, São Paulo, Valinhos e Blumenau, com atendimento e tecnologia no mesmo local em Blumenau e rede credenciada em todos os estados do Brasil.",
       "/unidades",
     ),
   component: PaginaUnidades,
@@ -26,7 +29,7 @@ function PaginaUnidades() {
       <PageHero
         etiqueta="Unidades"
         titulo="Perto da sua operação, em todo o Brasil."
-        texto="Unidades de atendimento no estado de São Paulo, Operações de Tecnologia em Blumenau e rede credenciada nos 27 estados."
+        texto="Unidades de atendimento em São Paulo e Blumenau, Base de Operações de Tecnologia em Blumenau e rede credenciada nos 27 estados."
       />
       <section className="section section-reveal unidades-secao" aria-labelledby="unidades-titulo">
         <div className="container">
@@ -35,6 +38,7 @@ function PaginaUnidades() {
               <span /> Nossas unidades
             </p>
             <h2 id="unidades-titulo">Onde estamos.</h2>
+            <p>Blumenau: duas operações distintas no mesmo local — Unidade de Atendimento e Base de Operações de Tecnologia.</p>
           </div>
           <div className="unidades-grade">
             {units.map((u, i) => {
@@ -42,15 +46,16 @@ function PaginaUnidades() {
               const Icone = tecnologia ? Cpu : Stethoscope;
               return (
                 <article
-                  key={u.city}
+                  key={u.id}
                   className={`unidade-card reveal-item${tecnologia ? " is-tecnologia" : ""}`}
                   style={{ "--i": i } as CSSProperties}
                 >
+                  {u.city === "Blumenau" && <figure className="unidade-imagem"><img src={(tecnologia ? tecnologiaImagem : atendimento).url} srcSet={srcSetCdn((tecnologia ? tecnologiaImagem : atendimento).url, [400, 800])} sizes="(max-width: 700px) 90vw, 33vw" width={1536} height={1024} loading="lazy" alt={tecnologia ? "Cena ilustrativa de colaboração em tecnologia" : "Cena ilustrativa de atendimento ocupacional"} /><figcaption>Imagem ilustrativa</figcaption></figure>}
                   <span className="unidade-icone">
                     <Icone size={26} aria-hidden="true" />
                   </span>
                   <p className="unidade-papel">{u.papel}</p>
-                  <h3>{tecnologia ? `Unidade ${u.city}` : u.city}</h3>
+                  <h3>{u.city === "Blumenau" ? (tecnologia ? "Blumenau — Tecnologia" : "Unidade Blumenau — Atendimento") : u.city}</h3>
                   <p className="unidade-local">
                     <MapPin size={15} aria-hidden="true" /> {u.city} — {u.uf}
                   </p>
@@ -58,7 +63,7 @@ function PaginaUnidades() {
                   <a
                     className="unidade-contato"
                     href={linkWhatsapp(
-                      `Olá, falo pelo site do Grupo Altamed (contato de ${u.city}). Gostaria de falar sobre os serviços de SST.`,
+                      `Olá, falo pelo site do Grupo Altamed (${u.city} — ${u.papel}). Gostaria de falar sobre os serviços de SST.`,
                       u.tel.slice(1),
                     )}
                     target="_blank"

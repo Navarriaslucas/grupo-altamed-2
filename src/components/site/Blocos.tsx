@@ -158,12 +158,13 @@ export function ContatoSecao({ mensagemInicial = "" }: { mensagemInicial?: strin
             Conte o que sua empresa precisa. Nossa equipe vai indicar a solução ideal em Saúde e Segurança do
             Trabalho.
           </p>
+          <p>Em Blumenau: duas operações distintas no mesmo local.</p>
           <div className="phone-list">
             {units.map((unit) => (
               <a
-                key={unit.city}
+                key={unit.id}
                 href={linkWhatsapp(
-                  `Olá, falo pelo site do Grupo Altamed (contato de ${unit.city}). Gostaria de falar sobre os serviços de SST.`,
+                  `Olá, falo pelo site do Grupo Altamed (${unit.city} — ${unit.papel}). Gostaria de falar sobre os serviços de SST.`,
                   unit.tel.slice(1),
                 )}
                 target="_blank"
@@ -175,7 +176,7 @@ export function ContatoSecao({ mensagemInicial = "" }: { mensagemInicial?: strin
                 <div>
                   <small>
                     {unit.city}
-                    {unit.tipo === "tecnologia" ? ` · ${unit.papel}` : ""}
+                    {unit.city === "Blumenau" ? ` · ${unit.papel}` : ""}
                   </small>
                   <strong>{unit.display}</strong>
                 </div>

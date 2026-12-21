@@ -65,13 +65,13 @@ export function QuemSomos() {
             </p>
             <div className="unit-list">
               {units.map((unit) => (
-                <span key={unit.city}>
+                <span key={unit.id}>
                   <Check size={16} /> {unit.city}
-                  {unit.tipo === "tecnologia" ? " · Tecnologia" : ""}
+                  {unit.city === "Blumenau" ? ` · ${unit.papel}` : ""}
                 </span>
               ))}
             </div>
-            <p className="network-note">Unidades próprias e uma ampla rede de credenciados em todo o Brasil.</p>
+            <p className="network-note">Unidades próprias e uma ampla rede de credenciados em todo o Brasil. Em Blumenau, atendimento e tecnologia são duas operações distintas no mesmo local.</p>
           </div>
         </div>
         <Numeros />

@@ -18,6 +18,7 @@ export const VAGAS_URL = "";
 // ATENÇÃO: Blumenau substituiu Barra Bonita; o telefone ainda é o anterior até a Altamed informar o novo.
 export const units = [
   {
+    id: "campinas",
     city: "Campinas",
     uf: "SP",
     tipo: "atendimento",
@@ -27,6 +28,7 @@ export const units = [
     tel: "+551925154878",
   },
   {
+    id: "sao-paulo",
     city: "São Paulo",
     uf: "SP",
     tipo: "atendimento",
@@ -36,6 +38,7 @@ export const units = [
     tel: "+5511983927335",
   },
   {
+    id: "valinhos",
     city: "Valinhos",
     uf: "SP",
     tipo: "atendimento",
@@ -45,11 +48,22 @@ export const units = [
     tel: "+551935179797",
   },
   {
+    id: "blumenau-atendimento",
+    city: "Blumenau",
+    uf: "SC",
+    tipo: "atendimento",
+    papel: "Unidade de atendimento",
+    resumo: "Operação de atendimento do Grupo Altamed em Blumenau, no mesmo local da Base de Operações de Tecnologia.",
+    display: "(14) 98807-4628",
+    tel: "+5514988074628",
+  },
+  {
+    id: "blumenau-tecnologia",
     city: "Blumenau",
     uf: "SC",
     tipo: "tecnologia",
-    papel: "Operações de Tecnologia",
-    resumo: "Base de tecnologia do grupo: sistemas, integração com o eSocial e suporte às plataformas.",
+    papel: "Base de Operações de Tecnologia",
+    resumo: "Operação de tecnologia do grupo, no mesmo local da Unidade Blumenau de atendimento.",
     display: "(14) 98807-4628",
     tel: "+5514988074628",
   },
@@ -111,8 +125,8 @@ export function montarJsonLd(logoUrl: string) {
       },
       ...units.map((u) => ({
         "@type": "LocalBusiness",
-        "@id": `${SITE_URL}/#unidade-${u.city.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-")}`,
-        name: `Grupo Altamed — ${u.city}`,
+        "@id": `${SITE_URL}/#unidade-${u.id}`,
+        name: `Grupo Altamed — ${u.city} — ${u.papel}`,
         url: `${SITE_URL}/`,
         telephone: u.tel,
         address: {

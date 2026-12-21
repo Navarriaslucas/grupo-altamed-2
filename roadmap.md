@@ -12,5 +12,9 @@
 - [x] Área do cliente com acesso ao SOC e ao OrkeSSTra no topo e no rodapé.
 - [x] Trocar Barra Bonita por Unidade Blumenau (Operações de Tecnologia).
 - [x] Calendário SST 2027 interativo a partir do PDF.
-- [ ] Telefone próprio da unidade Blumenau (aguardando a Altamed; hoje usa o número antigo).
-- [ ] Chave do OrkeSSTra e conexão do Brevo do projeto remixado (aguardando o usuário; sem isso o formulário não entrega os pedidos).
+- [ ] Separar as duas operações de Blumenau em todas as apresentações.
+- [ ] Página própria de franquias e formulário específico.
+- [ ] Três imagens ilustrativas e conferência no computador e celular.
+- [ ] Testar regras, navegação e entrega dos contatos.
+- [ ] Telefone próprio de Blumenau (aguardando o Grupo Altamed).
+- [ ] Vincular Brevo e confirmar entrega de reserva (aguardando autorização).

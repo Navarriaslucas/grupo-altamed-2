@@ -8,6 +8,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { criarLeadSite } from "@/lib/orkesstra.functions";
 import {
@@ -16,7 +18,7 @@ import {
   mascararWhatsapp,
   montarLead,
   partesDoTermo,
-  validarLead,
+  validarContatoSite,
   type Erros,
   type LeadCampos,
 } from "@/lib/site-forms";
@@ -80,20 +82,20 @@ const PORTES = [
   ["mais de 5.000", "Mais de 5.000 funcionários"],
 ] as const;
 
-function validarContato(v: ContatoCampos, envio: boolean): Erros<K> {
-  const e: Erros<K> = validarLead(v, envio);
-  if (!v.porte) e.porte = "Escolha o porte da empresa.";
-  return e;
-}
-
 export function ContatoForm({
   aoAbrirPolitica,
   mensagemInicial = "",
+  modo = "proposta",
 }: {
   aoAbrirPolitica: () => void;
   /** Texto já preenchido em "Como podemos ajudar?" (vem do serviço ou da campanha escolhida). */
   mensagemInicial?: string;
+  modo?: "proposta" | "franquia";
 }) {
+  const franquia = modo === "franquia";
+  const validarContato = useCallback((v: ContatoCampos, envio: boolean) => validarContatoSite(v, envio, franquia), [franquia]);
+  const criarLead = useServerFn(criarLeadSite);
+  const envioLead = useMutation({ mutationFn: criarLead });
   const {
     valores: v,
     erros,
@@ -122,7 +124,7 @@ export function ContatoForm({
     enviandoRef.current = true;
     setEnviando(true);
     try {
-      const r = await criarLeadSite({
+      const r = await envioLead.mutateAsync({
         data: montarLead(
           { ...v, funcionarios: faixaDoPorteDetalhado(v.porte) ?? "" },
           "site_contato",
@@ -183,7 +185,7 @@ export function ContatoForm({
       className="contact-form sf-form"
       noValidate
       onSubmit={enviar}
-      aria-label="Formulário de contato"
+      aria-label={franquia ? "Formulário de interesse em franquia" : "Formulário de contato"}
     >
       <Honeypot valor={hp} aoMudar={setHp} />
       <Campo id={idDe("nome")} rotulo="Seu nome" erro={erros.nome}>
@@ -200,12 +202,13 @@ export function ContatoForm({
           {...idsDoCampo(idDe("nome"), erros.nome)}
         />
       </Campo>
-      <Campo id={idDe("empresa")} rotulo="Empresa" opcional erro={erros.empresa}>
+      <Campo id={idDe("empresa")} rotulo={franquia ? "Empresa atual" : "Empresa"} opcional erro={erros.empresa}>
         <input
           id={idDe("empresa")}
           name="company"
           autoComplete="organization"
           placeholder="Nome da sua empresa"
+          maxLength={160}
           value={v.empresa}
           onChange={(e) => definir("empresa", e.target.value)}
           onBlur={() => aoSair("empresa")}
@@ -213,7 +216,7 @@ export function ContatoForm({
           {...idsDoCampo(idDe("empresa"), erros.empresa)}
         />
       </Campo>
-      <Campo id={idDe("porte")} rotulo="Quantos funcionários a empresa tem?" erro={erros.porte}>
+      {!franquia && <Campo id={idDe("porte")} rotulo="Quantos funcionários a empresa tem?" erro={erros.porte}>
         <select
           id={idDe("porte")}
           name="employees"
@@ -235,7 +238,8 @@ export function ContatoForm({
           ))}
         </select>
       </Campo>
-      <Campo id={idDe("cargo")} rotulo="Seu cargo" opcional erro={erros.cargo}>
+      }
+      {!franquia && <Campo id={idDe("cargo")} rotulo="Seu cargo" opcional erro={erros.cargo}>
         <input
           id={idDe("cargo")}
           autoComplete="organization-title"
@@ -247,6 +251,7 @@ export function ContatoForm({
           {...idsDoCampo(idDe("cargo"), erros.cargo)}
         />
       </Campo>
+      }
       <div className="sf-row">
         <Campo id={idDe("email")} rotulo="E-mail" erro={erros.email}>
           <input
@@ -282,6 +287,7 @@ export function ContatoForm({
       <p className="sf-hint sf-hint-group">
         Preencha e-mail ou WhatsApp (pelo menos um) para receber a resposta.
       </p>
+      {franquia && <p className="sf-hint">Informe o estado e a cidade onde deseja atuar.</p>}
       <CidadeUf
         idPrefixo="contato-"
         uf={v.uf}
@@ -295,14 +301,15 @@ export function ContatoForm({
         aoFocarUf={() => aoFocar("uf")}
         aoFocarCidade={() => aoFocar("cidade")}
       />
-      <CaixaMarcacao
+      {!franquia && <CaixaMarcacao
         id={idDe("multiunidade")}
         marcado={v.multiunidade}
         aoMudar={(x) => definir("multiunidade", x)}
       >
         Minha empresa tem mais de uma unidade
       </CaixaMarcacao>
-      {v.multiunidade && (
+      }
+      {!franquia && v.multiunidade && (
         <Campo id={idDe("outras_unidades")} rotulo="Quais cidades?" opcional erro={erros.outras_unidades}>
           <input
             id={idDe("outras_unidades")}
@@ -321,7 +328,7 @@ export function ContatoForm({
           id={idDe("mensagem")}
           name="message"
           rows={4}
-          maxLength={3000}
+          maxLength={franquia ? 2900 : 3000}
           placeholder="Conte brevemente o que sua empresa precisa"
           value={v.mensagem}
           onChange={(e) => definir("mensagem", e.target.value)}
@@ -352,7 +359,7 @@ export function ContatoForm({
       )}
       {/* Botão nunca fica desabilitado: o clique duplo é barrado por enviandoRef. */}
       <Button className="button form-button" type="submit" aria-disabled={enviando || undefined}>
-        {enviando ? "Enviando…" : "Solicitar proposta"} <Mail size={18} aria-hidden="true" />
+        {enviando ? "Enviando…" : franquia ? "Enviar interesse em franquia" : "Solicitar proposta"} <Mail size={18} aria-hidden="true" />
       </Button>
       <p>Ao enviar sua mensagem nossa equipe entrará em contato</p>
     </form>

@@ -240,3 +240,20 @@ export function montarLead(
     website: extras.website ? extras.website : undefined,
   };
 }
+
+/** Propostas exigem porte; interessados em franquia não precisam ter equipe. */
+export function validarContatoSite(v: LeadCampos & { porte: string }, envio = true, franquia = false): Erros<keyof (LeadCampos & { porte: string })> {
+  const erros: Erros<keyof (LeadCampos & { porte: string })> = validarLead(v, envio);
+  if (!franquia && !v.porte) erros.porte = "Escolha o porte da empresa.";
+  if (v.empresa.length > 160) erros.empresa = "Use até 160 caracteres.";
+  if (v.email.length > 254) erros.email = "Use até 254 caracteres.";
+  return erros;
+}
+
+export function mensagemDeFranquia(mensagem: string) {
+  return `Interesse em franquia do Grupo Altamed.\n${mensagem.trim()}`.trim();
+}
+
+export function ehPaginaFranquia(pagina?: string) {
+  return pagina?.split(/[?#]/)[0] === "/seja-um-franqueado";
+}

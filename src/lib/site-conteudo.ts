@@ -329,9 +329,9 @@ export const operationalRegions = [
     short: "Sul",
     name: "Região Sul",
     description:
-      "Rede credenciada de alta performance e suporte técnico em conformidade com as normas regulamentadoras. Em Blumenau (SC) fica a nossa unidade de Operações de Tecnologia.",
-    highlights: ["Blumenau - SC · Operações de Tecnologia", "Paraná", "Santa Catarina", "Rio Grande do Sul"],
-    status: "Operações de Tecnologia em Blumenau · rede credenciada",
+      "Rede credenciada de alta performance e suporte técnico em conformidade com as normas regulamentadoras. Em Blumenau (SC), a Unidade de Atendimento e a Base de Operações de Tecnologia funcionam no mesmo local, como duas operações distintas.",
+    highlights: ["Blumenau - SC · Atendimento e Tecnologia", "Paraná", "Santa Catarina", "Rio Grande do Sul"],
+    status: "Atendimento e Tecnologia em Blumenau · rede credenciada",
   },
   {
     id: "centro-oeste",

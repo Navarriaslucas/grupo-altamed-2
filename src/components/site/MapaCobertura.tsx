@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/button";
 import { BRAZIL_VIEWBOX, brazilStates } from "@/lib/brazil-states";
 import { operationalRegions, whatsappNumber, whatsappSul } from "@/lib/site-conteudo";
 
-// SP tem unidades próprias; SC tem a unidade de tecnologia; os demais, rede credenciada
+// SP tem unidades próprias; SC tem atendimento e tecnologia em Blumenau; os demais, rede credenciada
 const atendimentoDoEstado = (uf: string) =>
   uf === "SP"
     ? "unidades próprias e rede credenciada"
     : uf === "SC"
-      ? "Operações de Tecnologia em Blumenau e rede credenciada"
+      ? "Unidade de Atendimento e Base de Operações de Tecnologia em Blumenau, no mesmo local, e rede credenciada"
       : "atendimento por rede credenciada";
 
 export function MapaCobertura() {

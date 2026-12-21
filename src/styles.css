@@ -7706,3 +7706,26 @@ a:hover > .need-link {
     padding-bottom: 72px;
   }
 }
+
+/* Blumenau e expansão: duas operações, um único local. */
+.unidades-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.unidade-imagem { margin: -26px -22px 16px; }
+.unidade-imagem img { width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.unidade-imagem figcaption { padding: 6px 14px; font-size: .7rem; opacity: .8; }
+.franquia-abertura { background: var(--deep); color: var(--primary-foreground); padding: 70px 0; }
+.franquia-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.franquia-grade h1 { font-size: clamp(2.3rem, 4vw, 3.8rem); line-height: 1.12; margin: 20px 0; }
+.franquia-grade h1 em { color: var(--highlight); font-style: normal; }
+.franquia-grade p { margin-bottom: 28px; }
+.franquia-grade figure { margin: 0; }
+.franquia-grade img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.franquia-grade figcaption { font-size: .75rem; margin-top: 8px; opacity: .8; }
+.franquia-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; }
+.franquia-chamada { background: var(--surface); }
+.contato-franquia { padding-top: 28px; }
+#interesse-franquia { scroll-margin-top: 110px; }
+@media (min-width: 901px) { .main-nav { gap: 15px; } .main-nav a { font-size: .78rem; } }
+@media (min-width: 901px) and (max-width: 1200px) { .header-inner { gap: 12px; } .main-nav { gap: 10px; } .main-nav a { font-size: .7rem; } }
+@media (max-width: 1100px) { .unidades-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .franquia-grade { grid-template-columns: 1fr; gap: 28px; } .franquia-abertura { padding: 44px 0; } }
+@media (max-width: 700px) { .unidades-grade, .franquia-passos { grid-template-columns: 1fr; } }

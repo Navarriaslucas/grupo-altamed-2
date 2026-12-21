@@ -283,6 +283,8 @@ function Index() {
         </div>
       </section>
 
+      <section className="section section-reveal franquia-chamada"><div className="container"><p className="eyebrow"><span /> Expansão do grupo</p><h2>Quer ser franqueado do Grupo Altamed?</h2><p>Converse com a nossa equipe sobre a possibilidade de levar a marca à sua região.</p><Link className="button" to="/seja-um-franqueado">Conhecer a oportunidade <ArrowRight size={18} /></Link></div></section>
+
       {/* FECHAMENTO — formulário de proposta */}
       <ContatoSecao />
     </>

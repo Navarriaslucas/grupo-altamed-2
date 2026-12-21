@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarioSstRouteImport } from './routes/calendario-sst'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntendaSstRouteImport } from './routes/entenda-sst'
+import { Route as SejaUmFranqueadoRouteImport } from './routes/seja-um-franqueado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as UnidadesRouteImport } from './routes/unidades'
@@ -38,6 +39,11 @@ const ContatoRoute = ContatoRouteImport.update({
 const EntendaSstRoute = EntendaSstRouteImport.update({
   id: '/entenda-sst',
   path: '/entenda-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SejaUmFranqueadoRoute = SejaUmFranqueadoRouteImport.update({
+  id: '/seja-um-franqueado',
+  path: '/seja-um-franqueado',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/calendario-sst': typeof CalendarioSstRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/unidades': typeof UnidadesRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/calendario-sst': typeof CalendarioSstRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/unidades': typeof UnidadesRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/calendario-sst': typeof CalendarioSstRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/unidades': typeof UnidadesRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/contato'
     | '/entenda-sst'
+    | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
     | '/unidades'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/contato'
     | '/entenda-sst'
+    | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
     | '/unidades'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/contato'
     | '/entenda-sst'
+    | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
     | '/unidades'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   CalendarioSstRoute: typeof CalendarioSstRoute
   ContatoRoute: typeof ContatoRoute
   EntendaSstRoute: typeof EntendaSstRoute
+  SejaUmFranqueadoRoute: typeof SejaUmFranqueadoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   UnidadesRoute: typeof UnidadesRoute
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/entenda-sst'
       fullPath: '/entenda-sst'
       preLoaderRoute: typeof EntendaSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seja-um-franqueado': {
+      id: '/seja-um-franqueado'
+      path: '/seja-um-franqueado'
+      fullPath: '/seja-um-franqueado'
+      preLoaderRoute: typeof SejaUmFranqueadoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarioSstRoute: CalendarioSstRoute,
   ContatoRoute: ContatoRoute,
   EntendaSstRoute: EntendaSstRoute,
+  SejaUmFranqueadoRoute: SejaUmFranqueadoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   UnidadesRoute: UnidadesRoute,

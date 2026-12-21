@@ -12,7 +12,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { enviarEmailComercial } from "./email-comercial";
-import { FAIXAS_FUNCIONARIOS, INTERESSES, NEWSLETTER_TERMO, POLITICA_VERSAO } from "./site-forms";
+import { ehPaginaFranquia, mensagemDeFranquia, FAIXAS_FUNCIONARIOS, INTERESSES, NEWSLETTER_TERMO, POLITICA_VERSAO } from "./site-forms";
 
 // Domínio publicado do OrkeSSTra (o endereço project--….lovable.app responde 403 a chamadas de servidor).
 const API_PADRAO = "https://www.orkesstra.app.br";
@@ -157,6 +157,8 @@ export const criarLeadSite = createServerFn({ method: "POST" })
   .validator((d: unknown) => leadInput.parse(d))
   .handler(async ({ data }): Promise<ResultadoEnvio> => {
     if (data.website) return { ok: true };
+    const franquia = ehPaginaFranquia(data.pagina);
+    const mensagem = franquia ? mensagemDeFranquia(data.mensagem ?? "") : data.mensagem;
     const r = await postarOrkesstra(
       "lead",
       compactar({
@@ -172,7 +174,7 @@ export const criarLeadSite = createServerFn({ method: "POST" })
         outras_unidades: data.multiunidade ? data.outras_unidades : undefined,
         funcionarios: data.funcionarios,
         interesses: data.interesses?.length ? data.interesses : undefined,
-        mensagem: data.mensagem,
+        mensagem,
         consentimento_contato: true,
         politica_versao: POLITICA_VERSAO,
         ip: ipDoVisitante(),
@@ -187,12 +189,12 @@ export const criarLeadSite = createServerFn({ method: "POST" })
         .map((v) => INTERESSES.find((i) => i.value === v)?.label ?? v)
         .join(", ");
       await enviarEmailComercial(
-        "Novo lead pelo site",
-        `Novo lead pelo site — ${data.empresa || data.nome}`,
+        franquia ? "Interesse em franquia" : "Novo lead pelo site",
+        `${franquia ? "Interesse em franquia" : "Novo lead pelo site"} — ${data.empresa || data.nome}`,
         [
           [
             "Origem",
-            data.origem === "site_newsletter"
+            franquia ? "Interesse em franquia" : data.origem === "site_newsletter"
               ? "Newsletter → especialista"
               : "Formulário de contato",
           ],
@@ -208,7 +210,7 @@ export const criarLeadSite = createServerFn({ method: "POST" })
           ],
           ["Porte da equipe", data.porte_detalhado || data.funcionarios || ""],
           ["Interesses", rotulosInteresse],
-          ["Mensagem", data.mensagem ?? ""],
+          ["Mensagem", mensagem ?? ""],
           ["Consentimento de contato", `Sim (política ${POLITICA_VERSAO})`],
           ["Observação", "Enviado por e-mail porque o OrkeSSTra não recebeu o lead."],
         ],
