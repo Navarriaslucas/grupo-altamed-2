@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, LogIn } from "lucide-react";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
+import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { campanhas } from "@/lib/calendario-sst-2027";
 import { servicoPorId } from "@/lib/site-conteudo";
 import { ACESSOS_CLIENTE, cabecalhoDaPagina } from "@/lib/site-seo";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/contato")({
 });
 
 function PaginaContato() {
+  usePaginaPronta();
   const { servico, campanha } = Route.useSearch();
   const s = servico ? servicoPorId(servico) : undefined;
   const mensagem = campanha

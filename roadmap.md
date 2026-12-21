@@ -8,3 +8,9 @@
 - [x] Corrigir a prévia genérica de compartilhamento preservando os dados próprios da página inicial.
 - [x] Indicar o sitemap existente no robots.txt, preservando as regras dos buscadores.
 - [x] Verificar as correções e atualizar os três avisos de SEO.
+- [x] Dividir o site em páginas (Início, Serviços, Sobre, Unidades, Calendário SST, Entenda SST, Contato) com foco em vender.
+- [x] Área do cliente com acesso ao SOC e ao OrkeSSTra no topo e no rodapé.
+- [x] Trocar Barra Bonita por Unidade Blumenau (Operações de Tecnologia).
+- [x] Calendário SST 2027 interativo a partir do PDF.
+- [ ] Telefone próprio da unidade Blumenau (aguardando a Altamed; hoje usa o número antigo).
+- [ ] Chave do OrkeSSTra e conexão do Brevo do projeto remixado (aguardando o usuário; sem isso o formulário não entrega os pedidos).

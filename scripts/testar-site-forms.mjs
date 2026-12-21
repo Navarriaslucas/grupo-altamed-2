@@ -184,3 +184,77 @@ test("leads vão para lead.grupoaltamed@gmail.com (LEAD_EMAIL_DESTINO sobrescrev
     assert.ok(!readFileSync(path.join(root, f), "utf8").includes(["comercial", "3@"].join("")), f);
   }
 });
+
+// ---------- Calendário SST 2027 (src/lib/calendario-sst-2027.ts) ----------
+import {
+  campanhaDoMes,
+  campanhas,
+  datas,
+  datasDoMes,
+  diaDaSemana,
+  diasNoMes,
+  mesEmDestaque,
+  mesValido,
+  primeiroDiaDaSemana,
+  proximasDatas,
+} from "../src/lib/calendario-sst-2027.ts";
+
+test("calendário: as 12 campanhas do PDF, na ordem dos meses", () => {
+  assert.deepEqual(
+    campanhas.map((c) => c.nome),
+    [
+      "Janeiro Branco",
+      "Fevereiro Laranja e Roxo",
+      "Março Azul-Marinho e Lilás",
+      "Abril Verde",
+      "Maio Amarelo",
+      "Junho Vermelho",
+      "Julho Amarelo",
+      "Agosto Dourado e Lilás",
+      "Setembro Amarelo",
+      "Outubro Rosa",
+      "Novembro Azul",
+      "Dezembro Vermelho e Laranja",
+    ],
+  );
+  assert.equal(campanhaDoMes(4).tema, "Mês de conscientização sobre segurança e saúde no trabalho");
+  for (const c of campanhas) assert.ok(c.acao.length > 20 && c.cores.length >= 1);
+});
+
+test("calendário: dias da semana de 2027 batem com o PDF", () => {
+  assert.equal(primeiroDiaDaSemana(1), 5); // 1º de janeiro é sexta
+  assert.equal(primeiroDiaDaSemana(8), 0); // 1º de agosto é domingo
+  assert.equal(diasNoMes(2), 28);
+  assert.equal(diaDaSemana(9, 7), 2); // Independência cai na terça
+  assert.equal(diaDaSemana(12, 25), 6); // Natal cai no sábado
+});
+
+test("calendário: feriados, pontos facultativos e datas de SST do PDF", () => {
+  const de = (tipo) => datas.filter((x) => x.tipo === tipo).map((x) => `${x.dia}/${x.mes}`);
+  assert.deepEqual(de("feriado"), ["1/1", "26/3", "21/4", "1/5", "7/9", "12/10", "2/11", "15/11", "20/11", "25/12"]);
+  assert.deepEqual(de("facultativo"), ["8/2", "9/2", "10/2", "27/5"]);
+  assert.equal(de("sst").length, 34);
+  assert.deepEqual(
+    datasDoMes(4, "sst").map((x) => x.dia),
+    [6, 7, 26, 28],
+  );
+  assert.deepEqual(
+    datasDoMes(11, "feriados").map((x) => x.nome),
+    ["Finados", "Proclamação da República", "Consciência Negra"],
+  );
+  assert.deepEqual(datasDoMes(11, "campanhas"), []);
+  for (const x of datas) assert.ok(x.dia >= 1 && x.dia <= diasNoMes(x.mes), x.nome);
+});
+
+test("calendário: mês em destaque e próximas datas", () => {
+  assert.deepEqual(mesEmDestaque({ ano: 2026, mes: 12, dia: 21 }), { mes: 1, rotulo: "Próxima campanha" });
+  assert.deepEqual(mesEmDestaque({ ano: 2027, mes: 10, dia: 3 }), { mes: 10, rotulo: "Campanha do mês" });
+  assert.equal(proximasDatas({ ano: 2026, mes: 12, dia: 21 }, 1)[0].nome, "Ano Novo");
+  assert.deepEqual(
+    proximasDatas({ ano: 2027, mes: 9, dia: 8 }, 2).map((x) => x.dia),
+    [10, 21],
+  );
+  assert.deepEqual(proximasDatas({ ano: 2028, mes: 1, dia: 1 }), []);
+  assert.equal(mesValido("13", 1), 1);
+  assert.equal(mesValido("9"), 9);
+});

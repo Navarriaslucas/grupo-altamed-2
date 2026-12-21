@@ -9,7 +9,10 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the institutional site as a single TanStack route with section anchors, because its content is designed as one continuous company presentation.
+- The site is multi-page: one TanStack route per page (/, /servicos, /servicos/$servico, /sobre, /unidades, /calendario-sst, /entenda-sst, /contato), with header, footer and floating buttons in src/components/site/SiteLayout.tsx rendered from __root.tsx, because the owner asked for separate pages that sell instead of one long landing page.
+- Shared page content (services, sectors, regions) lives in src/lib/site-conteudo.ts and reusable sections in src/components/site/, because several pages show the same blocks.
+- Every page component calls usePaginaPronta() (SiteLayout), because entrance animations may only touch section classes after the page has hydrated.
+- SST calendar data is static in src/lib/calendario-sst-<year>.ts with weekdays computed, month and filter kept in the URL, because the dates come from the official PDF and links must be shareable.
 - Store user-provided website imagery as CDN asset pointers and keep only the compact brand favicon in public, because uploaded media should not burden the source repository.
 - Brazil map state outlines live as generated static data in src/lib/brazil-states.ts, because real geography must not be hand-drawn and needs no runtime fetch.
 - Newsletter and contact leads go to OrkeSSTra only from the server (createServerFn in src/lib/orkesstra.functions.ts) with the x-site-key header from ORKESSTRA_SITE_KEY (base URL ORKESSTRA_API_URL), because the key must never reach the browser and the visitor IP must come from the request.
