@@ -9,13 +9,14 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteLayout } from "@/components/site/SiteLayout";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70vh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
@@ -29,12 +30,12 @@ function NotFoundComponent() {
           >
             Voltar ao início
           </Link>
-          <a
-            href="/#contato"
+          <Link
+            to="/contato"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Fale com a Altamed
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -49,7 +50,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70vh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           Não foi possível carregar a página
@@ -74,7 +75,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
             Voltar ao início
           </a>
           <a
-            href="/#contato"
+            href="/contato"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Fale com a Altamed
@@ -97,7 +98,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Grupo Altamed | Saúde Ocupacional, Segurança e Treinamentos" },
       { property: "og:description", content: "Saúde ocupacional, Segurança do Trabalho, treinamentos e gestão de SST para empresas em todo o Brasil." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://grupoaltamed.com.br/" },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:site_name", content: "Grupo Altamed" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -140,8 +140,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {/* Cabeçalho, rodapé e botões flutuantes de todas as páginas */}
+      <SiteLayout>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </SiteLayout>
       <Toaster position="bottom-right" richColors />
     </QueryClientProvider>
   );

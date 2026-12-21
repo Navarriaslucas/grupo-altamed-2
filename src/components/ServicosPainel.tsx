@@ -8,6 +8,7 @@
  * Os textos de cada serviço (título, entregas) vêm do index; o visual é daqui.
  * ============================================================= */
 import type { ComponentType, CSSProperties, KeyboardEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Award,
@@ -38,7 +39,7 @@ export type Servico = {
   buttonLink?: string;
 };
 
-const RESUMO: Record<string, { linha: string; paraQuem: string }> = {
+export const RESUMO: Record<string, { linha: string; paraQuem: string }> = {
   medicina: { linha: "Exames, ASO e acompanhamento médico", paraQuem: "Empresas que precisam de exames admissionais, periódicos e demissionais em dia." },
   seguranca: { linha: "Programas, laudos e prevenção de riscos", paraQuem: "Empresas que precisam de PGR, PCMSO, laudos e adequação às NRs." },
   treinamentos: { linha: "Capacitações obrigatórias das NRs", paraQuem: "Equipes que precisam de certificados válidos para trabalhar com segurança." },
@@ -46,8 +47,8 @@ const RESUMO: Record<string, { linha: string; paraQuem: string }> = {
   assessoria: { linha: "Gestão contínua e eSocial", paraQuem: "RH e DP que querem uma equipe cuidando de toda a rotina de SST." },
 };
 
-const TEMA_PADRAO = { cor: "#0b6769", suave: "#e4f1ee" };
-const TEMA: Record<string, { cor: string; suave: string }> = {
+export const TEMA_PADRAO = { cor: "#0b6769", suave: "#e4f1ee" };
+export const TEMA: Record<string, { cor: string; suave: string }> = {
   medicina: { cor: "#0b6769", suave: "#e4f1ee" },
   seguranca: { cor: "#1f6b4f", suave: "#e2f0e8" },
   treinamentos: { cor: "#0f6a85", suave: "#e1eff4" },
@@ -167,7 +168,7 @@ function VisualAssessoria() {
   );
 }
 
-const VISUAIS: Record<string, () => React.ReactElement> = {
+export const VISUAIS: Record<string, () => React.ReactElement> = {
   medicina: VisualMedicina,
   seguranca: VisualSeguranca,
   treinamentos: VisualTreinamentos,
@@ -260,9 +261,12 @@ export function ServicosPainel({
         </div>
 
         <div className="sv-painel-acoes">
-          <a href="#contato" className="button sv-cta">
+          <Link to="/contato" search={{ servico: s.id }} className="button sv-cta">
             <Mail size={18} /> Solicitar proposta de {s.short} <ArrowRight size={18} />
-          </a>
+          </Link>
+          <Link to="/servicos/$servico" params={{ servico: s.id }} className="sv-link">
+            Ver tudo sobre {s.short} <ArrowRight size={16} />
+          </Link>
           <a
             className="sv-link"
             href={`https://wa.me/${whatsapp}?text=Olá,%20gostaria%20de%20solicitar%20uma%20proposta%20comercial%20para%20o%20serviço:%20${encodeURIComponent(s.title)}`}

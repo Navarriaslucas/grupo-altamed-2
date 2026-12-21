@@ -154,7 +154,11 @@ test("JSON-LD: Organization + 4 unidades com telefone, válido e sem fechar a ta
   const lojas = grafo.filter((n) => n["@type"] === "LocalBusiness");
   assert.deepEqual(
     lojas.map((l) => l.address.addressLocality),
-    ["Campinas", "São Paulo", "Valinhos", "Barra Bonita"],
+    ["Campinas", "São Paulo", "Valinhos", "Blumenau"],
+  );
+  assert.deepEqual(
+    lojas.map((l) => l.address.addressRegion),
+    ["SP", "SP", "SP", "SC"],
   );
   assert.equal(lojas.length, units.length);
   for (const l of lojas) assert.match(l.telephone, /^\+55\d{10,11}$/);

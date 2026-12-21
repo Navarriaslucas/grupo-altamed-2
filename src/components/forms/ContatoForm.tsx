@@ -1,5 +1,5 @@
 /* =============================================================
- * Formulário de contato (#contato). Cria o lead no OrkeSSTra
+ * Formulário de contato (página /contato e fechamento da página inicial). Cria o lead no OrkeSSTra
  * (origem site_contato); se a API falhar ou não estiver configurada,
  * o servidor envia o e-mail ao comercial como reserva.
  * Mantém o visual original (.contact-form) com os campos novos:
@@ -86,7 +86,14 @@ function validarContato(v: ContatoCampos, envio: boolean): Erros<K> {
   return e;
 }
 
-export function ContatoForm({ aoAbrirPolitica }: { aoAbrirPolitica: () => void }) {
+export function ContatoForm({
+  aoAbrirPolitica,
+  mensagemInicial = "",
+}: {
+  aoAbrirPolitica: () => void;
+  /** Texto já preenchido em "Como podemos ajudar?" (vem do serviço ou da campanha escolhida). */
+  mensagemInicial?: string;
+}) {
   const {
     valores: v,
     erros,
@@ -95,7 +102,7 @@ export function ContatoForm({ aoAbrirPolitica }: { aoAbrirPolitica: () => void }
     aoFocar,
     validarEnvio,
     reiniciar,
-  } = useCampos<ContatoCampos>(VAZIO, validarContato, ORDEM, useCallback(idDe, []));
+  } = useCampos<ContatoCampos>({ ...VAZIO, mensagem: mensagemInicial }, validarContato, ORDEM, useCallback(idDe, []));
   const [hp, setHp] = useState("");
   const [enviando, setEnviando] = useState(false);
   const enviandoRef = useRef(false);
@@ -120,7 +127,7 @@ export function ContatoForm({ aoAbrirPolitica }: { aoAbrirPolitica: () => void }
           { ...v, funcionarios: faixaDoPorteDetalhado(v.porte) ?? "" },
           "site_contato",
           {
-            pagina: window.location.pathname + window.location.hash,
+            pagina: window.location.pathname + window.location.search,
             porte_detalhado: v.porte,
             website: hp,
           },

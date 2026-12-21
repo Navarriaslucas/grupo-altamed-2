@@ -13,13 +13,69 @@ export const INSTAGRAM_URL = "https://www.instagram.com/grupoaltamed";
 // Mantido travado de propósito: a plataforma ainda não está pronta. Para ligar, use "https://vagasgrupoaltamed.lovable.app".
 export const VAGAS_URL = "";
 
-// Unidades próprias: fonte única para telefones (contato, rodapé, "Quem somos" e JSON-LD)
+// Unidades próprias: fonte única para telefones (contato, rodapé, página Unidades e JSON-LD).
+// "atendimento" = unidade que recebe empresas e colaboradores; "tecnologia" = base de sistemas do grupo.
+// ATENÇÃO: Blumenau substituiu Barra Bonita; o telefone ainda é o anterior até a Altamed informar o novo.
 export const units = [
-  { city: "Campinas", display: "(19) 2515-4878", tel: "+551925154878" },
-  { city: "São Paulo", display: "(11) 98392-7335", tel: "+5511983927335" },
-  { city: "Valinhos", display: "(19) 3517-9797", tel: "+551935179797" },
-  { city: "Barra Bonita", display: "(14) 98807-4628", tel: "+5514988074628" },
+  {
+    city: "Campinas",
+    uf: "SP",
+    tipo: "atendimento",
+    papel: "Unidade de atendimento",
+    resumo: "Exames ocupacionais e apoio às empresas da região.",
+    display: "(19) 2515-4878",
+    tel: "+551925154878",
+  },
+  {
+    city: "São Paulo",
+    uf: "SP",
+    tipo: "atendimento",
+    papel: "Unidade de atendimento",
+    resumo: "Exames ocupacionais e apoio às empresas da capital e região.",
+    display: "(11) 98392-7335",
+    tel: "+5511983927335",
+  },
+  {
+    city: "Valinhos",
+    uf: "SP",
+    tipo: "atendimento",
+    papel: "Unidade de atendimento",
+    resumo: "Exames ocupacionais e apoio às empresas da região.",
+    display: "(19) 3517-9797",
+    tel: "+551935179797",
+  },
+  {
+    city: "Blumenau",
+    uf: "SC",
+    tipo: "tecnologia",
+    papel: "Operações de Tecnologia",
+    resumo: "Base de tecnologia do grupo: sistemas, integração com o eSocial e suporte às plataformas.",
+    display: "(14) 98807-4628",
+    tel: "+5514988074628",
+  },
 ] as const;
+
+// Acessos para clientes (botão "Área do cliente" no topo e no rodapé)
+export const ACESSOS_CLIENTE = [
+  { nome: "SOC", descricao: "Sistema de gestão de saúde ocupacional", url: "https://sistema.soc.com.br/WebSoc/" },
+  { nome: "OrkeSSTra", descricao: "Plataforma de gestão de SST para clientes", url: "https://orkesstra.app.br" },
+] as const;
+
+/** Título, descrição, Open Graph e canonical de uma página (use no head() da rota). */
+export function cabecalhoDaPagina(titulo: string, descricao: string, caminho: string) {
+  return {
+    meta: [
+      { title: titulo },
+      { name: "description", content: descricao },
+      { property: "og:title", content: titulo },
+      { property: "og:description", content: descricao },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}${caminho}` },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}${caminho}` }],
+  };
+}
 
 /**
  * srcset para imagens do CDN do Lovable (`/__l5e/assets-v1/...`): o CDN redimensiona com `?w=` e entrega
@@ -62,7 +118,7 @@ export function montarJsonLd(logoUrl: string) {
         address: {
           "@type": "PostalAddress",
           addressLocality: u.city,
-          addressRegion: "SP",
+          addressRegion: u.uf,
           addressCountry: "BR",
         },
         areaServed: "BR",

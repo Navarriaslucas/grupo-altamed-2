@@ -10,7 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarioSstRouteImport } from './routes/calendario-sst'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EntendaSstRouteImport } from './routes/entenda-sst'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as UnidadesRouteImport } from './routes/unidades'
+import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
+import { Route as ServicosServicoRouteImport } from './routes/servicos.$servico'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +25,44 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarioSstRoute = CalendarioSstRouteImport.update({
+  id: '/calendario-sst',
+  path: '/calendario-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntendaSstRoute = EntendaSstRouteImport.update({
+  id: '/entenda-sst',
+  path: '/entenda-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnidadesRoute = UnidadesRouteImport.update({
+  id: '/unidades',
+  path: '/unidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosIndexRoute = ServicosIndexRouteImport.update({
+  id: '/servicos/',
+  path: '/servicos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosServicoRoute = ServicosServicoRouteImport.update({
+  id: '/servicos/$servico',
+  path: '/servicos/$servico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -32,31 +74,90 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendario-sst': typeof CalendarioSstRoute
+  '/contato': typeof ContatoRoute
+  '/entenda-sst': typeof EntendaSstRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
+  '/unidades': typeof UnidadesRoute
+  '/servicos/$servico': typeof ServicosServicoRoute
+  '/servicos/': typeof ServicosIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendario-sst': typeof CalendarioSstRoute
+  '/contato': typeof ContatoRoute
+  '/entenda-sst': typeof EntendaSstRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
+  '/unidades': typeof UnidadesRoute
+  '/servicos/$servico': typeof ServicosServicoRoute
+  '/servicos': typeof ServicosIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendario-sst': typeof CalendarioSstRoute
+  '/contato': typeof ContatoRoute
+  '/entenda-sst': typeof EntendaSstRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
+  '/unidades': typeof UnidadesRoute
+  '/servicos/$servico': typeof ServicosServicoRoute
+  '/servicos/': typeof ServicosIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml' | '/lovable/email/transactional/preview'
+  fullPaths:
+    | '/'
+    | '/calendario-sst'
+    | '/contato'
+    | '/entenda-sst'
+    | '/sitemap.xml'
+    | '/sobre'
+    | '/unidades'
+    | '/servicos/$servico'
+    | '/servicos/'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml' | '/lovable/email/transactional/preview'
-  id: '__root__' | '/' | '/sitemap.xml' | '/lovable/email/transactional/preview'
+  to:
+    | '/'
+    | '/calendario-sst'
+    | '/contato'
+    | '/entenda-sst'
+    | '/sitemap.xml'
+    | '/sobre'
+    | '/unidades'
+    | '/servicos/$servico'
+    | '/servicos'
+    | '/lovable/email/transactional/preview'
+  id:
+    | '__root__'
+    | '/'
+    | '/calendario-sst'
+    | '/contato'
+    | '/entenda-sst'
+    | '/sitemap.xml'
+    | '/sobre'
+    | '/unidades'
+    | '/servicos/$servico'
+    | '/servicos/'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarioSstRoute: typeof CalendarioSstRoute
+  ContatoRoute: typeof ContatoRoute
+  EntendaSstRoute: typeof EntendaSstRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SobreRoute: typeof SobreRoute
+  UnidadesRoute: typeof UnidadesRoute
+  ServicosServicoRoute: typeof ServicosServicoRoute
+  ServicosIndexRoute: typeof ServicosIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -69,11 +170,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendario-sst': {
+      id: '/calendario-sst'
+      path: '/calendario-sst'
+      fullPath: '/calendario-sst'
+      preLoaderRoute: typeof CalendarioSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entenda-sst': {
+      id: '/entenda-sst'
+      path: '/entenda-sst'
+      fullPath: '/entenda-sst'
+      preLoaderRoute: typeof EntendaSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unidades': {
+      id: '/unidades'
+      path: '/unidades'
+      fullPath: '/unidades'
+      preLoaderRoute: typeof UnidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos/': {
+      id: '/servicos/'
+      path: '/servicos'
+      fullPath: '/servicos/'
+      preLoaderRoute: typeof ServicosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos/$servico': {
+      id: '/servicos/$servico'
+      path: '/servicos/$servico'
+      fullPath: '/servicos/$servico'
+      preLoaderRoute: typeof ServicosServicoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/transactional/preview': {
@@ -88,7 +238,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarioSstRoute: CalendarioSstRoute,
+  ContatoRoute: ContatoRoute,
+  EntendaSstRoute: EntendaSstRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SobreRoute: SobreRoute,
+  UnidadesRoute: UnidadesRoute,
+  ServicosServicoRoute: ServicosServicoRoute,
+  ServicosIndexRoute: ServicosIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

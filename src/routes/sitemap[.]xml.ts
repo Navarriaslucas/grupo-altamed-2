@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
+import { serviceTabs } from "@/lib/site-conteudo";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 const BASE_URL = "https://grupoaltamed.com.br";
@@ -10,7 +11,11 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
+        const entries: SitemapEntry[] = [
+          ...sitemapStaticPaths(router).map((path) => ({ path })),
+          // Uma página por serviço (rota /servicos/$servico)
+          ...serviceTabs.map((s) => ({ path: `/servicos/${s.id}` })),
+        ];
         if (entries.length === 0) {
           return new Response("No pages are included in this sitemap.", {
             status: 404,

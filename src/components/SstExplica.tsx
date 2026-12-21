@@ -10,6 +10,7 @@
  * e a vigência dos itens psicossociais da NR-01.
  * ============================================================= */
 import type { CSSProperties } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -169,9 +170,9 @@ export function SstExplica({ whatsapp }: { whatsapp: string }) {
           >
             <MessageCircle size={18} /> Falar com um especialista
           </a>
-          <a className="text-link" href="#servicos">
+          <Link className="text-link" to="/servicos">
             Ver nossos serviços <ArrowRight size={16} />
-          </a>
+          </Link>
           <a className="text-link" href="#perguntas">
             Perguntas frequentes <ArrowRight size={16} />
           </a>
