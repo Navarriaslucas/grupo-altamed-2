@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- The site is multi-page: one TanStack route per page (/, /servicos, /servicos/$servico, /sobre, /unidades, /calendario-sst, /entenda-sst, /contato), with header, footer and floating buttons in src/components/site/SiteLayout.tsx rendered from __root.tsx, because the owner asked for separate pages that sell instead of one long landing page.
+- The site is multi-page: one TanStack route per page (/, /servicos, /servicos/$servico, /sobre, /unidades, /calendario-sst, /entenda-sst, /contato, /seja-um-franqueado), with header, footer and floating buttons in src/components/site/SiteLayout.tsx rendered from __root.tsx, because the owner asked for separate pages that sell instead of one long landing page.
 - Shared page content (services, sectors, regions) lives in src/lib/site-conteudo.ts and reusable sections in src/components/site/, because several pages show the same blocks.
 - Every page component calls usePaginaPronta() (SiteLayout), because entrance animations may only touch section classes after the page has hydrated.
 - SST calendar data is static in src/lib/calendario-sst-<year>.ts with weekdays computed, month and filter kept in the URL, because the dates come from the official PDF and links must be shareable.

@@ -19,6 +19,9 @@ import {
   NEWSLETTER_TERMO,
   partesDoTermo,
   validarLead,
+  validarContatoSite,
+  mensagemDeFranquia,
+  ehPaginaFranquia,
   validarNewsletter,
   whatsappValido,
 } from "../src/lib/site-forms.ts";
@@ -147,18 +150,18 @@ test("contador: começa no valor real, termina no alvo e formata milhar igual no
   assert.equal(formatarNumero(45), "45");
 });
 
-test("JSON-LD: Organization + 4 unidades com telefone, válido e sem fechar a tag <script>", () => {
+test("JSON-LD: Organization + 5 operações com telefone, válido e sem fechar a tag <script>", () => {
   const dados = montarJsonLd("https://grupoaltamed.com.br/logo.png");
   const grafo = dados["@graph"];
   assert.equal(grafo[0]["@type"], "Organization");
   const lojas = grafo.filter((n) => n["@type"] === "LocalBusiness");
   assert.deepEqual(
     lojas.map((l) => l.address.addressLocality),
-    ["Campinas", "São Paulo", "Valinhos", "Blumenau"],
+    ["Campinas", "São Paulo", "Valinhos", "Blumenau", "Blumenau"],
   );
   assert.deepEqual(
     lojas.map((l) => l.address.addressRegion),
-    ["SP", "SP", "SP", "SC"],
+    ["SP", "SP", "SP", "SC", "SC"],
   );
   assert.equal(lojas.length, units.length);
   for (const l of lojas) assert.match(l.telephone, /^\+55\d{10,11}$/);
@@ -257,4 +260,27 @@ test("calendário: mês em destaque e próximas datas", () => {
   assert.deepEqual(proximasDatas({ ano: 2028, mes: 1, dia: 1 }), []);
   assert.equal(mesValido("13", 1), 1);
   assert.equal(mesValido("9"), 9);
+});
+
+test("Blumenau tem atendimento e tecnologia com identificadores únicos", () => {
+  const blumenau = units.filter(u => u.city === "Blumenau");
+  assert.deepEqual(blumenau.map(u => u.tipo), ["atendimento", "tecnologia"]);
+  assert.equal(new Set(units.map(u => u.id)).size, units.length);
+  assert.ok(blumenau.every(u => u.resumo.includes("mesmo local")));
+});
+test("franquia não exige porte ou empresa; proposta mantém exigência de porte", () => {
+  const v = { ...leadBase, email: "teste@example.com", porte: "" };
+  assert.deepEqual(validarContatoSite(v, true, true), {});
+  assert.ok(validarContatoSite(v, true, false).porte);
+});
+test("franquia exige nome, canal de contato, estado, cidade e consentimento", () => {
+  const e = validarContatoSite({ ...leadBase, nome: "", cidade: "", uf: "", consentimento_contato: false, porte: "" }, true, true);
+  for (const k of ["nome", "email", "whatsapp", "uf", "cidade", "consentimento_contato"]) assert.ok(e[k], k);
+});
+test("encaminhamento identifica franquia sem alterar origem aceita", () => {
+  assert.equal(ehPaginaFranquia("/seja-um-franqueado?origem=site"), true);
+  assert.equal(ehPaginaFranquia("/contato"), false);
+  assert.equal(ehPaginaFranquia("/seja-um-franqueado-outro"), false);
+  assert.equal(mensagemDeFranquia("  Quero atuar em Blumenau.  "), "Interesse em franquia do Grupo Altamed.\nQuero atuar em Blumenau.");
+  assert.equal(montarLead({ ...leadBase, email: "teste@example.com" }, "site_contato").origem, "site_contato");
 });

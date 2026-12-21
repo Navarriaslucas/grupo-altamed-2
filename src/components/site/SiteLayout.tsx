@@ -221,7 +221,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     let observando = false;
     const procurar = () => {
       document.querySelectorAll(".section-reveal:not(.is-visible)").forEach((el) => revelar.observe(el));
-      document.querySelectorAll("#contato, #newsletter").forEach((el) => recolher.observe(el));
+      document.querySelectorAll("#contato, #newsletter, #interesse-franquia").forEach((el) => recolher.observe(el));
     };
     const mudancas = new MutationObserver(() => {
       cancelAnimationFrame(quadro);
@@ -245,7 +245,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const naPaginaDeContato = pathname === "/contato";
+  const naPaginaDeContato = pathname === "/contato" || pathname === "/seja-um-franqueado";
 
   const contexto = useMemo(() => ({ abrirPolitica: () => setLegalDoc("privacidade"), paginaPronta }), [paginaPronta]);
 
