@@ -31,6 +31,19 @@ export const FOTOS = {
   profissional: { src: profissional.url, w: 509, h: 509, alt: "Profissional com capacete e cinto de segurança" },
 } as const satisfies Record<string, FotoSite>;
 
+/** Ilustrações da marca (src/assets/ilustra), uma para cada lugar do site. */
+const DESENHOS = import.meta.glob<string>("../../assets/ilustra/*.svg", {
+  eager: true,
+  import: "default",
+  query: "?no-inline",
+});
+export const desenho = (nome: string, alt: string): FotoSite => ({
+  src: DESENHOS[`../../assets/ilustra/${nome}.svg`] ?? "",
+  w: 1200,
+  h: 800,
+  alt,
+});
+
 export function Foto({
   foto,
   reserva,

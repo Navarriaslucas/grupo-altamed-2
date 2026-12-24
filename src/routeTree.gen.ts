@@ -13,11 +13,17 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarioSstRouteImport } from './routes/calendario-sst'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DicionarioSstRouteImport } from './routes/dicionario-sst'
 import { Route as EntendaSstRouteImport } from './routes/entenda-sst'
 import { Route as ExameAdmissionalRouteImport } from './routes/exame-admissional'
+import { Route as InovacaoRouteImport } from './routes/inovacao'
+import { Route as NoticiasSstRouteImport } from './routes/noticias-sst'
+import { Route as RedeCredenciadaRouteImport } from './routes/rede-credenciada'
 import { Route as SejaUmFranqueadoRouteImport } from './routes/seja-um-franqueado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogArtigoRouteImport } from './routes/blog.$artigo'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosServicoRouteImport } from './routes/servicos.$servico'
 import { Route as UnidadesIndexRouteImport } from './routes/unidades.index'
@@ -44,6 +50,11 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DicionarioSstRoute = DicionarioSstRouteImport.update({
+  id: '/dicionario-sst',
+  path: '/dicionario-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EntendaSstRoute = EntendaSstRouteImport.update({
   id: '/entenda-sst',
   path: '/entenda-sst',
@@ -52,6 +63,21 @@ const EntendaSstRoute = EntendaSstRouteImport.update({
 const ExameAdmissionalRoute = ExameAdmissionalRouteImport.update({
   id: '/exame-admissional',
   path: '/exame-admissional',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InovacaoRoute = InovacaoRouteImport.update({
+  id: '/inovacao',
+  path: '/inovacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasSstRoute = NoticiasSstRouteImport.update({
+  id: '/noticias-sst',
+  path: '/noticias-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedeCredenciadaRoute = RedeCredenciadaRouteImport.update({
+  id: '/rede-credenciada',
+  path: '/rede-credenciada',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SejaUmFranqueadoRoute = SejaUmFranqueadoRouteImport.update({
@@ -67,6 +93,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogArtigoRoute = BlogArtigoRouteImport.update({
+  id: '/blog/$artigo',
+  path: '/blog/$artigo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
@@ -101,13 +137,19 @@ export interface FileRoutesByFullPath {
   '/calendario-sst': typeof CalendarioSstRoute
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
+  '/dicionario-sst': typeof DicionarioSstRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/exame-admissional': typeof ExameAdmissionalRoute
+  '/inovacao': typeof InovacaoRoute
+  '/noticias-sst': typeof NoticiasSstRoute
+  '/rede-credenciada': typeof RedeCredenciadaRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
+  '/blog/$artigo': typeof BlogArtigoRoute
   '/servicos/$servico': typeof ServicosServicoRoute
   '/unidades/$cidade': typeof UnidadesCidadeRoute
+  '/blog/': typeof BlogIndexRoute
   '/servicos/': typeof ServicosIndexRoute
   '/unidades/': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -117,13 +159,19 @@ export interface FileRoutesByTo {
   '/calendario-sst': typeof CalendarioSstRoute
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
+  '/dicionario-sst': typeof DicionarioSstRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/exame-admissional': typeof ExameAdmissionalRoute
+  '/inovacao': typeof InovacaoRoute
+  '/noticias-sst': typeof NoticiasSstRoute
+  '/rede-credenciada': typeof RedeCredenciadaRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
+  '/blog/$artigo': typeof BlogArtigoRoute
   '/servicos/$servico': typeof ServicosServicoRoute
   '/unidades/$cidade': typeof UnidadesCidadeRoute
+  '/blog': typeof BlogIndexRoute
   '/servicos': typeof ServicosIndexRoute
   '/unidades': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -134,13 +182,19 @@ export interface FileRoutesById {
   '/calendario-sst': typeof CalendarioSstRoute
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
+  '/dicionario-sst': typeof DicionarioSstRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/exame-admissional': typeof ExameAdmissionalRoute
+  '/inovacao': typeof InovacaoRoute
+  '/noticias-sst': typeof NoticiasSstRoute
+  '/rede-credenciada': typeof RedeCredenciadaRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
+  '/blog/$artigo': typeof BlogArtigoRoute
   '/servicos/$servico': typeof ServicosServicoRoute
   '/unidades/$cidade': typeof UnidadesCidadeRoute
+  '/blog/': typeof BlogIndexRoute
   '/servicos/': typeof ServicosIndexRoute
   '/unidades/': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -152,13 +206,19 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/clientes'
     | '/contato'
+    | '/dicionario-sst'
     | '/entenda-sst'
     | '/exame-admissional'
+    | '/inovacao'
+    | '/noticias-sst'
+    | '/rede-credenciada'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
+    | '/blog/$artigo'
     | '/servicos/$servico'
     | '/unidades/$cidade'
+    | '/blog/'
     | '/servicos/'
     | '/unidades/'
     | '/lovable/email/transactional/preview'
@@ -168,13 +228,19 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/clientes'
     | '/contato'
+    | '/dicionario-sst'
     | '/entenda-sst'
     | '/exame-admissional'
+    | '/inovacao'
+    | '/noticias-sst'
+    | '/rede-credenciada'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
+    | '/blog/$artigo'
     | '/servicos/$servico'
     | '/unidades/$cidade'
+    | '/blog'
     | '/servicos'
     | '/unidades'
     | '/lovable/email/transactional/preview'
@@ -184,13 +250,19 @@ export interface FileRouteTypes {
     | '/calendario-sst'
     | '/clientes'
     | '/contato'
+    | '/dicionario-sst'
     | '/entenda-sst'
     | '/exame-admissional'
+    | '/inovacao'
+    | '/noticias-sst'
+    | '/rede-credenciada'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
+    | '/blog/$artigo'
     | '/servicos/$servico'
     | '/unidades/$cidade'
+    | '/blog/'
     | '/servicos/'
     | '/unidades/'
     | '/lovable/email/transactional/preview'
@@ -201,13 +273,19 @@ export interface RootRouteChildren {
   CalendarioSstRoute: typeof CalendarioSstRoute
   ClientesRoute: typeof ClientesRoute
   ContatoRoute: typeof ContatoRoute
+  DicionarioSstRoute: typeof DicionarioSstRoute
   EntendaSstRoute: typeof EntendaSstRoute
   ExameAdmissionalRoute: typeof ExameAdmissionalRoute
+  InovacaoRoute: typeof InovacaoRoute
+  NoticiasSstRoute: typeof NoticiasSstRoute
+  RedeCredenciadaRoute: typeof RedeCredenciadaRoute
   SejaUmFranqueadoRoute: typeof SejaUmFranqueadoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
+  BlogArtigoRoute: typeof BlogArtigoRoute
   ServicosServicoRoute: typeof ServicosServicoRoute
   UnidadesCidadeRoute: typeof UnidadesCidadeRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
   UnidadesIndexRoute: typeof UnidadesIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -243,6 +321,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dicionario-sst': {
+      id: '/dicionario-sst'
+      path: '/dicionario-sst'
+      fullPath: '/dicionario-sst'
+      preLoaderRoute: typeof DicionarioSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/entenda-sst': {
       id: '/entenda-sst'
       path: '/entenda-sst'
@@ -255,6 +340,27 @@ declare module '@tanstack/react-router' {
       path: '/exame-admissional'
       fullPath: '/exame-admissional'
       preLoaderRoute: typeof ExameAdmissionalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inovacao': {
+      id: '/inovacao'
+      path: '/inovacao'
+      fullPath: '/inovacao'
+      preLoaderRoute: typeof InovacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias-sst': {
+      id: '/noticias-sst'
+      path: '/noticias-sst'
+      fullPath: '/noticias-sst'
+      preLoaderRoute: typeof NoticiasSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rede-credenciada': {
+      id: '/rede-credenciada'
+      path: '/rede-credenciada'
+      fullPath: '/rede-credenciada'
+      preLoaderRoute: typeof RedeCredenciadaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/seja-um-franqueado': {
@@ -276,6 +382,20 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$artigo': {
+      id: '/blog/$artigo'
+      path: '/blog/$artigo'
+      fullPath: '/blog/$artigo'
+      preLoaderRoute: typeof BlogArtigoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicos/': {
@@ -321,13 +441,19 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarioSstRoute: CalendarioSstRoute,
   ClientesRoute: ClientesRoute,
   ContatoRoute: ContatoRoute,
+  DicionarioSstRoute: DicionarioSstRoute,
   EntendaSstRoute: EntendaSstRoute,
   ExameAdmissionalRoute: ExameAdmissionalRoute,
+  InovacaoRoute: InovacaoRoute,
+  NoticiasSstRoute: NoticiasSstRoute,
+  RedeCredenciadaRoute: RedeCredenciadaRoute,
   SejaUmFranqueadoRoute: SejaUmFranqueadoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
+  BlogArtigoRoute: BlogArtigoRoute,
   ServicosServicoRoute: ServicosServicoRoute,
   UnidadesCidadeRoute: UnidadesCidadeRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
   UnidadesIndexRoute: UnidadesIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

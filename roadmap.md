@@ -48,3 +48,10 @@
 - [ ] Depoimentos reais autorizados (src/lib/depoimentos.ts).
 - [ ] Código do Google Analytics 4 (MEDICAO_ID em src/lib/medicao.ts) para ligar a medição.
 - [ ] Revisão médica da página Exame admissional.
+
+- [x] Dicionário de SST, notícias com link para a fonte e Blog, ligados ao Entenda SST.
+- [x] Páginas Inovação e Rede credenciada.
+- [x] Unidades com galeria, Google Maps, atalhos de WhatsApp e rede credenciada.
+- [x] Menu com painéis e rodapé com as unidades; nenhuma imagem repetida na mesma página.
+- [ ] Revisão técnica do dicionário e dos artigos do blog.
+- [ ] Endereço e lista de exames de Blumenau, horários das quatro unidades.

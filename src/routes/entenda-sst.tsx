@@ -4,7 +4,8 @@ import { FaqSst } from "@/components/FaqSst";
 import { NewsletterArea } from "@/components/forms/NewsletterArea";
 import { InstagramPosts } from "@/components/InstagramPosts";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
-import { FOTOS } from "@/components/site/Foto";
+import { BlogPrevia, DicionarioPrevia, NavConteudo, NoticiasPrevia } from "@/components/site/Conteudo";
+import { desenho } from "@/components/site/Foto";
 import { usePaginaPronta, useSite } from "@/components/site/SiteLayout";
 import { SstExplica } from "@/components/SstExplica";
 import { whatsappNumber } from "@/lib/site-conteudo";
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/entenda-sst")({
   staticData: { sitemap: true },
   head: () =>
     cabecalhoDaPagina(
-      "Entenda SST: o que é, NRs, eSocial e perguntas frequentes | Grupo Altamed",
+      "Entenda SST: guia, dicionário, notícias e perguntas frequentes | Grupo Altamed",
       "Guia simples de Saúde e Segurança do Trabalho: o que é SST, por que é obrigatória, principais NRs, eSocial e as dúvidas mais comuns das empresas.",
       "/entenda-sst",
     ),
@@ -29,10 +30,14 @@ function PaginaEntendaSst() {
       <PageHero
         etiqueta="Entenda SST"
         titulo="Saúde e Segurança do Trabalho, sem complicação."
-        texto="Um guia em linguagem simples, as perguntas que mais ouvimos e conteúdo novo toda semana."
-        foto={FOTOS.capacete}
+        texto="Um guia em linguagem simples, dicionário de siglas, notícias com link para a fonte e artigos para o seu dia a dia."
+        foto={desenho("entenda", "Profissional apresentando os temas de saúde e segurança em um quadro")}
       />
+      <NavConteudo />
       <SstExplica whatsapp={whatsappNumber} />
+      <DicionarioPrevia />
+      <NoticiasPrevia />
+      <BlogPrevia />
       <FaqSst whatsapp={whatsappNumber} />
       <section className="section section-reveal insta-section" id="instagram">
         <div className="container">

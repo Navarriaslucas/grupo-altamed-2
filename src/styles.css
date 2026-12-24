@@ -1598,82 +1598,11 @@ em {
   font-size: 0.92rem;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
-}
-
 /* Logo clara no rodapé (caixa branca para a logo original) */
-.footer-logo-wrap .brand {
-  display: inline-block;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--surface);
-}
-
-.footer-desc {
-  margin: 20px 0;
-}
-
-.footer-socials {
-  display: flex;
-  gap: 10px;
-}
-
-.footer-socials a {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--primary-foreground) 9%, transparent);
-  color: var(--primary-foreground);
-  transition: background 0.3s;
-}
-
-.footer-socials a:hover {
-  background: var(--cheio);
-}
-
-.footer-heading {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--primary-foreground);
-  font-size: 1rem;
-  margin-bottom: 18px;
-}
-
-.footer-links-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.footer-links-list a:hover {
-  color: var(--accent);
-}
-
 .work-with-us-footer-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.footer-ead-link {
-  color: var(--accent);
-}
-
-.footer-units-list {
-  display: grid;
-  gap: 10px;
-}
-
-.footer-units-list strong {
-  color: var(--primary-foreground);
 }
 
 .footer-bottom {
@@ -2289,13 +2218,6 @@ em {
 .contact-form select,
 .contact-form textarea,
 .phone-list a,
-.footer-socials a {
-  border-radius: 2px;
-}
-.footer-logo-wrap .brand {
-  padding: 0;
-  background: transparent;
-}
 .site-footer {
   background: #102d31;
 }
@@ -6905,10 +6827,6 @@ a:hover > .need-link {
   background: var(--cheio);
   color: var(--primary-foreground);
 }
-.footer-heading-extra {
-  margin-top: 24px;
-}
-
 /* ---------- Página de cada serviço ---------- */
 .srv-pagina .eyebrow {
   color: var(--sv-cor);

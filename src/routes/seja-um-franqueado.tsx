@@ -5,7 +5,7 @@ import { usePaginaPronta, useSite } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
 import { RESUMO } from "@/components/ServicosPainel";
 import { Numeros } from "@/components/site/Blocos";
-import { Foto, FOTOS } from "@/components/site/Foto";
+import { desenho, Foto, FOTOS } from "@/components/site/Foto";
 import { Duvidas } from "@/components/site/Vendas";
 import { linkWhatsapp, serviceTabs } from "@/lib/site-conteudo";
 import betoImg from "@/assets/beto-assistente.webp";
@@ -41,7 +41,7 @@ function PaginaFranquias() {
     <section className="section section-reveal franquia-numeros" aria-label="O Grupo Altamed em números"><Numeros /></section>
     <section className="tela section-reveal" aria-labelledby="franquia-marca">
       <div className="container franquia-marca-grade">
-        <Foto foto={FOTOS.dupla} className="foto-marca" />
+        <Foto foto={desenho("franquia", "Duas pessoas em frente a uma unidade")} className="foto-marca" />
         <div>
           <h2 id="franquia-marca">Uma marca com cinco frentes de serviço.</h2>
           <p className="tela-texto">Toda empresa com empregados precisa cuidar de saúde e segurança do trabalho. O Grupo Altamed atende essa rotina de ponta a ponta.</p>

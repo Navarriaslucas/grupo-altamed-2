@@ -158,7 +158,7 @@ function PaginaUnidades() {
       <SantaCatarina />
       <MapaCobertura />
       <FormasDeAtender />
-      <Duvidas titulo="Antes de levar a sua equipe." foto={FOTOS.equipe} fundo="tela-suave" />
+      <Duvidas titulo="Antes de levar a sua equipe." fundo="tela-suave" />
       <CtaFinal titulo="Sua empresa fica em outra cidade?" texto="Atendemos pela rede credenciada em todos os estados. Conte onde você está." />
     </>
   );
