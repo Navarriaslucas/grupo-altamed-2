@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { RESUMO, ServicosPainel, TEMA, TEMA_PADRAO } from "@/components/ServicosPainel";
 import { CtaFinal } from "@/components/site/Blocos";
 import { ImagemServico } from "@/components/site/ServicoLayouts";
@@ -70,6 +70,7 @@ function PaginaServicos() {
                   </span>
                   <h3>{s.title}</h3>
                   <p>{RESUMO[s.id]?.paraQuem}</p>
+                  <ul className="vitrine-itens">{s.cards.map((c) => <li key={c.title}><Check size={16} aria-hidden="true" /> {c.title}</li>)}</ul>
                   <span className="need-link">
                     Ver detalhes <ArrowRight size={16} aria-hidden="true" />
                   </span></div>

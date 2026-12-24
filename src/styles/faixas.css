@@ -1,5 +1,5 @@
 /* =============================================================================
-   FAIXAS — cabeçalho turquesa, fundos alternados, modo escuro e peças das unidades.
+   FAIXAS — cabeçalho verde, fundos alternados, modo escuro e peças das unidades.
    Carregado depois de claro.css e antes de transicoes.css (src/routes/__root.tsx).
 
    Como funciona: cada faixa redefine as mesmas variáveis de cor (texto, borda, cartão,
@@ -10,7 +10,9 @@
 :root {
   --turquesa: #15aca7;
   --turquesa-texto: #04252a; /* branco sobre o turquesa não dá leitura */
+  --turquesa-claro: #5fd6cd;
   --verde-forte: #07585b;
+  --verde-topo: #04403f;
 }
 
 /* ---------- Modo escuro ---------- */
@@ -29,6 +31,7 @@ html.escuro {
   --cinza: oklch(0.33 0.03 205);
   --turquesa: #119792;
   --verde-forte: #064448;
+  --verde-topo: #032c2e;
   --shadow-soft: 0 18px 40px -22px #000;
   --marca-dagua: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 360' fill='none' stroke='%2315393d' stroke-width='52' stroke-linecap='round' stroke-linejoin='round'><path d='M46 236 156 46 266 236'/><path d='M126 314 226 196 266 314 354 236'/></svg>");
   background: var(--papel);
@@ -109,14 +112,14 @@ html:not(.escuro) .contact-section .contact-form {
   --surface: #fff;
 }
 
-/* ---------- Cabeçalho turquesa ---------- */
+/* ---------- Cabeçalho verde, com detalhes em turquesa ---------- */
 .altamed-main .site-header {
-  border-bottom: 0;
-  background: var(--turquesa);
-  color: var(--turquesa-texto);
+  border-bottom: 3px solid var(--turquesa);
+  background: var(--verde-forte);
+  color: #fff;
 }
 .altamed-main .barra-apoio {
-  background: var(--verde-forte);
+  background: var(--verde-topo);
 }
 .altamed-main .barra-apoio :is(.container > a, .barra-apoio-vagas, .cliente-botao),
 .altamed-main .barra-apoio :is(.container > a, .barra-apoio-vagas, .cliente-botao):hover {
@@ -148,46 +151,47 @@ html:not(.escuro) .contact-section .contact-form {
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--turquesa-texto);
+  color: #fff;
   transition: background 0.2s var(--ease);
 }
 .botao-tema:hover {
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.14);
 }
 .altamed-main .site-header .menu-button {
   background: none;
-  color: var(--turquesa-texto);
+  color: #fff;
 }
 .site-header :is(a, button):focus-visible {
-  outline: 2px solid var(--turquesa-texto);
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
 .altamed-main .site-header .header-cta {
-  background: #fff;
-  color: #07585b;
+  background: var(--turquesa);
+  color: var(--turquesa-texto);
   box-shadow: none;
 }
 .altamed-main .site-header .header-cta:hover {
-  background: #e4f6f2;
+  background: var(--turquesa-claro);
 }
 @media (min-width: 901px) {
   .altamed-main .site-header .main-nav > a,
   .altamed-main .site-header .nav-grupo > button {
-    color: var(--turquesa-texto);
+    color: #fff;
   }
   .altamed-main .site-header .main-nav > a::after {
-    background: var(--turquesa-texto);
+    background: var(--turquesa-claro);
   }
   .altamed-main .site-header .nav-grupo > button.is-active {
     text-decoration: underline;
+    text-decoration-color: var(--turquesa-claro);
     text-decoration-thickness: 2px;
     text-underline-offset: 8px;
   }
   .altamed-main .site-header .main-nav > .nav-franquia {
-    border-color: currentColor;
+    border-color: var(--turquesa-claro);
   }
   .altamed-main .site-header .main-nav > .nav-franquia:is(:hover, .is-active) {
-    background: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.14);
   }
 }
 @media (max-width: 900px) {
@@ -310,12 +314,12 @@ h2 + .cidades-grade {
 }
 .cidade-servicos a {
   display: grid;
-  grid-template-columns: 26px minmax(0, 0.8fr) minmax(0, 1.2fr) 18px;
+  grid-template-columns: 48px minmax(0, 0.8fr) minmax(0, 1.2fr) 18px;
   gap: 20px;
   align-items: center;
   padding: 20px 12px;
 }
-.cidade-servicos svg {
+.cidade-servicos a > svg {
   color: var(--primary-strong);
   transition: translate 0.25s var(--ease);
 }
@@ -325,7 +329,7 @@ h2 + .cidades-grade {
 .cidade-servicos strong {
   font-size: 1.15rem;
 }
-.cidade-servicos span {
+.cidade-servicos a > span:not(.icone-turquesa) {
   color: var(--muted-foreground);
 }
 .estado-mapa {
@@ -570,11 +574,11 @@ h2 + .cidades-grade {
     margin: 0 12px 12px;
   }
   .cidade-servicos a {
-    grid-template-columns: 26px minmax(0, 1fr) 18px;
+    grid-template-columns: 48px minmax(0, 1fr) 18px;
     gap: 6px 16px;
     padding: 16px 0;
   }
-  .cidade-servicos a > span {
+  .cidade-servicos a > span:not(.icone-turquesa) {
     grid-row: 2;
     grid-column: 2;
   }
@@ -639,5 +643,252 @@ html.escuro .altamed-main {
   }
   .altamed-main .site-header .main-nav > .nav-franquia {
     padding-inline: 10px;
+  }
+}
+
+/* ---------- Ícones em turquesa e telas de explicação ---------- */
+.icone-turquesa {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px 4px 14px 4px;
+  background: var(--turquesa);
+  color: var(--turquesa-texto);
+}
+html.escuro .icone-turquesa {
+  background: #2fb5ae;
+}
+.cartoes-icone {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr));
+  gap: 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cartoes-icone li {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--papel);
+}
+.cartoes-icone h3 {
+  margin: 18px 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.cartoes-icone p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.tela-media .cartoes-icone li {
+  border-color: transparent;
+  background: var(--menta);
+}
+.tela-topo + .tela-texto {
+  margin-top: -8px;
+}
+.novo-entrega > .icone-turquesa {
+  margin-bottom: 22px;
+}
+.novo-servico-seguranca .novo-entrega > .icone-turquesa {
+  margin: 0;
+}
+.guia-grade dt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.guia-grade dt .icone-turquesa {
+  width: 40px;
+  height: 40px;
+}
+.guia-grade dl > div {
+  align-items: center;
+}
+.sinais {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--turquesa);
+  border-radius: 0 12px 12px 0;
+  background: var(--menta);
+}
+.sinais h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+.sinais ul,
+.partes-colunas ul,
+.vitrine-itens,
+.tipos-exame {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sinais li {
+  padding: 5px 0;
+  color: var(--foreground);
+}
+.sinais svg {
+  color: var(--primary-strong);
+}
+.vitrine-itens {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 18px;
+}
+.vitrine-itens li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  font-size: 0.95rem;
+}
+.vitrine-itens svg,
+.tipos-exame svg {
+  flex: none;
+  color: var(--primary-strong);
+}
+.partes-grade {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.partes-grade > .foto-marca {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+.partes-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+.partes-colunas > div {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.partes-colunas > .partes-altamed {
+  border-color: transparent;
+  background: var(--menta-forte);
+}
+.partes-colunas h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+.partes-colunas h3 svg,
+.partes-colunas li svg {
+  flex: none;
+  color: var(--primary-strong);
+}
+.partes-colunas li {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  line-height: 1.45;
+}
+.partes-colunas li svg {
+  margin-top: 2px;
+}
+.tipos-exame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tipos-exame li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--papel);
+  font-weight: 600;
+}
+.cidade-nota {
+  margin: 24px 0 0;
+  color: var(--muted-foreground);
+}
+.cidade-endereco {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0 0;
+  color: var(--foreground);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cidade-endereco svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary-strong);
+}
+.cidade-abrir > span > svg {
+  flex: none;
+}
+.cidade-servicos small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.88rem;
+}
+.cidade-mapa {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+}
+html.escuro .altamed-main .site-header .header-cta {
+  background: #2fb5ae;
+}
+html.escuro .sv-faixa-nr {
+  background: #0b6769;
+  color: #fff;
+}
+@media (max-width: 1080px) {
+  .cartoes-icone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .partes-grade {
+    grid-template-columns: 1fr;
+  }
+  .partes-grade > .foto-marca {
+    height: 260px;
+  }
+}
+@media (max-width: 600px) {
+  .partes-colunas {
+    grid-template-columns: 1fr;
+  }
+  .cartoes-icone {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cartoes-icone li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    padding: 16px;
+  }
+  .cartoes-icone .icone-turquesa {
+    grid-row: span 2;
+  }
+  .cartoes-icone h3 {
+    margin-top: 0;
+  }
+  .cidade-mapa {
+    height: 320px;
   }
 }

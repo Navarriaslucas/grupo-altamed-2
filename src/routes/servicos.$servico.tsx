@@ -5,6 +5,7 @@ import { TEMA, TEMA_PADRAO } from "@/components/ServicosPainel";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { serviceTabs, servicoDetalhes, servicoPorId } from "@/lib/site-conteudo";
 import { FormasDeAtender, GuiaServico } from "@/components/site/Vendas";
+import { CartoesServico, PartesServico } from "@/components/site/ServicoExplica";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { LayoutMedicina, LayoutSeguranca, LayoutTreinamentos, LayoutOnline, LayoutAssessoria, PerguntasServico, OutrosServicos } from "@/components/site/ServicoLayouts";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
@@ -66,7 +67,9 @@ function PaginaServico() {
   const Layout = { medicina: LayoutMedicina, seguranca: LayoutSeguranca, treinamentos: LayoutTreinamentos, online: LayoutOnline, assessoria: LayoutAssessoria }[s.id] ?? LayoutMedicina;
   return <div style={estilo} className={`novo-servico novo-servico-${s.id}`}>
     <Layout s={s} />
+    <CartoesServico id={s.id} />
     <GuiaServico id={s.id} />
+    <PartesServico id={s.id} />
     {s.id !== "online" && s.id !== "assessoria" && <FormasDeAtender />}
     <PerguntasServico s={s} />
     <OutrosServicos s={s} />
