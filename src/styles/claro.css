@@ -127,6 +127,10 @@
 .coverage-badge :is(strong, svg) {
   color: var(--primary-strong);
 }
+.unidade-imagem img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
 .unidades-grade {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
@@ -135,6 +139,182 @@
 }
 .unidade-card:nth-child(n + 4) {
   grid-column: span 3;
+}
+
+/* ---------- OrkeSSTra (Plataforma.tsx) ---------- */
+.orkesstra-grade {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(36px, 6vw, 80px);
+  align-items: center;
+}
+.orkesstra-painel {
+  margin: 28px 0 20px;
+}
+.orkesstra-janela {
+  overflow: hidden;
+  border-radius: var(--recorte);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.orkesstra-janela > p {
+  margin: 0;
+  padding: 16px 24px 16px 44px;
+  background: var(--primary-strong);
+  color: #fff;
+  font-weight: 600;
+}
+.orkesstra-janela ul {
+  margin: 0;
+  padding: 8px 28px 24px;
+  list-style: none;
+}
+.orkesstra-janela li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+.orkesstra-janela li:last-child {
+  border-bottom: 0;
+}
+.orkesstra-janela li svg {
+  color: var(--primary-strong);
+}
+.orkesstra-janela li span {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #eef2f3;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.orkesstra-janela li .em-dia {
+  background: var(--menta);
+  color: var(--primary-strong);
+}
+.orkesstra-janela li .a-vencer {
+  background: #fdf0d5;
+  color: #7a4b00;
+}
+.orkesstra-painel figcaption {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+.orkesstra-lista,
+.sc-lista,
+.parceiros-passos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.orkesstra-lista li {
+  display: flex;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--primary-strong) 18%, transparent);
+}
+.orkesstra-lista li:last-child {
+  border-bottom: 0;
+}
+:is(.orkesstra-lista, .sc-lista, .parceiros-passos) svg {
+  flex: none;
+  color: var(--primary-strong);
+}
+:is(.orkesstra-lista, .sc-lista, .parceiros-passos) h3 {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+:is(.orkesstra-lista, .sc-lista, .parceiros-passos) p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* ---------- Rede de parceiros (Plataforma.tsx) ---------- */
+.parceiros-cartao {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--border);
+  border-radius: var(--recorte);
+  background: #fff var(--marca-dagua) no-repeat left -60px bottom -90px / 340px;
+}
+.parceiros-texto .button {
+  margin-top: 24px;
+}
+.parceiros-nota {
+  margin: 14px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+.parceiros-passos {
+  display: grid;
+  gap: 16px;
+}
+.parceiros-passos li {
+  display: flex;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 28px 8px 28px 8px;
+  background: var(--menta);
+}
+.parceiros-passos li:nth-child(2) {
+  margin-left: 28px;
+}
+.parceiros-passos li:nth-child(3) {
+  margin-left: 56px;
+}
+
+/* ---------- Santa Catarina (unidades.tsx) ---------- */
+.sc-grade {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.sc-mapa {
+  width: 100%;
+  height: auto;
+}
+.sc-mapa path {
+  fill: var(--primary-strong);
+}
+.sc-mapa text {
+  fill: #fff;
+  font-size: 3.4px;
+  font-weight: 700;
+}
+.sc-ponto {
+  fill: #fff;
+}
+.sc-halo {
+  fill: #fff;
+  opacity: 0.3;
+}
+.sc-lista {
+  margin: 24px 0 28px;
+}
+.sc-lista li {
+  display: flex;
+  gap: 18px;
+  padding: 14px 0;
+}
+@media (max-width: 900px) {
+  .orkesstra-grade,
+  .parceiros-cartao,
+  .sc-grade {
+    grid-template-columns: 1fr;
+  }
+  .parceiros-passos li:nth-child(n) {
+    margin-left: 0;
+  }
 }
 
 /* Textos pequenos em verde usam o tom mais forte, para ler bem no fundo claro */

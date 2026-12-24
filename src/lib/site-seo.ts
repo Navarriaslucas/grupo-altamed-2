@@ -16,9 +16,12 @@ export const VAGAS_URL = "";
 // Unidades próprias: fonte única para telefones (contato, rodapé, página Unidades e JSON-LD).
 // "atendimento" = unidade que recebe empresas e colaboradores; "tecnologia" = base de sistemas do grupo.
 // ATENÇÃO: Blumenau substituiu Barra Bonita; o telefone ainda é o anterior até a Altamed informar o novo.
+// Fotos: src/assets/unidades/<id>.jpg. Ao trocar a ilustração pela foto real (mesmo nome de arquivo),
+// mude fotoReal para true: some a legenda "Imagem ilustrativa".
 export const units = [
   {
     id: "campinas",
+    fotoReal: false,
     city: "Campinas",
     uf: "SP",
     tipo: "atendimento",
@@ -29,6 +32,7 @@ export const units = [
   },
   {
     id: "sao-paulo",
+    fotoReal: false,
     city: "São Paulo",
     uf: "SP",
     tipo: "atendimento",
@@ -39,6 +43,7 @@ export const units = [
   },
   {
     id: "valinhos",
+    fotoReal: false,
     city: "Valinhos",
     uf: "SP",
     tipo: "atendimento",
@@ -49,30 +54,36 @@ export const units = [
   },
   {
     id: "blumenau-atendimento",
+    fotoReal: false,
     city: "Blumenau",
     uf: "SC",
     tipo: "atendimento",
     papel: "Unidade de atendimento",
-    resumo: "Operação de atendimento do Grupo Altamed em Blumenau, no mesmo local da Base de Operações de Tecnologia.",
+    resumo: "Exames ocupacionais e apoio às empresas de Santa Catarina, no mesmo local da base de tecnologia.",
     display: "(14) 98807-4628",
     tel: "+5514988074628",
   },
   {
     id: "blumenau-tecnologia",
+    fotoReal: false,
     city: "Blumenau",
     uf: "SC",
     tipo: "tecnologia",
     papel: "Base de Operações de Tecnologia",
-    resumo: "Operação de tecnologia do grupo, no mesmo local da Unidade Blumenau de atendimento.",
+    resumo: "Cuida das operações de tecnologia do grupo, no mesmo local da unidade de atendimento.",
     display: "(14) 98807-4628",
     tel: "+5514988074628",
   },
 ] as const;
 
+// Plataforma de cursos online (EAD)
+export const EAD_URL = "https://grupoaltamed.formaedu.com.br/page/13/";
+
 // Acessos para clientes (botão "Área do cliente" no topo e no rodapé)
 export const ACESSOS_CLIENTE = [
   { nome: "SOC", descricao: "Sistema de gestão de saúde ocupacional", url: "https://sistema.soc.com.br/WebSoc/" },
   { nome: "OrkeSSTra", descricao: "Plataforma de gestão de SST para clientes", url: "https://orkesstra.app.br" },
+  { nome: "Cursos Online (EAD)", descricao: "Plataforma de treinamentos a distância", url: EAD_URL },
 ] as const;
 
 /** Título, descrição, Open Graph e canonical de uma página (use no head() da rota). */

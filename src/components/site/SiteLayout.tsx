@@ -185,7 +185,7 @@ function GrupoMenu({
   );
 }
 
-/** Botão "Área do cliente": abre os acessos ao SOC e ao OrkeSSTra. */
+/** Botão "Área do cliente": abre os acessos ao SOC, ao OrkeSSTra e ao EAD. */
 function AreaCliente({ aoEscolher }: { aoEscolher?: () => void }) {
   const { aberto, setAberto, caixa } = useLista();
   const id = useId();
@@ -289,7 +289,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -14% 0px" },
     );
     const visiveis = new Set<Element>();
     const recolher = new IntersectionObserver(
@@ -492,16 +492,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <a
-                      href="https://grupoaltamed.formaedu.com.br/page/13/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="footer-ead-link"
-                    >
-                      Plataforma de Cursos Online (EAD) ↗
-                    </a>
-                  </li>
                 </ul>
                 <h4 className="footer-heading footer-heading-extra">
                   <LogIn size={16} color="var(--primary)" /> Área do cliente
