@@ -12,10 +12,12 @@ import {
   ChevronDown,
   Computer,
   ExternalLink,
+  Handshake,
   Instagram,
   LogIn,
   Mail,
   Map,
+  MapPin,
   Menu,
   MessageCircle,
   ShieldCheck,
@@ -23,6 +25,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { RESUMO } from "@/components/ServicosPainel";
 import { LegalCenter, type LegalDoc } from "@/components/LegalCenter";
 import { linkWhatsapp, serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
 import { ACESSOS_CLIENTE, INSTAGRAM_URL, SITE_URL, units, VAGAS_URL } from "@/lib/site-seo";
@@ -45,14 +48,14 @@ export function usePaginaPronta() {
   useEffect(() => paginaPronta(), [paginaPronta]);
 }
 
-type ItemMenu = { rotulo: string; to: string; hash?: string };
-/** Menu em 5 entradas: as com `itens` abrem uma lista (no celular, a lista já aparece aberta). */
+type ItemMenu = { rotulo: string; to: string; hash?: string; resumo?: string };
+/** Menu: as entradas com `itens` abrem uma lista (no celular, a lista já aparece aberta). */
 const NAV: readonly (ItemMenu | { rotulo: string; itens: readonly ItemMenu[] })[] = [
   {
     rotulo: "Serviços",
     itens: [
-      { to: "/servicos", rotulo: "Todos os serviços" },
-      ...serviceTabs.map((s) => ({ to: `/servicos/${s.id}`, rotulo: s.title })),
+      ...serviceTabs.map((s) => ({ to: `/servicos/${s.id}`, rotulo: s.title, resumo: RESUMO[s.id]?.linha ?? "" })),
+      { to: "/servicos", rotulo: "Todos os serviços", resumo: "Compare o que entregamos em cada área" },
     ],
   },
   { to: "/clientes", rotulo: "Clientes" },
@@ -61,11 +64,10 @@ const NAV: readonly (ItemMenu | { rotulo: string; itens: readonly ItemMenu[] })[
     itens: [
       { to: "/sobre", rotulo: "Sobre o Grupo Altamed" },
       { to: "/unidades", rotulo: "Unidades" },
-      { to: "/seja-um-franqueado", rotulo: "Seja um franqueado" },
     ],
   },
   {
-    rotulo: "Conteúdo SST",
+    rotulo: "Conteúdo",
     itens: [
       { to: "/calendario-sst", rotulo: "Calendário SST 2027" },
       { to: "/entenda-sst", rotulo: "Entenda SST" },
@@ -129,7 +131,7 @@ function useLista() {
   return { aberto, setAberto, caixa };
 }
 
-/** Entrada do menu com lista (Serviços, O Grupo, Conteúdo SST). */
+/** Entrada do menu com lista (Serviços, O Grupo, Conteúdo). */
 function GrupoMenu({
   rotulo,
   itens,
@@ -156,7 +158,10 @@ function GrupoMenu({
         {rotulo} <ChevronDown size={14} aria-hidden="true" />
       </button>
       <p className="nav-grupo-titulo">{rotulo}</p>
-      <div id={id} className={`nav-grupo-lista${aberto ? " is-open" : ""}`}>
+      <div
+        id={id}
+        className={`nav-grupo-lista${aberto ? " is-open" : ""}${itens.some((i) => i.resumo) ? " is-larga" : ""}`}
+      >
         {itens.map((i) => (
           <Link
             key={i.rotulo}
@@ -169,7 +174,10 @@ function GrupoMenu({
               aoEscolher();
             }}
           >
-            {i.rotulo}
+            <span>
+              {i.rotulo}
+              {i.resumo && <small>{i.resumo}</small>}
+            </span>
           </Link>
         ))}
       </div>
@@ -178,8 +186,9 @@ function GrupoMenu({
 }
 
 /** Botão "Área do cliente": abre os acessos ao SOC e ao OrkeSSTra. */
-function AreaCliente({ aoEscolher }: { aoEscolher: () => void }) {
+function AreaCliente({ aoEscolher }: { aoEscolher?: () => void }) {
   const { aberto, setAberto, caixa } = useLista();
+  const id = useId();
 
   return (
     <div className="cliente-menu" ref={caixa}>
@@ -187,13 +196,13 @@ function AreaCliente({ aoEscolher }: { aoEscolher: () => void }) {
         type="button"
         className="cliente-botao"
         aria-expanded={aberto}
-        aria-controls="cliente-painel"
+        aria-controls={id}
         onClick={() => setAberto((v) => !v)}
       >
         <LogIn size={16} aria-hidden="true" /> Área do cliente
         <ChevronDown size={15} aria-hidden="true" className={aberto ? "is-open" : ""} />
       </button>
-      <div id="cliente-painel" className="cliente-painel" hidden={!aberto}>
+      <div id={id} className="cliente-painel" hidden={!aberto}>
         <p>Já é cliente? Acesse os sistemas:</p>
         {ACESSOS_CLIENTE.map((a) => (
           <a
@@ -203,7 +212,7 @@ function AreaCliente({ aoEscolher }: { aoEscolher: () => void }) {
             rel="noopener noreferrer"
             onClick={() => {
               setAberto(false);
-              aoEscolher();
+              aoEscolher?.();
             }}
           >
             <span>
@@ -331,6 +340,19 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <a className="pular-link" href="#conteudo">
           Pular para o conteúdo
         </a>
+        {/* Barra de apoio (computador): o que não é venda sai do menu principal */}
+        <div className="barra-apoio">
+          <div className="container">
+            <a href={linkWhatsapp("Olá, gostaria de falar com o Grupo Altamed.")} target="_blank" rel="noreferrer">
+              <MessageCircle size={15} aria-hidden="true" /> (11) 98392-7335
+            </a>
+            <Link to="/unidades">
+              <MapPin size={15} aria-hidden="true" /> Campinas, São Paulo, Valinhos e Blumenau
+            </Link>
+            <TrabalheConosco className="barra-apoio-vagas" size={15} />
+            <AreaCliente />
+          </div>
+        </div>
         <header className={`site-header${rolou ? " is-scrolled" : ""}`}>
           <div className="container header-inner">
             <Logo />
@@ -350,7 +372,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </Link>
                 ),
               )}
-              <AreaCliente aoEscolher={fecharMenu} />
+              <Link
+                to="/seja-um-franqueado"
+                className="nav-franquia"
+                activeProps={{ className: "nav-franquia is-active" }}
+                onClick={fecharMenu}
+              >
+                <Handshake size={17} aria-hidden="true" /> Seja um franqueado
+              </Link>
+              <div className="nav-so-celular">
+                <AreaCliente aoEscolher={fecharMenu} />
+              </div>
               <TrabalheConosco className="nav-work-link nav-so-celular" size={15} onClick={fecharMenu} />
             </nav>
 

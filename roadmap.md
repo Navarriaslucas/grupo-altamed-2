@@ -28,3 +28,8 @@
 - [x] Carrossel de clientes e página Clientes (com os setores atendidos).
 - [x] Menu reduzido a 5 entradas.
 - [ ] Confirmar com cada cliente a autorização de uso do logotipo.
+
+- [x] Fundo branco em todas as páginas, mais fotos e layouts diferentes.
+- [x] Cabeçalho em dois níveis, com "Seja um franqueado" sempre visível.
+- [x] Páginas internas mais completas (guia por serviço, formas de atender, dúvidas).
+- [ ] Revisão técnica dos guias de cada serviço (GUIAS em src/components/site/Vendas.tsx).

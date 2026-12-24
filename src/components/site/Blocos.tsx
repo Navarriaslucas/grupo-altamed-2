@@ -8,31 +8,37 @@ import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { ContatoForm } from "@/components/forms/ContatoForm";
 import { linkWhatsapp } from "@/lib/site-conteudo";
 import { formatarNumero, units, valorDoContador } from "@/lib/site-seo";
+import { Foto, FOTOS, type FotoSite } from "./Foto";
 import { useSite } from "./SiteLayout";
 
-/** Abertura das páginas internas: etiqueta, título (h1), texto e botões. */
+/** Abertura das páginas internas: etiqueta, título (h1), texto, botões e, se houver, uma foto ao lado. */
 export function PageHero({
   etiqueta,
   titulo,
   texto,
   children,
   style,
+  foto,
 }: {
   etiqueta: ReactNode;
   titulo: ReactNode;
   texto?: ReactNode;
   children?: ReactNode;
   style?: CSSProperties;
+  foto?: FotoSite;
 }) {
   return (
-    <section className="page-hero" {...(style ? { style } : {})}>
+    <section className={`page-hero${foto ? " com-foto" : ""}`} {...(style ? { style } : {})}>
       <div className="container page-hero-inner">
-        <p className="eyebrow">
-          <span /> {etiqueta}
-        </p>
-        <h1>{titulo}</h1>
-        {texto && <p className="page-hero-texto">{texto}</p>}
-        {children && <div className="page-hero-acoes">{children}</div>}
+        <div>
+          <p className="eyebrow">
+            <span /> {etiqueta}
+          </p>
+          <h1>{titulo}</h1>
+          {texto && <p className="page-hero-texto">{texto}</p>}
+          {children && <div className="page-hero-acoes">{children}</div>}
+        </div>
+        {foto && <Foto foto={foto} prioridade className="foto-marca" />}
       </div>
     </section>
   );
@@ -138,6 +144,7 @@ export function CtaFinal({
             <MessageCircle size={18} aria-hidden="true" /> Chamar no WhatsApp
           </a>
         </div>
+        <Foto foto={FOTOS.profissional} decorativa sizes="260px" className="cta-final-pessoa" />
       </div>
     </section>
   );

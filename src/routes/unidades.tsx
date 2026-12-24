@@ -2,11 +2,12 @@ import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Cpu, MapPin, MessageCircle, Stethoscope } from "lucide-react";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
+import { Foto, FOTOS } from "@/components/site/Foto";
 import { MapaCobertura } from "@/components/site/MapaCobertura";
-import { CampoVan } from "@/components/site/Secoes";
+import { Duvidas, FormasDeAtender } from "@/components/site/Vendas";
 import { linkWhatsapp } from "@/lib/site-conteudo";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
-import { cabecalhoDaPagina, srcSetCdn, units } from "@/lib/site-seo";
+import { cabecalhoDaPagina, units } from "@/lib/site-seo";
 
 import atendimento from "@/assets/blumenau-atendimento.png.asset.json";
 import tecnologiaImagem from "@/assets/blumenau-tecnologia.png.asset.json";
@@ -30,6 +31,7 @@ function PaginaUnidades() {
         etiqueta="Unidades"
         titulo="Perto da sua operação, em todo o Brasil."
         texto="Unidades de atendimento em São Paulo e Blumenau, Base de Operações de Tecnologia em Blumenau e rede credenciada nos 27 estados."
+        foto={FOTOS.unidade}
       />
       <section className="section section-reveal unidades-secao" aria-labelledby="unidades-titulo">
         <div className="container">
@@ -50,7 +52,7 @@ function PaginaUnidades() {
                   className={`unidade-card reveal-item${tecnologia ? " is-tecnologia" : ""}`}
                   style={{ "--i": i } as CSSProperties}
                 >
-                  {u.city === "Blumenau" && <figure className="unidade-imagem"><img src={(tecnologia ? tecnologiaImagem : atendimento).url} srcSet={srcSetCdn((tecnologia ? tecnologiaImagem : atendimento).url, [400, 800])} sizes="(max-width: 700px) 90vw, 33vw" width={1536} height={1024} loading="lazy" alt={tecnologia ? "Cena ilustrativa de colaboração em tecnologia" : "Cena ilustrativa de atendimento ocupacional"} /><figcaption>Imagem ilustrativa</figcaption></figure>}
+                  {u.city === "Blumenau" && <figure className="unidade-imagem"><Foto foto={{ src: (tecnologia ? tecnologiaImagem : atendimento).url, w: 1536, h: 1024, larguras: [400, 800], alt: tecnologia ? "Cena ilustrativa de colaboração em tecnologia" : "Cena ilustrativa de atendimento ocupacional" }} reserva={tecnologia ? FOTOS.esocial : FOTOS.equipe} sizes="(max-width: 700px) 90vw, 33vw" /><figcaption>Imagem ilustrativa</figcaption></figure>}
                   <span className="unidade-icone">
                     <Icone size={26} aria-hidden="true" />
                   </span>
@@ -82,7 +84,8 @@ function PaginaUnidades() {
         </div>
       </section>
       <MapaCobertura />
-      <CampoVan />
+      <FormasDeAtender />
+      <Duvidas titulo="Antes de levar a sua equipe." foto={FOTOS.equipe} />
       <CtaFinal titulo="Sua empresa fica em outra cidade?" texto="Atendemos pela rede credenciada em todos os estados. Conte onde você está." />
     </>
   );

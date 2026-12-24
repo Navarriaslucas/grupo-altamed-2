@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Laptop, Mail, MessageCircle } from "lucide-react";
 import { RESUMO, VISUAIS } from "@/components/ServicosPainel";
-import { srcSetCdn } from "@/lib/site-seo";
+import { Foto, FOTOS, type FotoSite } from "./Foto";
 import { linkWhatsapp, serviceTabs, servicoDetalhes } from "@/lib/site-conteudo";
 import medicina from "@/assets/blumenau-atendimento.png.asset.json";
 import seguranca from "@/assets/servico-seguranca.png.asset.json";
@@ -20,10 +20,19 @@ export const IMAGENS_SERVICOS: Record<string, { url: string; alt: string }> = {
   assessoria: { url: assessoria.url, alt: "Cena ilustrativa de planejamento e assessoria em SST" },
 };
 
+// Usada só se a foto do serviço ainda não estiver no ar
+const RESERVAS: Record<string, FotoSite> = {
+  medicina: FOTOS.equipe,
+  seguranca: FOTOS.capacete,
+  treinamentos: FOTOS.campo,
+  online: FOTOS.sala,
+  assessoria: FOTOS.esocial,
+};
+
 export function ImagemServico({ id, principal = false, className = "" }: { id: string; principal?: boolean; className?: string }) {
   const imagem = IMAGENS_SERVICOS[id] ?? IMAGENS_SERVICOS["medicina"]!;
   return <figure className={`novo-servico-foto ${className}`}>
-    <img src={imagem.url} srcSet={srcSetCdn(imagem.url, [480, 800, 1200, 1536])} sizes="(max-width: 900px) 92vw, 50vw" width={1536} height={1024} alt={imagem.alt} {...(principal ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async" />
+    <Foto foto={{ src: imagem.url, w: 1536, h: 1024, larguras: [480, 800, 1200, 1536], alt: imagem.alt }} reserva={RESERVAS[id] ?? FOTOS.equipe} prioridade={principal} />
     <figcaption>Imagem ilustrativa</figcaption>
   </figure>;
 }

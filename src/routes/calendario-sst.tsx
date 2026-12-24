@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalendarioSst } from "@/components/CalendarioSst";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { ANO_CALENDARIO, FILTROS, hojeEmBrasilia, mesEmDestaque, mesValido, type FiltroCalendario } from "@/lib/calendario-sst-2027";
+import { FOTOS } from "@/components/site/Foto";
+import { FormasDeAtender } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
 
@@ -34,6 +36,7 @@ function PaginaCalendario() {
         etiqueta={`Calendário ${ANO_CALENDARIO}`}
         titulo="Saúde e segurança do trabalho ao longo do ano."
         texto="As campanhas de cada mês, uma ideia de ação para a sua empresa, as datas de saúde e segurança e os feriados nacionais. Escolha um mês e toque nos dias marcados."
+        foto={FOTOS.sala}
       />
       <section className="section cal-secao" aria-label={`Calendário SST ${ANO_CALENDARIO}`}>
         <div className="container">
@@ -54,6 +57,7 @@ function PaginaCalendario() {
           />
         </div>
       </section>
+      <FormasDeAtender />
       <CtaFinal
         titulo="Quer levar essas campanhas para a sua empresa?"
         texto="Nossa equipe organiza palestras, ações de saúde e treinamentos ao longo do ano."

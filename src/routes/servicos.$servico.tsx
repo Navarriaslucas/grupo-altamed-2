@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { TEMA, TEMA_PADRAO } from "@/components/ServicosPainel";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { serviceTabs, servicoDetalhes, servicoPorId } from "@/lib/site-conteudo";
+import { FormasDeAtender, GuiaServico } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { LayoutMedicina, LayoutSeguranca, LayoutTreinamentos, LayoutOnline, LayoutAssessoria, PerguntasServico, OutrosServicos } from "@/components/site/ServicoLayouts";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
@@ -65,6 +66,8 @@ function PaginaServico() {
   const Layout = { medicina: LayoutMedicina, seguranca: LayoutSeguranca, treinamentos: LayoutTreinamentos, online: LayoutOnline, assessoria: LayoutAssessoria }[s.id] ?? LayoutMedicina;
   return <div style={estilo} className={`novo-servico novo-servico-${s.id}`}>
     <Layout s={s} />
+    <GuiaServico id={s.id} />
+    {s.id !== "online" && s.id !== "assessoria" && <FormasDeAtender />}
     <PerguntasServico s={s} />
     <OutrosServicos s={s} />
     <CtaFinal titulo={`Precisa de ${s.title}?`} servico={s.id} mensagemWhats={`Olá, gostaria de solicitar uma proposta comercial para o serviço: ${s.title}`} />
