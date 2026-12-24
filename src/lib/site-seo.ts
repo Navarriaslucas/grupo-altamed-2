@@ -15,12 +15,16 @@ export const VAGAS_URL = "";
 
 // Unidades próprias: fonte única para telefones (contato, rodapé, página Unidades e JSON-LD).
 // "atendimento" = unidade que recebe empresas e colaboradores; "tecnologia" = base de sistemas do grupo.
-// ATENÇÃO: Blumenau substituiu Barra Bonita; o telefone ainda é o anterior até a Altamed informar o novo.
+// endereco e horario: preencha aqui e eles aparecem na página da cidade, no botão "Abrir no mapa" e nos dados
+// para o Google. Vazio = o site não mostra (nunca inventar): a página oferece pedir pelo WhatsApp.
 // Fotos: src/assets/unidades/<id>.jpg. Ao trocar a ilustração pela foto real (mesmo nome de arquivo),
 // mude fotoReal para true: some a legenda "Imagem ilustrativa".
 export const units = [
   {
     id: "campinas",
+    pagina: "/unidades/campinas",
+    endereco: "" as string,
+    horario: "" as string,
     fotoReal: false,
     city: "Campinas",
     uf: "SP",
@@ -32,6 +36,9 @@ export const units = [
   },
   {
     id: "sao-paulo",
+    pagina: "/unidades/sao-paulo",
+    endereco: "Av. Rebouças, 353, conjunto 53, Cerqueira César" as string,
+    horario: "" as string,
     fotoReal: false,
     city: "São Paulo",
     uf: "SP",
@@ -43,6 +50,9 @@ export const units = [
   },
   {
     id: "valinhos",
+    pagina: "/unidades/valinhos",
+    endereco: "" as string,
+    horario: "" as string,
     fotoReal: false,
     city: "Valinhos",
     uf: "SP",
@@ -54,25 +64,31 @@ export const units = [
   },
   {
     id: "blumenau-atendimento",
+    pagina: "/unidades/blumenau",
+    endereco: "" as string,
+    horario: "" as string,
     fotoReal: false,
     city: "Blumenau",
     uf: "SC",
     tipo: "atendimento",
     papel: "Unidade de atendimento",
     resumo: "Exames ocupacionais e apoio às empresas de Santa Catarina, no mesmo local da base de tecnologia.",
-    display: "(14) 98807-4628",
-    tel: "+5514988074628",
+    display: "(11) 99788-6286",
+    tel: "+5511997886286",
   },
   {
     id: "blumenau-tecnologia",
+    pagina: "/unidades/blumenau",
+    endereco: "" as string,
+    horario: "" as string,
     fotoReal: false,
     city: "Blumenau",
     uf: "SC",
     tipo: "tecnologia",
     papel: "Base de Operações de Tecnologia",
     resumo: "Cuida das operações de tecnologia do grupo, no mesmo local da unidade de atendimento.",
-    display: "(14) 98807-4628",
-    tel: "+5514988074628",
+    display: "(11) 99788-6286",
+    tel: "+5511997886286",
   },
 ] as const;
 

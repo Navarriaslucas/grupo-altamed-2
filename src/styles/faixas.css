@@ -1,0 +1,643 @@
+/* =============================================================================
+   FAIXAS — cabeçalho turquesa, fundos alternados, modo escuro e peças das unidades.
+   Carregado depois de claro.css e antes de transicoes.css (src/routes/__root.tsx).
+
+   Como funciona: cada faixa redefine as mesmas variáveis de cor (texto, borda, cartão,
+   ícone). Quem está dentro dela já sai legível, sem regra própria.
+     (sem classe)  branco          .tela-media  verde médio
+     .tela-suave   verde-menta     .tela-forte  verde forte, só no que mais importa
+   ========================================================================== */
+:root {
+  --turquesa: #15aca7;
+  --turquesa-texto: #04252a; /* branco sobre o turquesa não dá leitura */
+  --verde-forte: #07585b;
+}
+
+/* ---------- Modo escuro ---------- */
+html.escuro {
+  color-scheme: dark;
+  --background: oklch(0.2 0.03 205);
+  --surface: oklch(0.255 0.036 205);
+  --papel: oklch(0.215 0.032 205);
+  --foreground: oklch(0.95 0.012 190);
+  --muted-foreground: oklch(0.78 0.025 195);
+  --primary: oklch(0.74 0.11 190);
+  --primary-strong: oklch(0.83 0.095 185);
+  --border: oklch(0.36 0.035 205);
+  --menta: oklch(0.27 0.046 195);
+  --menta-forte: oklch(0.4 0.07 185);
+  --cinza: oklch(0.33 0.03 205);
+  --turquesa: #119792;
+  --verde-forte: #064448;
+  --shadow-soft: 0 18px 40px -22px #000;
+  --marca-dagua: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 360' fill='none' stroke='%2315393d' stroke-width='52' stroke-linecap='round' stroke-linejoin='round'><path d='M46 236 156 46 266 236'/><path d='M126 314 226 196 266 314 354 236'/></svg>");
+  background: var(--papel);
+}
+/* Cor de cada serviço (vem no style do elemento): clara no texto, forte no preenchimento */
+html.escuro [style*="--sv-cor"] {
+  --sv-cor: #84d8cc !important;
+  --sv-suave: oklch(0.31 0.045 195) !important;
+  --sv-cheio: #0b6769;
+}
+/* Logotipos dos clientes foram feitos para fundo branco */
+html.escuro .clientes-faixa,
+html.escuro .clientes-mural li > div {
+  --foreground: oklch(0.2 0.04 235);
+  --primary-strong: oklch(0.45 0.11 200);
+  background: #fff;
+  color: var(--foreground);
+}
+
+/* ---------- Fundos ---------- */
+.altamed-main .tela-suave {
+  background: var(--menta);
+}
+.tela-media {
+  --foreground: #04252a;
+  --muted-foreground: #164345;
+  --primary: #07585b;
+  --primary-strong: #06494c;
+  --border: #6cb9a8;
+  --menta: #b9e8dc;
+  background: #93d8c8;
+  color: var(--foreground);
+}
+html.escuro .tela-media {
+  --foreground: oklch(0.95 0.012 190);
+  --muted-foreground: oklch(0.84 0.025 190);
+  --primary: #7fdcc8;
+  --primary-strong: #a5ead9;
+  --border: #25666a;
+  --menta: #155054;
+  background: #0d4145;
+}
+.tela-forte,
+.contact-section,
+.cta-final-inner {
+  --foreground: #fff;
+  --muted-foreground: #d3ebe7;
+  --primary: #7fdcc8;
+  --primary-strong: #a9ebdb;
+  --accent: #a9ebdb;
+  --primary-foreground: #fff;
+  --border: #2f7f80;
+  --menta: #126a6c;
+  --papel: #0c6265;
+  --surface: #0c6265;
+  color: var(--foreground);
+}
+.altamed-main :is(.tela-forte, .contact-section, .cta-final-inner) {
+  background: var(--verde-forte);
+}
+.altamed-main :is(.tela-forte, .contact-section, .cta-final-inner) .button:not(.form-button) {
+  background: #fff;
+  color: #07585b;
+}
+.altamed-main :is(.tela-forte, .contact-section, .cta-final-inner) .button:not(.form-button):hover {
+  background: #d9f4ec;
+}
+/* O formulário continua um cartão claro dentro da faixa forte (no escuro, ele acompanha o tema) */
+html:not(.escuro) .contact-section .contact-form {
+  --foreground: oklch(0.2 0.04 235);
+  --muted-foreground: oklch(0.48 0.03 230);
+  --primary: oklch(0.55 0.12 195);
+  --primary-strong: oklch(0.45 0.11 200);
+  --accent: oklch(0.86 0.09 170);
+  --border: oklch(0.86 0.02 210);
+  --menta: #e6f6f1;
+  --papel: #fff;
+  --surface: #fff;
+}
+
+/* ---------- Cabeçalho turquesa ---------- */
+.altamed-main .site-header {
+  border-bottom: 0;
+  background: var(--turquesa);
+  color: var(--turquesa-texto);
+}
+.altamed-main .barra-apoio {
+  background: var(--verde-forte);
+}
+.altamed-main .barra-apoio :is(.container > a, .barra-apoio-vagas, .cliente-botao),
+.altamed-main .barra-apoio :is(.container > a, .barra-apoio-vagas, .cliente-botao):hover {
+  color: #fff;
+}
+.altamed-main .barra-apoio :is(.container > a, .barra-apoio-vagas, .cliente-botao):hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.altamed-main .barra-apoio .cliente-botao[aria-expanded="true"] {
+  background: none;
+}
+.altamed-main .barra-apoio :is(a, button) > svg {
+  color: #9be8dc;
+}
+.altamed-main .barra-apoio .cliente-painel {
+  color: var(--foreground);
+}
+.altamed-main .barra-apoio .cliente-painel svg {
+  color: var(--primary);
+}
+.botao-tema {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--turquesa-texto);
+  transition: background 0.2s var(--ease);
+}
+.botao-tema:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.altamed-main .site-header .menu-button {
+  background: none;
+  color: var(--turquesa-texto);
+}
+.site-header :is(a, button):focus-visible {
+  outline: 2px solid var(--turquesa-texto);
+  outline-offset: 3px;
+}
+.altamed-main .site-header .header-cta {
+  background: #fff;
+  color: #07585b;
+  box-shadow: none;
+}
+.altamed-main .site-header .header-cta:hover {
+  background: #e4f6f2;
+}
+@media (min-width: 901px) {
+  .altamed-main .site-header .main-nav > a,
+  .altamed-main .site-header .nav-grupo > button {
+    color: var(--turquesa-texto);
+  }
+  .altamed-main .site-header .main-nav > a::after {
+    background: var(--turquesa-texto);
+  }
+  .altamed-main .site-header .nav-grupo > button.is-active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .altamed-main .site-header .main-nav > .nav-franquia {
+    border-color: currentColor;
+  }
+  .altamed-main .site-header .main-nav > .nav-franquia:is(:hover, .is-active) {
+    background: rgb(255 255 255 / 0.22);
+  }
+}
+@media (max-width: 900px) {
+  .altamed-main .header-inner {
+    gap: 4px;
+  }
+  .altamed-main .header-inner .brand {
+    margin-right: auto;
+  }
+  .altamed-main .main-nav {
+    color: var(--foreground);
+  }
+}
+
+/* ---------- Cartões das cidades ---------- */
+.cidades-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h2 + .cidades-grade {
+  margin-top: 32px;
+}
+.cidade-cartao {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--papel);
+}
+.cidade-cartao:first-child {
+  border-top-left-radius: 64px;
+}
+.cidade-cartao:last-child {
+  border-bottom-right-radius: 64px;
+}
+.cidade-abrir {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 4px;
+  padding-bottom: 16px;
+}
+.cidade-abrir img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 14px;
+  object-fit: cover;
+}
+.cidade-abrir > :not(img) {
+  margin-inline: 20px;
+}
+.cidade-abrir strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cidade-abrir > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+}
+.cidade-abrir > .cidade-ver {
+  margin-top: 8px;
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+.cidade-abrir:hover .cidade-ver {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cidade-whats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0 20px 20px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--cheio-forte);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.93rem;
+  transition: background 0.2s var(--ease);
+}
+.cidade-whats:hover {
+  background: #07585b;
+}
+#unidades .stats {
+  margin-top: 0;
+}
+.unidade-pagina {
+  margin-top: 12px;
+}
+
+/* ---------- Página da cidade ---------- */
+.cidade-foto {
+  margin: 0;
+}
+.cidade-foto figcaption {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  text-align: right;
+}
+.cidade-servicos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cidade-servicos li + li {
+  border-top: 1px solid color-mix(in oklab, var(--primary-strong) 22%, transparent);
+}
+.cidade-servicos a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 0.8fr) minmax(0, 1.2fr) 18px;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 12px;
+}
+.cidade-servicos svg {
+  color: var(--primary-strong);
+  transition: translate 0.25s var(--ease);
+}
+.cidade-servicos a:hover > svg:last-child {
+  translate: 5px 0;
+}
+.cidade-servicos strong {
+  font-size: 1.15rem;
+}
+.cidade-servicos span {
+  color: var(--muted-foreground);
+}
+.estado-mapa {
+  width: 100%;
+  height: auto;
+}
+.estado-mapa path {
+  fill: var(--menta);
+  stroke: var(--primary);
+}
+.estado-mapa text {
+  fill: var(--foreground);
+  font-weight: 700;
+}
+:is(.estado-mapa, .tela-forte .sc-mapa) .sc-ponto {
+  fill: #ffc857;
+}
+:is(.estado-mapa, .tela-forte .sc-mapa) .sc-halo {
+  fill: #ffc857;
+}
+.tela-forte .sc-mapa path {
+  fill: var(--menta);
+  stroke: var(--primary);
+  stroke-width: 0.5;
+}
+.cidade-proximas {
+  margin: 0 0 24px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.cidade-proximas strong {
+  color: var(--foreground);
+}
+
+/* ---------- Exame admissional ---------- */
+.passos-linha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.passos-linha li {
+  padding-top: 20px;
+  border-top: 3px solid var(--turquesa);
+}
+.passos-linha svg {
+  color: var(--primary-strong);
+}
+.passos-linha h3 {
+  margin: 14px 0 6px;
+  font-size: 1.15rem;
+}
+.passos-linha p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+/* ---------- Depoimentos ---------- */
+.depoimentos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.depoimentos-grade figure {
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.depoimentos-grade svg {
+  color: var(--primary);
+}
+.depoimentos-grade blockquote {
+  margin: 12px 0 20px;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.depoimentos-grade figcaption {
+  color: var(--muted-foreground);
+}
+.depoimentos-grade figcaption strong {
+  display: block;
+  color: var(--foreground);
+}
+
+/* ---------- Atendimento digital (Beto + OrkeSSTra) ---------- */
+#digital .orkesstra-painel {
+  margin: 0;
+}
+#digital .beto-tela {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+#digital .orkesstra-janela {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+#digital .beto-lista {
+  grid-column: auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+}
+
+/* ---------- Proposta em etapas ---------- */
+.contact-form .sf-chips .sf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  background: var(--papel);
+  color: var(--foreground);
+}
+.contact-form .sf-chips .sf-chip:has(input:checked) {
+  border-color: var(--primary-strong);
+  background: var(--menta);
+}
+.contact-form .sf-chips .sf-chip input[type="checkbox"] {
+  position: static;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #0b7f80;
+}
+.contact-section .phone-list small {
+  color: var(--muted-foreground);
+}
+.sf-etapa {
+  display: grid;
+  gap: 16px;
+}
+.sf-etapa[hidden] {
+  display: none;
+}
+.sf-progresso p {
+  margin: 0 0 12px;
+  color: var(--foreground);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+.sf-progresso small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.sf-progresso progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: var(--cinza);
+  appearance: none;
+}
+.sf-progresso progress::-webkit-progress-bar {
+  background: var(--cinza);
+}
+.sf-progresso progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: #15aca7;
+  transition: inline-size 0.35s var(--ease);
+}
+.sf-progresso progress::-moz-progress-bar {
+  border-radius: 3px;
+  background: #15aca7;
+}
+.sf-acoes {
+  display: flex;
+  gap: 12px;
+}
+.sf-acoes .form-button {
+  flex: 1;
+}
+.sf-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+.sf-voltar:hover {
+  background: var(--menta);
+}
+
+@media (max-width: 1080px) {
+  .cidades-grade,
+  .passos-linha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  #digital .beto-tela {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .cidades-grade,
+  .passos-linha {
+    grid-template-columns: 1fr;
+  }
+  .cidade-abrir {
+    grid-template-columns: 112px 1fr;
+    column-gap: 16px;
+    padding: 0 0 12px;
+  }
+  .cidade-abrir img {
+    grid-row: 1 / 5;
+    width: 112px;
+    height: 100%;
+    min-height: 112px;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .cidade-abrir > :not(img) {
+    margin-inline: 0 12px;
+  }
+  .cidade-abrir strong {
+    margin-top: 12px;
+  }
+  .cidade-cartao:first-child {
+    border-top-left-radius: 12px;
+  }
+  .cidade-cartao:last-child {
+    border-bottom-right-radius: 40px;
+  }
+  .cidade-whats {
+    margin: 0 12px 12px;
+  }
+  .cidade-servicos a {
+    grid-template-columns: 26px minmax(0, 1fr) 18px;
+    gap: 6px 16px;
+    padding: 16px 0;
+  }
+  .cidade-servicos a > span {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  #digital .beto-lista {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cidade-servicos svg,
+  .sf-progresso progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+/* ---------- Ajustes do modo escuro ---------- */
+html.escuro .service-cards-nav .service-tab-btn.active {
+  background: var(--menta-forte);
+  color: var(--foreground);
+}
+html.escuro .sf-check {
+  background: var(--menta);
+}
+html.escuro .unit-list span {
+  background: var(--menta-forte);
+}
+html.escuro .cal-dia.tipo-sst,
+html.escuro .cal-etiqueta.tipo-sst {
+  background: var(--menta-forte);
+  color: var(--foreground);
+}
+html.escuro .orkesstra-janela li .a-vencer {
+  background: #4a3a12;
+  color: #ffd98a;
+}
+.altamed-main .region-pill-btn:not(.active) {
+  color: var(--primary-strong);
+}
+html.escuro .altamed-main {
+  --cal-sst-forte: #ffc9a3;
+}
+
+/* O cabeçalho cabe na mesma margem do conteúdo, com o botão do tema na ponta */
+@media (min-width: 901px) {
+  .altamed-main .header-inner {
+    gap: clamp(10px, 1.6vw, 24px);
+  }
+  .altamed-main .main-nav {
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .botao-tema {
+    margin: 0 -8px 0 -10px;
+  }
+}
+/* Entre 901 e 1200 px o menu precisa do espaço: "Pedir proposta" continua na página */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .altamed-main .site-header .header-cta-wrapper {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 960px) {
+  .altamed-main .site-header .main-nav {
+    gap: 9px;
+  }
+  .altamed-main .site-header .main-nav > .nav-franquia {
+    padding-inline: 10px;
+  }
+}

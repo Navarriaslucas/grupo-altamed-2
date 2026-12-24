@@ -22,6 +22,9 @@ import {
   validarContatoSite,
   mensagemDeFranquia,
   ehPaginaFranquia,
+  INTERESSE_DO_SERVICO,
+  INTERESSES,
+  mensagemComUnidade,
   validarNewsletter,
   whatsappValido,
 } from "../src/lib/site-forms.ts";
@@ -283,4 +286,27 @@ test("encaminhamento identifica franquia sem alterar origem aceita", () => {
   assert.equal(ehPaginaFranquia("/seja-um-franqueado-outro"), false);
   assert.equal(mensagemDeFranquia("  Quero atuar em Blumenau.  "), "Interesse em franquia do Grupo Altamed.\nQuero atuar em Blumenau.");
   assert.equal(montarLead({ ...leadBase, email: "teste@example.com" }, "site_contato").origem, "site_contato");
+});
+
+test("Unidade escolhida vai na primeira linha da mensagem e cabe no limite da API", () => {
+  assert.equal(mensagemComUnidade("Quero proposta", "Campinas"), "Unidade escolhida: Campinas.\nQuero proposta");
+  assert.equal(mensagemComUnidade("", "Blumenau"), "Unidade escolhida: Blumenau.");
+  assert.equal(mensagemComUnidade("Quero proposta", ""), "Quero proposta");
+  // O campo aceita até 2.900 caracteres e a API, 3.000
+  assert.ok(mensagemComUnidade("x".repeat(2900), "São Paulo").length <= 3000);
+  for (const i of Object.values(INTERESSE_DO_SERVICO)) assert.ok(INTERESSES.some((x) => x.value === i));
+});
+
+test("Cada unidade aponta para a página da cidade e Blumenau usa o WhatsApp de Santa Catarina", () => {
+  assert.deepEqual([...new Set(units.map((u) => u.pagina))], [
+    "/unidades/campinas",
+    "/unidades/sao-paulo",
+    "/unidades/valinhos",
+    "/unidades/blumenau",
+  ]);
+  for (const u of units) {
+    // O número mostrado e o do link têm de ser o mesmo
+    assert.equal(`+55${u.display.replace(/\D/g, "")}`, u.tel);
+    if (u.city === "Blumenau") assert.equal(u.tel, "+5511997886286");
+  }
 });

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cpu, Handshake, MapPin, MessageCircle, Stethoscope } from "lucide-react";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { Foto, FOTOS } from "@/components/site/Foto";
@@ -7,28 +7,14 @@ import { MapaCobertura } from "@/components/site/MapaCobertura";
 import { Duvidas, FormasDeAtender } from "@/components/site/Vendas";
 import { brazilStates } from "@/lib/brazil-states";
 import { linkWhatsapp } from "@/lib/site-conteudo";
+import { FOTO_DA_UNIDADE } from "@/components/site/Unidades";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina, units } from "@/lib/site-seo";
-
-import fotoAtendimento from "@/assets/unidades/blumenau-atendimento.jpg";
-import fotoTecnologia from "@/assets/unidades/blumenau-tecnologia.jpg";
-import fotoCampinas from "@/assets/unidades/campinas.jpg";
-import fotoSaoPaulo from "@/assets/unidades/sao-paulo.jpg";
-import fotoValinhos from "@/assets/unidades/valinhos.jpg";
-
-// Para trocar uma foto, substitua o arquivo em src/assets/unidades mantendo o nome.
-const FOTO_DA_UNIDADE: Record<(typeof units)[number]["id"], string> = {
-  "campinas": fotoCampinas,
-  "sao-paulo": fotoSaoPaulo,
-  "valinhos": fotoValinhos,
-  "blumenau-atendimento": fotoAtendimento,
-  "blumenau-tecnologia": fotoTecnologia,
-};
 
 const BLUMENAU = units.find((u) => u.id === "blumenau-atendimento")!;
 const CONTORNO_SC = brazilStates.find((e) => e.uf === "SC")!.d;
 
-export const Route = createFileRoute("/unidades")({
+export const Route = createFileRoute("/unidades/")({
   staticData: { sitemap: true },
   head: () =>
     cabecalhoDaPagina(
@@ -42,7 +28,7 @@ export const Route = createFileRoute("/unidades")({
 /** Santa Catarina: atendimento e tecnologia em Blumenau e rede credenciada no estado. */
 function SantaCatarina() {
   return (
-    <section id="santa-catarina" className="tela tela-suave section-reveal" aria-labelledby="sc-titulo">
+    <section id="santa-catarina" className="tela tela-forte section-reveal" aria-labelledby="sc-titulo">
       <div className="container sc-grade">
         <svg className="sc-mapa" viewBox="288 461 84 57" role="img" aria-label="Mapa de Santa Catarina com Blumenau marcada">
           <path d={CONTORNO_SC} />
@@ -107,7 +93,7 @@ function PaginaUnidades() {
         texto="Unidades de atendimento em São Paulo e Blumenau, Base de Operações de Tecnologia em Blumenau e rede credenciada nos 27 estados."
         foto={FOTOS.unidade}
       />
-      <section className="section section-reveal unidades-secao" aria-labelledby="unidades-titulo">
+      <section className="section section-reveal unidades-secao tela-suave" aria-labelledby="unidades-titulo">
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">
@@ -142,7 +128,13 @@ function PaginaUnidades() {
                     <MapPin size={15} aria-hidden="true" /> {u.city} — {u.uf}
                   </p>
                   <p className="unidade-resumo">{u.resumo}</p>
+                  {!tecnologia && (
+                    <Link className="text-link unidade-pagina" to="/unidades/$cidade" params={{ cidade: u.pagina.replace("/unidades/", "") }}>
+                      Ver a página de {u.city} <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
                   <a
+                    data-unidade={u.pagina.replace("/unidades/", "")}
                     className="unidade-contato"
                     href={linkWhatsapp(
                       `Olá, falo pelo site do Grupo Altamed (${u.city} — ${u.papel}). Gostaria de falar sobre os serviços de SST.`,
@@ -166,7 +158,7 @@ function PaginaUnidades() {
       <SantaCatarina />
       <MapaCobertura />
       <FormasDeAtender />
-      <Duvidas titulo="Antes de levar a sua equipe." foto={FOTOS.equipe} />
+      <Duvidas titulo="Antes de levar a sua equipe." foto={FOTOS.equipe} fundo="tela-suave" />
       <CtaFinal titulo="Sua empresa fica em outra cidade?" texto="Atendemos pela rede credenciada em todos os estados. Conte onde você está." />
     </>
   );

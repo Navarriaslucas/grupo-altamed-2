@@ -14,12 +14,14 @@ import { Route as CalendarioSstRouteImport } from './routes/calendario-sst'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntendaSstRouteImport } from './routes/entenda-sst'
+import { Route as ExameAdmissionalRouteImport } from './routes/exame-admissional'
 import { Route as SejaUmFranqueadoRouteImport } from './routes/seja-um-franqueado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as UnidadesRouteImport } from './routes/unidades'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosServicoRouteImport } from './routes/servicos.$servico'
+import { Route as UnidadesIndexRouteImport } from './routes/unidades.index'
+import { Route as UnidadesCidadeRouteImport } from './routes/unidades.$cidade'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +49,11 @@ const EntendaSstRoute = EntendaSstRouteImport.update({
   path: '/entenda-sst',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExameAdmissionalRoute = ExameAdmissionalRouteImport.update({
+  id: '/exame-admissional',
+  path: '/exame-admissional',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SejaUmFranqueadoRoute = SejaUmFranqueadoRouteImport.update({
   id: '/seja-um-franqueado',
   path: '/seja-um-franqueado',
@@ -62,11 +69,6 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UnidadesRoute = UnidadesRouteImport.update({
-  id: '/unidades',
-  path: '/unidades',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -75,6 +77,16 @@ const ServicosIndexRoute = ServicosIndexRouteImport.update({
 const ServicosServicoRoute = ServicosServicoRouteImport.update({
   id: '/servicos/$servico',
   path: '/servicos/$servico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnidadesIndexRoute = UnidadesIndexRouteImport.update({
+  id: '/unidades/',
+  path: '/unidades/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnidadesCidadeRoute = UnidadesCidadeRouteImport.update({
+  id: '/unidades/$cidade',
+  path: '/unidades/$cidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -90,12 +102,14 @@ export interface FileRoutesByFullPath {
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/exame-admissional': typeof ExameAdmissionalRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
-  '/unidades': typeof UnidadesRoute
   '/servicos/$servico': typeof ServicosServicoRoute
+  '/unidades/$cidade': typeof UnidadesCidadeRoute
   '/servicos/': typeof ServicosIndexRoute
+  '/unidades/': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -104,12 +118,14 @@ export interface FileRoutesByTo {
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/exame-admissional': typeof ExameAdmissionalRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
-  '/unidades': typeof UnidadesRoute
   '/servicos/$servico': typeof ServicosServicoRoute
+  '/unidades/$cidade': typeof UnidadesCidadeRoute
   '/servicos': typeof ServicosIndexRoute
+  '/unidades': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -119,12 +135,14 @@ export interface FileRoutesById {
   '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
+  '/exame-admissional': typeof ExameAdmissionalRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
-  '/unidades': typeof UnidadesRoute
   '/servicos/$servico': typeof ServicosServicoRoute
+  '/unidades/$cidade': typeof UnidadesCidadeRoute
   '/servicos/': typeof ServicosIndexRoute
+  '/unidades/': typeof UnidadesIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -135,12 +153,14 @@ export interface FileRouteTypes {
     | '/clientes'
     | '/contato'
     | '/entenda-sst'
+    | '/exame-admissional'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
-    | '/unidades'
     | '/servicos/$servico'
+    | '/unidades/$cidade'
     | '/servicos/'
+    | '/unidades/'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,12 +169,14 @@ export interface FileRouteTypes {
     | '/clientes'
     | '/contato'
     | '/entenda-sst'
+    | '/exame-admissional'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
-    | '/unidades'
     | '/servicos/$servico'
+    | '/unidades/$cidade'
     | '/servicos'
+    | '/unidades'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -163,12 +185,14 @@ export interface FileRouteTypes {
     | '/clientes'
     | '/contato'
     | '/entenda-sst'
+    | '/exame-admissional'
     | '/seja-um-franqueado'
     | '/sitemap.xml'
     | '/sobre'
-    | '/unidades'
     | '/servicos/$servico'
+    | '/unidades/$cidade'
     | '/servicos/'
+    | '/unidades/'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -178,12 +202,14 @@ export interface RootRouteChildren {
   ClientesRoute: typeof ClientesRoute
   ContatoRoute: typeof ContatoRoute
   EntendaSstRoute: typeof EntendaSstRoute
+  ExameAdmissionalRoute: typeof ExameAdmissionalRoute
   SejaUmFranqueadoRoute: typeof SejaUmFranqueadoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
-  UnidadesRoute: typeof UnidadesRoute
   ServicosServicoRoute: typeof ServicosServicoRoute
+  UnidadesCidadeRoute: typeof UnidadesCidadeRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
+  UnidadesIndexRoute: typeof UnidadesIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -224,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntendaSstRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exame-admissional': {
+      id: '/exame-admissional'
+      path: '/exame-admissional'
+      fullPath: '/exame-admissional'
+      preLoaderRoute: typeof ExameAdmissionalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/seja-um-franqueado': {
       id: '/seja-um-franqueado'
       path: '/seja-um-franqueado'
@@ -245,13 +278,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/unidades': {
-      id: '/unidades'
-      path: '/unidades'
-      fullPath: '/unidades'
-      preLoaderRoute: typeof UnidadesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -264,6 +290,20 @@ declare module '@tanstack/react-router' {
       path: '/servicos/$servico'
       fullPath: '/servicos/$servico'
       preLoaderRoute: typeof ServicosServicoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unidades/': {
+      id: '/unidades/'
+      path: '/unidades'
+      fullPath: '/unidades/'
+      preLoaderRoute: typeof UnidadesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unidades/$cidade': {
+      id: '/unidades/$cidade'
+      path: '/unidades/$cidade'
+      fullPath: '/unidades/$cidade'
+      preLoaderRoute: typeof UnidadesCidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/transactional/preview': {
@@ -282,12 +322,14 @@ const rootRouteChildren: RootRouteChildren = {
   ClientesRoute: ClientesRoute,
   ContatoRoute: ContatoRoute,
   EntendaSstRoute: EntendaSstRoute,
+  ExameAdmissionalRoute: ExameAdmissionalRoute,
   SejaUmFranqueadoRoute: SejaUmFranqueadoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
-  UnidadesRoute: UnidadesRoute,
   ServicosServicoRoute: ServicosServicoRoute,
+  UnidadesCidadeRoute: UnidadesCidadeRoute,
   ServicosIndexRoute: ServicosIndexRoute,
+  UnidadesIndexRoute: UnidadesIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

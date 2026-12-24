@@ -1,43 +1,42 @@
 /**
  * Página inicial do Grupo Altamed (rota "/"), dividida em telas: cada tela tem
  * uma mensagem só e um layout próprio, sobre fundo claro. Ordem: abertura com os
- * clientes, o que muda, serviços, Beto, OrkeSSTra, estrutura, como funciona, parceiros,
- * dúvidas e proposta.
+ * clientes, unidades, serviços, o que muda, atendimento digital (Beto e OrkeSSTra), como
+ * funciona, parceiros, dúvidas e proposta. Os fundos se alternam (src/styles/faixas.css).
  * O índice lateral (IndiceTelas) leva de uma tela à outra.
  * As demais páginas ficam em arquivos próprios; cabeçalho e rodapé em
  * src/components/site/SiteLayout.tsx. Estilos em src/styles/telas.css e claro.css.
  */
 import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bell, CalendarCheck, MapPin, MessageCircle, MonitorCheck, UserPlus } from "lucide-react";
+import { ArrowRight, Award, Bell, CalendarCheck, MessageCircle, Receipt, Stethoscope, UserPlus } from "lucide-react";
 import { RESUMO } from "@/components/ServicosPainel";
 import { ContatoSecao, Numeros } from "@/components/site/Blocos";
 import { ClientesCarrossel } from "@/components/site/ClientesCarrossel";
 import { Foto, FOTOS, type FotoSite } from "@/components/site/Foto";
 import { IndiceTelas, type Tela } from "@/components/site/IndiceTelas";
-import { Orkesstra, Parceiros } from "@/components/site/Plataforma";
+import { PainelOrkesstra, Parceiros } from "@/components/site/Plataforma";
 import { ComoFunciona, Duvidas, OQueMuda } from "@/components/site/Vendas";
+import { CartoesCidades, Depoimentos } from "@/components/site/Unidades";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { LOGO_URL } from "@/components/site/Logo";
 import { campanhaDoMes, hojeEmBrasilia, MESES, mesEmDestaque } from "@/lib/calendario-sst-2027";
 import { linkWhatsapp, serviceTabs } from "@/lib/site-conteudo";
-import { jsonLdParaScript, montarJsonLd, SITE_URL, units } from "@/lib/site-seo";
+import { jsonLdParaScript, montarJsonLd, SITE_URL } from "@/lib/site-seo";
 import betoImg from "../assets/beto-assistente.webp";
 
 const TELAS: readonly Tela[] = [
   { id: "inicio", rotulo: "Início" },
-  { id: "o-que-muda", rotulo: "O que muda" },
+  { id: "unidades", rotulo: "Unidades" },
   { id: "solucoes", rotulo: "Serviços" },
-  { id: "beto", rotulo: "Atendimento digital" },
-  { id: "orkesstra", rotulo: "Plataforma" },
-  { id: "estrutura", rotulo: "Estrutura" },
+  { id: "o-que-muda", rotulo: "O que muda" },
+  { id: "digital", rotulo: "Atendimento digital" },
   { id: "como-funciona", rotulo: "Como funciona" },
   { id: "parceiros", rotulo: "Benefícios" },
   { id: "duvidas", rotulo: "Dúvidas" },
   { id: "proposta", rotulo: "Proposta" },
 ];
 
-// Cidades com atendimento, sem repetir Blumenau (duas operações no mesmo local)
 const FOTO_DO_SERVICO: Record<string, FotoSite> = {
   medicina: FOTOS.equipe,
   seguranca: FOTOS.capacete,
@@ -45,8 +44,6 @@ const FOTO_DO_SERVICO: Record<string, FotoSite> = {
   online: FOTOS.sala,
   assessoria: FOTOS.esocial,
 };
-
-const CIDADES = [...new Set(units.map((u) => `${u.city} (${u.uf})`))];
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -152,11 +149,22 @@ function Index() {
         <ClientesCarrossel />
       </div>
 
-      {/* 2. O QUE MUDA — o problema do RH e a resposta */}
-      <OQueMuda id="o-que-muda" />
+      {/* 2. UNIDADES — cada cidade com a sua página e o seu WhatsApp */}
+      <section id="unidades" className="tela tela-suave section-reveal" aria-labelledby="unidades-titulo">
+        <div className="container">
+          <div className="tela-topo">
+            <h2 id="unidades-titulo">Fale direto com a unidade mais perto.</h2>
+            <Link className="text-link" to="/unidades">
+              Rede credenciada em todo o Brasil <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <CartoesCidades />
+        </div>
+        <Numeros />
+      </section>
 
       {/* 3. SERVIÇOS — um em destaque e quatro ao lado, com o texto fora da foto */}
-      <section id="solucoes" className="tela tela-suave section-reveal" aria-labelledby="solucoes-titulo">
+      <section id="solucoes" className="tela section-reveal" aria-labelledby="solucoes-titulo">
         <div className="container">
           <div className="tela-topo">
             <h2 id="solucoes-titulo">Do que a sua empresa precisa?</h2>
@@ -192,17 +200,20 @@ function Index() {
         </div>
       </section>
 
-      {/* 4. BETO — o que o cliente ganha no dia a dia */}
-      <section id="beto" className="tela section-reveal" aria-labelledby="beto-titulo">
+      {/* 4. O QUE MUDA — o problema do RH e a resposta */}
+      <OQueMuda id="o-que-muda" />
+
+      {/* 5. ATENDIMENTO DIGITAL — o Beto no WhatsApp e o OrkeSSTra no portal */}
+      <section id="digital" className="tela section-reveal" aria-labelledby="digital-titulo">
         <div className="container beto-tela">
           <div className="beto-texto">
-            <h2 id="beto-titulo">Exame marcado pelo WhatsApp, sem ligação e sem planilha.</h2>
+            <h2 id="digital-titulo">O exame é marcado no WhatsApp. O resto está no portal.</h2>
             <p className="tela-texto">
-              O Beto é o assistente de inteligência artificial do Grupo Altamed. Ele atende o seu RH a qualquer hora, e
-              a nossa equipe assume a conversa quando for preciso.
+              O Beto, nosso assistente de inteligência artificial, atende o seu RH a qualquer hora, e a equipe assume a
+              conversa quando for preciso. No OrkeSSTra, a empresa acompanha tudo o que já foi feito.
             </p>
             <Link className="button" to="/contato">
-              Quero o Beto na minha empresa <ArrowRight size={18} aria-hidden="true" />
+              Quero isso na minha empresa <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <div className="beto-palco">
@@ -226,6 +237,7 @@ function Index() {
               <figcaption>Conversa ilustrativa</figcaption>
             </figure>
           </div>
+          <PainelOrkesstra />
           <ul className="beto-lista">
             <li>
               <CalendarCheck size={24} aria-hidden="true" />
@@ -240,48 +252,29 @@ function Index() {
               <strong>Cadastra funcionários novos</strong> na própria conversa.
             </li>
             <li>
-              <MonitorCheck size={24} aria-hidden="true" />
-              <strong>Tudo no Portal do Cliente:</strong> certificados, faturas e vencimentos.
+              <Stethoscope size={24} aria-hidden="true" />
+              <strong>Mostra os exames que vencem,</strong> com a situação de cada ASO.
+            </li>
+            <li>
+              <Award size={24} aria-hidden="true" />
+              <strong>Guarda os certificados</strong> e as listas de presença.
+            </li>
+            <li>
+              <Receipt size={24} aria-hidden="true" />
+              <strong>Reúne as faturas,</strong> com a nota fiscal e o boleto.
             </li>
           </ul>
         </div>
       </section>
 
-      {/* 5. ORKESSTRA — o que a empresa resolve sozinha no portal */}
-      <Orkesstra id="orkesstra" />
-
-      {/* 6. ESTRUTURA — foto larga com o cartão das cidades por cima e os números */}
-      <section id="estrutura" className="tela tela-estrutura section-reveal" aria-labelledby="estrutura-titulo">
-        <div className="container estrutura-tela">
-          <Foto foto={FOTOS.unidade} sizes="(max-width: 900px) 92vw, 80vw" />
-          <div className="estrutura-cartao">
-            <h2 id="estrutura-titulo">Na nossa unidade ou dentro da sua empresa.</h2>
-            <p>
-              Levamos exames e treinamentos até a sua operação. Onde não temos unidade própria, a rede credenciada
-              atende a sua equipe.
-            </p>
-            <ul className="estrutura-cidades">
-              {CIDADES.map((c) => (
-                <li key={c}>
-                  <MapPin size={16} aria-hidden="true" /> {c}
-                </li>
-              ))}
-            </ul>
-            <Link className="text-link" to="/unidades">
-              Ver unidades e cobertura <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <Numeros />
-      </section>
-
-      {/* 7. COMO FUNCIONA */}
+      {/* 6. COMO FUNCIONA */}
       <ComoFunciona id="como-funciona" />
 
-      {/* 8. PARCEIROS — benefícios para os funcionários */}
+      {/* 7. PARCEIROS — benefícios para os funcionários */}
       <Parceiros id="parceiros" />
 
-      {/* 9. DÚVIDAS e outros caminhos (campanha do mês e franquia) */}
+      {/* 8. DEPOIMENTOS (quando houver), DÚVIDAS e outros caminhos (campanha do mês e franquia) */}
+      <Depoimentos />
       <Duvidas id="duvidas" />
       <section className="caminhos section-reveal" aria-label="Franquia e calendário">
         <div className="container caminhos-grade">
@@ -310,7 +303,7 @@ function Index() {
         </div>
       </section>
 
-      {/* 10. PROPOSTA — formulário */}
+      {/* 9. PROPOSTA — formulário */}
       <div id="proposta">
         <ContatoSecao />
       </div>

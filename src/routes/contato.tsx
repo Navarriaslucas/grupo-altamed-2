@@ -5,19 +5,22 @@ import { FOTOS } from "@/components/site/Foto";
 import { ComoFunciona, Duvidas } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { campanhas } from "@/lib/calendario-sst-2027";
+import { cidadePorId, type CidadeId } from "@/lib/cidades";
 import { servicoPorId } from "@/lib/site-conteudo";
 import { ACESSOS_CLIENTE, cabecalhoDaPagina } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/contato")({
   staticData: { sitemap: true },
-  // "servico" e "campanha" vêm dos botões das outras páginas e já preenchem a mensagem.
+  // "servico", "campanha" e "unidade" vêm dos botões das outras páginas e já preenchem a mensagem.
   // Só valores conhecidos são aceitos (nada de texto livre vindo do link).
-  validateSearch: (search: Record<string, unknown>): { servico?: string; campanha?: string } => {
+  validateSearch: (search: Record<string, unknown>): { servico?: string; campanha?: string; unidade?: CidadeId } => {
     const servico = search["servico"];
     const campanha = campanhas.find((c) => c.nome === search["campanha"])?.nome;
+    const unidade = cidadePorId(search["unidade"])?.id;
     return {
       ...(typeof servico === "string" && servicoPorId(servico) ? { servico } : {}),
       ...(campanha ? { campanha } : {}),
+      ...(unidade ? { unidade } : {}),
     };
   },
   head: () =>
@@ -31,7 +34,7 @@ export const Route = createFileRoute("/contato")({
 
 function PaginaContato() {
   usePaginaPronta();
-  const { servico, campanha } = Route.useSearch();
+  const { servico, campanha, unidade } = Route.useSearch();
   const s = servico ? servicoPorId(servico) : undefined;
   const mensagem = campanha
     ? `Quero fazer a ação da campanha ${campanha} na minha empresa.`
@@ -46,7 +49,11 @@ function PaginaContato() {
         texto="Preencha o formulário e nossa equipe responde pelo canal que você escolher. Se preferir, chame uma das unidades no WhatsApp."
         foto={FOTOS.equipe}
       />
-      <ContatoSecao mensagemInicial={mensagem} />
+      <ContatoSecao
+        mensagemInicial={mensagem}
+        {...(servico ? { servico } : {})}
+        {...(unidade ? { unidade } : {})}
+      />
       <Duvidas />
       <ComoFunciona />
       <section className="section acessos-secao section-reveal" aria-labelledby="acessos-titulo">

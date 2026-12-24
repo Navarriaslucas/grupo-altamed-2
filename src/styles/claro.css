@@ -12,7 +12,7 @@
 }
 .altamed-main,
 .altamed-main main {
-  background: #fff;
+  background: var(--papel);
 }
 .foto-marca {
   display: block;
@@ -34,7 +34,7 @@
 .cta-final {
   --primary-foreground: var(--foreground);
   --accent: var(--primary-strong);
-  background: #fff;
+  background: var(--papel);
   color: var(--foreground);
 }
 :is(
@@ -87,7 +87,7 @@
 }
 .altamed-main .purpose-section,
 .altamed-main .insta-section {
-  background: #fff;
+  background: var(--papel);
 }
 .news-area .news-area-card {
   --accent: oklch(0.86 0.09 170);
@@ -100,7 +100,7 @@
   background: var(--menta);
 }
 .news-area-icone {
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
   color: #fff;
 }
 .sst-esocial,
@@ -108,19 +108,19 @@
   --primary-foreground: var(--foreground);
   --accent: var(--primary-strong);
   border-color: var(--border);
-  background: #fff;
+  background: var(--papel);
   color: var(--foreground);
 }
 .sst-evento {
   background: var(--menta);
 }
 .sst-evento-codigo {
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
   color: #fff;
 }
 .coverage-badge {
   border: 0;
-  background: #fff;
+  background: var(--papel);
   color: var(--foreground);
   box-shadow: var(--shadow-soft);
 }
@@ -154,13 +154,13 @@
 .orkesstra-janela {
   overflow: hidden;
   border-radius: var(--recorte);
-  background: #fff;
+  background: var(--papel);
   box-shadow: var(--shadow-soft);
 }
 .orkesstra-janela > p {
   margin: 0;
   padding: 16px 24px 16px 44px;
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
   color: #fff;
   font-weight: 600;
 }
@@ -187,7 +187,7 @@
   margin-left: auto;
   padding: 4px 12px;
   border-radius: 99px;
-  background: #eef2f3;
+  background: var(--cinza);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -244,7 +244,7 @@
   padding: clamp(28px, 5vw, 64px);
   border: 1px solid var(--border);
   border-radius: var(--recorte);
-  background: #fff var(--marca-dagua) no-repeat left -60px bottom -90px / 340px;
+  background: var(--papel) var(--marca-dagua) no-repeat left -60px bottom -90px / 340px;
 }
 .parceiros-texto .button {
   margin-top: 24px;
@@ -334,7 +334,7 @@
   color: var(--primary-strong);
 }
 .altamed-main main :is(.beto-etiqueta, .sst-ciclo-n, .passo-n) {
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
 }
 .altamed-main .purpose-section .purpose-card.values-card .value-list p {
   color: var(--foreground) !important; /* styles.css fixa branco com !important */
@@ -351,7 +351,7 @@
 .franquia-abertura {
   position: relative;
   overflow: hidden;
-  background: #fff var(--marca-dagua) no-repeat left -90px bottom -120px / 420px;
+  background: var(--papel) var(--marca-dagua) no-repeat left -90px bottom -120px / 420px;
 }
 .page-hero {
   padding: 56px 0 64px;
@@ -390,7 +390,7 @@
   flex: 1;
   align-items: center;
   overflow: hidden;
-  background: #fff var(--marca-dagua) no-repeat left -120px bottom -150px / 460px;
+  background: var(--papel) var(--marca-dagua) no-repeat left -120px bottom -150px / 460px;
 }
 .abertura-grade {
   display: grid;
@@ -524,7 +524,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 14px;
-  background: #fff;
+  background: var(--papel);
   transition: box-shadow 0.25s var(--ease);
 }
 .solucao:hover {
@@ -600,7 +600,7 @@ a:hover > * > .solucao-ver svg {
   align-items: end;
   overflow: hidden;
   border-radius: var(--recorte);
-  background: #fff;
+  background: var(--papel);
   border: 1px solid var(--border);
 }
 .beto-robo {
@@ -631,12 +631,12 @@ a:hover > * > .solucao-ver svg {
 .beto-conversa .beto {
   justify-self: start;
   border-top-left-radius: 3px;
-  background: #eef2f3;
+  background: var(--cinza);
 }
 .beto-conversa .pessoa {
   justify-self: end;
   border-top-right-radius: 3px;
-  background: #cdeee0;
+  background: var(--menta-forte);
 }
 .beto-conversa figcaption {
   padding-top: 12px;
@@ -687,7 +687,7 @@ a:hover > * > .solucao-ver svg {
   width: min(440px, 44%);
   padding: 32px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--papel);
   box-shadow: var(--shadow-soft);
   transform: translateY(-50%);
 }
@@ -776,7 +776,7 @@ a:hover > * > .solucao-ver svg {
   width: 48px;
   height: 48px;
   border-radius: 18px 5px 18px 5px;
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
   color: #fff;
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -866,7 +866,7 @@ a:hover > * > .solucao-ver svg {
   left: 12px;
   padding: 6px 12px;
   border-radius: 6px;
-  background: #fff;
+  background: var(--papel);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -990,7 +990,7 @@ a:hover > * > .solucao-ver svg {
   padding: 88px 0;
 }
 .phone-list a {
-  background: #fff;
+  background: var(--papel);
   border-color: var(--border);
 }
 .phone-list a > span {
@@ -1022,11 +1022,11 @@ a:hover > * > .solucao-ver svg {
   text-wrap: balance;
 }
 .cta-final .button {
-  background: var(--primary-strong);
+  background: var(--cheio-forte);
   color: #fff;
 }
 .cta-final .button:hover {
-  background: var(--foreground);
+  background: var(--cheio-escuro);
 }
 .cta-final-whats {
   color: var(--primary-strong);
@@ -1148,7 +1148,7 @@ a:hover > * > .solucao-ver svg {
   background: var(--menta);
 }
 .altamed-main .site-header {
-  background: #fff;
+  background: var(--papel);
 }
 .nav-grupo-lista small {
   display: block;
