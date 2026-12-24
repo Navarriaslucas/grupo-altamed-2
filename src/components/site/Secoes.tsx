@@ -1,6 +1,6 @@
 /* =============================================================
  * Seções institucionais reaproveitadas pelas páginas:
- * Quem somos, Propósito, Diferenciais (com o Beto) e a van em campo.
+ * Quem somos, Propósito e Diferenciais (com o Beto).
  * ============================================================= */
 import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import betoImg from "../../assets/beto-assistente.webp";
 import protectionPhoto from "../../assets/protecao-trabalho.webp.asset.json";
-import mobileUnitAsset from "../../assets/altamed-unidade-movel-nova.png.asset.json";
 import { differentiators } from "@/lib/site-conteudo";
 import { srcSetCdn, units } from "@/lib/site-seo";
 import { Numeros } from "./Blocos";
@@ -219,40 +218,6 @@ export function Diferenciais({ resumido = false }: { resumido?: boolean }) {
               </Link>
             </p>
           )}
-        </div>
-      </section>
-  );
-}
-
-export function CampoVan() {
-  return (
-      <section className="field-section section-reveal" aria-label="Altamed em ação">
-        <div className="container field-grid">
-          <div className="field-copy">
-            <p className="eyebrow">
-              <span /> Cuidado onde você precisa
-            </p>
-            <h2>Mais perto da sua operação.</h2>
-            <p>
-              Do atendimento in company à gestão digital, conectamos pessoas, prevenção e tecnologia em cada etapa da
-              jornada.
-            </p>
-            <Link to="/servicos" className="field-link">
-              Conheça nossos serviços <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="field-image">
-            <img
-              src={mobileUnitAsset.url}
-              srcSet={srcSetCdn(mobileUnitAsset.url, [600, 900, 1200])}
-              sizes="(max-width: 900px) 100vw, 50vw"
-              alt="Van do Grupo Altamed estacionada em frente a uma unidade da empresa"
-              width={1376}
-              height={768}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
         </div>
       </section>
   );

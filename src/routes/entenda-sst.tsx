@@ -4,6 +4,7 @@ import { FaqSst } from "@/components/FaqSst";
 import { NewsletterArea } from "@/components/forms/NewsletterArea";
 import { InstagramPosts } from "@/components/InstagramPosts";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
+import { FOTOS } from "@/components/site/Foto";
 import { usePaginaPronta, useSite } from "@/components/site/SiteLayout";
 import { SstExplica } from "@/components/SstExplica";
 import { whatsappNumber } from "@/lib/site-conteudo";
@@ -29,6 +30,7 @@ function PaginaEntendaSst() {
         etiqueta="Entenda SST"
         titulo="Saúde e Segurança do Trabalho, sem complicação."
         texto="Um guia em linguagem simples, as perguntas que mais ouvimos e conteúdo novo toda semana."
+        foto={FOTOS.capacete}
       />
       <SstExplica whatsapp={whatsappNumber} />
       <FaqSst whatsapp={whatsappNumber} />

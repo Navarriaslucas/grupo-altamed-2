@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SetoresPainel } from "@/components/SetoresPainel";
-import { CtaFinal, PageHero } from "@/components/site/Blocos";
+import { CtaFinal, Numeros, PageHero } from "@/components/site/Blocos";
 import { ClientesMural } from "@/components/site/ClientesCarrossel";
+import { FOTOS } from "@/components/site/Foto";
+import { ComoFunciona, OQueMuda } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { sectors, whatsappNumber } from "@/lib/site-conteudo";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
@@ -25,11 +27,13 @@ function PaginaClientes() {
         etiqueta="Clientes"
         titulo="Quem cuida das pessoas com a gente."
         texto="Da indústria à sala de aula, mais de 1.000 empresas contam com o Grupo Altamed. Estas são algumas delas."
+        foto={FOTOS.campo}
       />
       <section className="section section-reveal" aria-label="Clientes do Grupo Altamed">
         <div className="container">
           <ClientesMural />
         </div>
+        <Numeros />
       </section>
       <section
         className="section section-reveal partners partners-showcase"
@@ -47,6 +51,8 @@ function PaginaClientes() {
           <SetoresPainel setores={sectors} whatsapp={whatsappNumber} />
         </div>
       </section>
+      <ComoFunciona />
+      <OQueMuda titulo="O que muda para quem é cliente." />
       <CtaFinal titulo="Sua empresa pode ser a próxima." />
     </>
   );

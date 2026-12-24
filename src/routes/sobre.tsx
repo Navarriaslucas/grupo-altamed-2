@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
+import { FOTOS } from "@/components/site/Foto";
 import { Diferenciais, Proposito, QuemSomos } from "@/components/site/Secoes";
+import { ComoFunciona, Mosaico } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
 
@@ -23,9 +25,12 @@ function PaginaSobre() {
         etiqueta="Sobre o Grupo Altamed"
         titulo="Mais de 22 anos cuidando de quem faz as empresas acontecerem."
         texto="Medicina ocupacional, engenharia de segurança e gestão de SST em uma atuação integrada, para empresas de todos os portes."
+        foto={FOTOS.dupla}
       />
       <QuemSomos />
+      <ComoFunciona />
       <Proposito />
+      <Mosaico />
       <Diferenciais />
       <CtaFinal />
     </>

@@ -5,6 +5,7 @@ import { RESUMO, ServicosPainel, TEMA, TEMA_PADRAO } from "@/components/Servicos
 import { CtaFinal } from "@/components/site/Blocos";
 import { ImagemServico } from "@/components/site/ServicoLayouts";
 import { serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
+import { Duvidas, FormasDeAtender } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
 
@@ -101,6 +102,8 @@ function PaginaServicos() {
           />
         </div>
       </section>
+      <FormasDeAtender />
+      <Duvidas />
       <CtaFinal />
     </div>
   );

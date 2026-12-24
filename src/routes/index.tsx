@@ -1,10 +1,10 @@
 /**
  * Página inicial do Grupo Altamed (rota "/"), dividida em telas: cada tela tem
- * uma mensagem só e ocupa a altura da janela. Ordem: abertura com os clientes,
- * serviços, Beto (atendimento digital), estrutura, como funciona e proposta.
+ * uma mensagem só e um layout próprio, sobre fundo claro. Ordem: abertura com os
+ * clientes, o que muda, serviços, Beto, estrutura, como funciona, dúvidas e proposta.
  * O índice lateral (IndiceTelas) leva de uma tela à outra.
  * As demais páginas ficam em arquivos próprios; cabeçalho e rodapé em
- * src/components/site/SiteLayout.tsx. Estilos das telas em src/styles/telas.css.
+ * src/components/site/SiteLayout.tsx. Estilos em src/styles/telas.css e claro.css.
  */
 import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -12,27 +12,36 @@ import { ArrowRight, Bell, CalendarCheck, MapPin, MessageCircle, MonitorCheck, U
 import { RESUMO } from "@/components/ServicosPainel";
 import { ContatoSecao, Numeros } from "@/components/site/Blocos";
 import { ClientesCarrossel } from "@/components/site/ClientesCarrossel";
+import { Foto, FOTOS, type FotoSite } from "@/components/site/Foto";
 import { IndiceTelas, type Tela } from "@/components/site/IndiceTelas";
+import { ComoFunciona, Duvidas, OQueMuda } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { LOGO_URL } from "@/components/site/Logo";
 import { campanhaDoMes, hojeEmBrasilia, MESES, mesEmDestaque } from "@/lib/calendario-sst-2027";
-import { comoFunciona, linkWhatsapp, serviceTabs } from "@/lib/site-conteudo";
-import { jsonLdParaScript, montarJsonLd, SITE_URL, srcSetCdn, units } from "@/lib/site-seo";
+import { linkWhatsapp, serviceTabs } from "@/lib/site-conteudo";
+import { jsonLdParaScript, montarJsonLd, SITE_URL, units } from "@/lib/site-seo";
 import betoImg from "../assets/beto-assistente.webp";
-import equipeMedica from "../assets/medicina-equipe.webp";
-import fieldPhoto from "../assets/treinamento-campo.webp.asset.json";
-import mobileUnit from "../assets/altamed-unidade-movel-nova.png.asset.json";
 
 const TELAS: readonly Tela[] = [
   { id: "inicio", rotulo: "Início" },
+  { id: "o-que-muda", rotulo: "O que muda" },
   { id: "solucoes", rotulo: "Serviços" },
   { id: "beto", rotulo: "Atendimento digital" },
   { id: "estrutura", rotulo: "Estrutura" },
   { id: "como-funciona", rotulo: "Como funciona" },
+  { id: "duvidas", rotulo: "Dúvidas" },
   { id: "proposta", rotulo: "Proposta" },
 ];
 
 // Cidades com atendimento, sem repetir Blumenau (duas operações no mesmo local)
+const FOTO_DO_SERVICO: Record<string, FotoSite> = {
+  medicina: FOTOS.equipe,
+  seguranca: FOTOS.capacete,
+  treinamentos: FOTOS.campo,
+  online: FOTOS.sala,
+  assessoria: FOTOS.esocial,
+};
+
 const CIDADES = [...new Set(units.map((u) => `${u.city} (${u.uf})`))];
 
 export const Route = createFileRoute("/")({
@@ -108,42 +117,42 @@ function Index() {
       {/* 1. ABERTURA — a promessa, o pedido de proposta e quem já confia */}
       <div id="inicio" className="tela-abertura">
         <section className="abertura" aria-labelledby="abertura-titulo">
-          <img
-            src={fieldPhoto.url}
-            srcSet={srcSetCdn(fieldPhoto.url, [500, 800, 1000])}
-            sizes="100vw"
-            alt="Equipe com capacetes e cintos de segurança durante um treinamento prático"
-            width={1000}
-            height={668}
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="container abertura-conteudo">
-            <h1 id="abertura-titulo">Saúde e segurança do trabalho em dia, do exame ao eSocial.</h1>
-            <p>
-              Exames, programas, laudos e treinamentos com uma só equipe. Há mais de 22 anos ao lado de empresas em todo
-              o Brasil.
-            </p>
-            <div className="abertura-acoes">
-              <Link className="button" to="/contato">
-                Pedir proposta <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <a
-                className="abertura-whats"
-                href={linkWhatsapp("Olá, gostaria de falar com um especialista do Grupo Altamed.")}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={18} aria-hidden="true" /> Chamar no WhatsApp
-              </a>
+          <div className="container abertura-grade">
+            <div className="abertura-conteudo">
+              <h1 id="abertura-titulo">Saúde e segurança do trabalho em dia, do exame ao eSocial.</h1>
+              <p>
+                Exames, programas, laudos e treinamentos com uma só equipe. Há mais de 22 anos ao lado de empresas em
+                todo o Brasil.
+              </p>
+              <div className="abertura-acoes">
+                <Link className="button" to="/contato">
+                  Pedir proposta <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <a
+                  className="abertura-whats"
+                  href={linkWhatsapp("Olá, gostaria de falar com um especialista do Grupo Altamed.")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle size={18} aria-hidden="true" /> Chamar no WhatsApp
+                </a>
+              </div>
+            </div>
+            <div className="abertura-fotos">
+              <Foto foto={FOTOS.dupla} prioridade className="abertura-foto-1" />
+              <Foto foto={FOTOS.campo} prioridade sizes="(max-width: 900px) 45vw, 22vw" className="abertura-foto-2" />
+              <Foto foto={FOTOS.equipe} prioridade className="abertura-foto-3" />
             </div>
           </div>
         </section>
         <ClientesCarrossel />
       </div>
 
-      {/* 2. SERVIÇOS — cinco fotos, cada uma leva à página do serviço */}
-      <section id="solucoes" className="tela section-reveal" aria-labelledby="solucoes-titulo">
+      {/* 2. O QUE MUDA — o problema do RH e a resposta */}
+      <OQueMuda id="o-que-muda" />
+
+      {/* 3. SERVIÇOS — um em destaque e quatro ao lado, com o texto fora da foto */}
+      <section id="solucoes" className="tela tela-suave section-reveal" aria-labelledby="solucoes-titulo">
         <div className="container">
           <div className="tela-topo">
             <h2 id="solucoes-titulo">Do que a sua empresa precisa?</h2>
@@ -160,101 +169,87 @@ function Index() {
                 className="solucao reveal-item"
                 style={{ "--i": i } as CSSProperties}
               >
-                <img
-                  {...(s.id === "medicina"
-                    ? { src: equipeMedica }
-                    : { src: s.image, srcSet: srcSetCdn(s.image, [400, 739]) })}
-                  sizes="(max-width: 700px) 92vw, 45vw"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
+                <Foto
+                  foto={FOTO_DO_SERVICO[s.id] ?? FOTOS.equipe}
+                  decorativa
+                  sizes={i === 0 ? "(max-width: 900px) 92vw, 50vw" : "(max-width: 900px) 40vw, 25vw"}
                 />
                 <span className="solucao-texto">
                   <strong>{s.title}</strong>
                   <span>{RESUMO[s.id]?.linha}</span>
+                  {i === 0 && <span className="solucao-extra">{s.intro}</span>}
+                  <span className="solucao-ver">
+                    Ver serviço <ArrowRight size={16} aria-hidden="true" />
+                  </span>
                 </span>
-                <ArrowRight size={20} aria-hidden="true" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. BETO — o que o cliente ganha no dia a dia */}
-      <section id="beto" className="tela tela-escura section-reveal" aria-labelledby="beto-titulo">
+      {/* 4. BETO — o que o cliente ganha no dia a dia */}
+      <section id="beto" className="tela section-reveal" aria-labelledby="beto-titulo">
         <div className="container beto-tela">
-          <div>
+          <div className="beto-texto">
             <h2 id="beto-titulo">Exame marcado pelo WhatsApp, sem ligação e sem planilha.</h2>
             <p className="tela-texto">
               O Beto é o assistente de inteligência artificial do Grupo Altamed. Ele atende o seu RH a qualquer hora, e
               a nossa equipe assume a conversa quando for preciso.
             </p>
-            <ul className="beto-lista">
-              <li>
-                <CalendarCheck size={22} aria-hidden="true" />
-                <span>
-                  <strong>Marca e remarca exames</strong> no melhor dia e horário.
-                </span>
-              </li>
-              <li>
-                <Bell size={22} aria-hidden="true" />
-                <span>
-                  <strong>Lembra um dia antes,</strong> com o preparo de cada exame.
-                </span>
-              </li>
-              <li>
-                <UserPlus size={22} aria-hidden="true" />
-                <span>
-                  <strong>Cadastra funcionários novos</strong> na própria conversa.
-                </span>
-              </li>
-              <li>
-                <MonitorCheck size={22} aria-hidden="true" />
-                <span>
-                  <strong>Tudo no Portal do Cliente:</strong> certificados, faturas e vencimentos de exames.
-                </span>
-              </li>
-            </ul>
             <Link className="button" to="/contato">
               Quero o Beto na minha empresa <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <figure className="beto-conversa">
-            <div className="beto-conversa-topo">
-              <img src={betoImg} alt="" width={1366} height={768} loading="lazy" decoding="async" />
-              <span>
-                <strong>Beto</strong>
-                <small>Grupo Altamed</small>
-              </span>
-            </div>
-            <ul>
-              {CONVERSA.map(([quem, texto], i) => (
-                <li key={texto} className={`${quem} reveal-item`} style={{ "--i": i * 3 } as CSSProperties}>
-                  {texto}
-                </li>
-              ))}
-            </ul>
-            <figcaption>Conversa ilustrativa</figcaption>
-          </figure>
+          <div className="beto-palco">
+            <img
+              className="beto-robo"
+              src={betoImg}
+              alt="Beto, o assistente do Grupo Altamed, segurando um celular"
+              width={1366}
+              height={768}
+              loading="lazy"
+              decoding="async"
+            />
+            <figure className="beto-conversa">
+              <ul>
+                {CONVERSA.map(([quem, texto], i) => (
+                  <li key={texto} className={`${quem} reveal-item`} style={{ "--i": i * 3 } as CSSProperties}>
+                    {texto}
+                  </li>
+                ))}
+              </ul>
+              <figcaption>Conversa ilustrativa</figcaption>
+            </figure>
+          </div>
+          <ul className="beto-lista">
+            <li>
+              <CalendarCheck size={24} aria-hidden="true" />
+              <strong>Marca e remarca exames</strong> no melhor dia e horário.
+            </li>
+            <li>
+              <Bell size={24} aria-hidden="true" />
+              <strong>Lembra um dia antes,</strong> com o preparo de cada exame.
+            </li>
+            <li>
+              <UserPlus size={24} aria-hidden="true" />
+              <strong>Cadastra funcionários novos</strong> na própria conversa.
+            </li>
+            <li>
+              <MonitorCheck size={24} aria-hidden="true" />
+              <strong>Tudo no Portal do Cliente:</strong> certificados, faturas e vencimentos.
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* 4. ESTRUTURA — unidades, van e números */}
-      <section id="estrutura" className="tela section-reveal" aria-labelledby="estrutura-titulo">
+      {/* 5. ESTRUTURA — foto larga com o cartão das cidades por cima e os números */}
+      <section id="estrutura" className="tela tela-estrutura section-reveal" aria-labelledby="estrutura-titulo">
         <div className="container estrutura-tela">
-          <img
-            src={mobileUnit.url}
-            srcSet={srcSetCdn(mobileUnit.url, [600, 900, 1200])}
-            sizes="(max-width: 900px) 92vw, 50vw"
-            alt="Van do Grupo Altamed em frente a uma das unidades"
-            width={1376}
-            height={768}
-            loading="lazy"
-            decoding="async"
-          />
-          <div>
+          <Foto foto={FOTOS.unidade} sizes="(max-width: 900px) 92vw, 80vw" />
+          <div className="estrutura-cartao">
             <h2 id="estrutura-titulo">Na nossa unidade ou dentro da sua empresa.</h2>
-            <p className="tela-texto">
+            <p>
               Levamos exames e treinamentos até a sua operação. Onde não temos unidade própria, a rede credenciada
               atende a sua equipe.
             </p>
@@ -273,36 +268,39 @@ function Index() {
         <Numeros />
       </section>
 
-      {/* 5. COMO FUNCIONA — os passos e o que mais o grupo oferece */}
-      <section id="como-funciona" className="tela tela-suave section-reveal" aria-labelledby="como-titulo">
-        <div className="container">
-          <h2 id="como-titulo">Do primeiro contato à empresa em dia.</h2>
-          <ol className="etapas">
-            {comoFunciona.map(([titulo, texto], i) => (
-              <li key={titulo} className="reveal-item" style={{ "--i": i } as CSSProperties}>
-                <h3>{titulo}</h3>
-                <p>{texto}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="atalhos">
-            <Link to="/calendario-sst" search={{ mes: destaque.mes }}>
-              <small>Calendário SST · {MESES[destaque.mes - 1]}</small>
-              <strong>{campanha.nome}</strong>
-              <span>{campanha.acao}</span>
-              <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-            <Link to="/seja-um-franqueado">
-              <small>Expansão do grupo</small>
+      {/* 6. COMO FUNCIONA */}
+      <ComoFunciona id="como-funciona" />
+
+      {/* 7. DÚVIDAS e outros caminhos (campanha do mês e franquia) */}
+      <Duvidas id="duvidas" />
+      <section className="caminhos section-reveal" aria-label="Franquia e calendário">
+        <div className="container caminhos-grade">
+          <Link to="/seja-um-franqueado" className="caminho">
+            <Foto foto={FOTOS.van} decorativa sizes="(max-width: 700px) 92vw, 55vw" />
+            <span>
               <strong>Seja um franqueado</strong>
-              <span>Converse com a nossa equipe sobre levar a marca à sua região.</span>
-              <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </div>
+              Leve a marca Grupo Altamed à sua região. Converse com a nossa equipe.
+              <span className="solucao-ver">
+                Conhecer a franquia <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </span>
+          </Link>
+          <Link to="/calendario-sst" search={{ mes: destaque.mes }} className="caminho">
+            <Foto foto={FOTOS.sala} decorativa sizes="(max-width: 700px) 92vw, 35vw" />
+            <span>
+              <strong>
+                {MESES[destaque.mes - 1]}: {campanha.nome}
+              </strong>
+              {campanha.acao}
+              <span className="solucao-ver">
+                Abrir o calendário SST <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* 6. PROPOSTA — formulário */}
+      {/* 8. PROPOSTA — formulário */}
       <div id="proposta">
         <ContatoSecao />
       </div>
