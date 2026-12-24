@@ -23,3 +23,8 @@
 - [x] Renovar a vitrine de Serviços com imagens.
 - [x] Cinco apresentações distintas para as páginas de serviço.
 - [x] Conferir imagens, teclado, links de proposta e visual nas três larguras.
+
+- [x] Início dividido em telas, com índice lateral.
+- [x] Carrossel de clientes e página Clientes (com os setores atendidos).
+- [x] Menu reduzido a 5 entradas.
+- [ ] Confirmar com cada cliente a autorização de uso do logotipo.
