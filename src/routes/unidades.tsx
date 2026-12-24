@@ -1,16 +1,32 @@
 import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Cpu, MapPin, MessageCircle, Stethoscope } from "lucide-react";
+import { ArrowRight, Cpu, Handshake, MapPin, MessageCircle, Stethoscope } from "lucide-react";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { Foto, FOTOS } from "@/components/site/Foto";
 import { MapaCobertura } from "@/components/site/MapaCobertura";
 import { Duvidas, FormasDeAtender } from "@/components/site/Vendas";
+import { brazilStates } from "@/lib/brazil-states";
 import { linkWhatsapp } from "@/lib/site-conteudo";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina, units } from "@/lib/site-seo";
 
-import atendimento from "@/assets/blumenau-atendimento.png.asset.json";
-import tecnologiaImagem from "@/assets/blumenau-tecnologia.png.asset.json";
+import fotoAtendimento from "@/assets/unidades/blumenau-atendimento.jpg";
+import fotoTecnologia from "@/assets/unidades/blumenau-tecnologia.jpg";
+import fotoCampinas from "@/assets/unidades/campinas.jpg";
+import fotoSaoPaulo from "@/assets/unidades/sao-paulo.jpg";
+import fotoValinhos from "@/assets/unidades/valinhos.jpg";
+
+// Para trocar uma foto, substitua o arquivo em src/assets/unidades mantendo o nome.
+const FOTO_DA_UNIDADE: Record<(typeof units)[number]["id"], string> = {
+  "campinas": fotoCampinas,
+  "sao-paulo": fotoSaoPaulo,
+  "valinhos": fotoValinhos,
+  "blumenau-atendimento": fotoAtendimento,
+  "blumenau-tecnologia": fotoTecnologia,
+};
+
+const BLUMENAU = units.find((u) => u.id === "blumenau-atendimento")!;
+const CONTORNO_SC = brazilStates.find((e) => e.uf === "SC")!.d;
 
 export const Route = createFileRoute("/unidades")({
   staticData: { sitemap: true },
@@ -22,6 +38,64 @@ export const Route = createFileRoute("/unidades")({
     ),
   component: PaginaUnidades,
 });
+
+/** Santa Catarina: atendimento e tecnologia em Blumenau e rede credenciada no estado. */
+function SantaCatarina() {
+  return (
+    <section id="santa-catarina" className="tela tela-suave section-reveal" aria-labelledby="sc-titulo">
+      <div className="container sc-grade">
+        <svg className="sc-mapa" viewBox="288 461 84 57" role="img" aria-label="Mapa de Santa Catarina com Blumenau marcada">
+          <path d={CONTORNO_SC} />
+          <circle className="sc-halo" cx="359.1" cy="478.6" r="3.4" />
+          <circle className="sc-ponto" cx="359.1" cy="478.6" r="1.5" />
+          <text x="354" y="485.5" textAnchor="middle">
+            Blumenau
+          </text>
+        </svg>
+        <div>
+          <h2 id="sc-titulo">Santa Catarina com base própria em Blumenau.</h2>
+          <p className="tela-texto">
+            Em Blumenau funcionam, no mesmo local, a nossa unidade de atendimento e a base de tecnologia do grupo.
+          </p>
+          <ul className="sc-lista">
+            <li>
+              <Stethoscope size={24} aria-hidden="true" />
+              <div>
+                <h3>Unidade de atendimento</h3>
+                <p>Exames ocupacionais e apoio às empresas da cidade e do estado.</p>
+              </div>
+            </li>
+            <li>
+              <Cpu size={24} aria-hidden="true" />
+              <div>
+                <h3>Base de Operações de Tecnologia</h3>
+                <p>De onde cuidamos das operações de tecnologia do grupo.</p>
+              </div>
+            </li>
+            <li>
+              <Handshake size={24} aria-hidden="true" />
+              <div>
+                <h3>Rede credenciada no estado</h3>
+                <p>Clínicas parceiras para quem tem equipes em outras cidades catarinenses.</p>
+              </div>
+            </li>
+          </ul>
+          <a
+            className="button"
+            href={linkWhatsapp(
+              "Olá, falo pelo site do Grupo Altamed. Minha empresa fica em Santa Catarina e quero uma proposta de SST.",
+              BLUMENAU.tel.slice(1),
+            )}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Falar com Santa Catarina <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function PaginaUnidades() {
   usePaginaPronta();
@@ -40,7 +114,7 @@ function PaginaUnidades() {
               <span /> Nossas unidades
             </p>
             <h2 id="unidades-titulo">Onde estamos.</h2>
-            <p>Blumenau: duas operações distintas no mesmo local — Unidade de Atendimento e Base de Operações de Tecnologia.</p>
+            <p>Quatro cidades com estrutura própria e rede credenciada em todos os estados.</p>
           </div>
           <div className="unidades-grade">
             {units.map((u, i) => {
@@ -52,7 +126,13 @@ function PaginaUnidades() {
                   className={`unidade-card reveal-item${tecnologia ? " is-tecnologia" : ""}`}
                   style={{ "--i": i } as CSSProperties}
                 >
-                  {u.city === "Blumenau" && <figure className="unidade-imagem"><Foto foto={{ src: (tecnologia ? tecnologiaImagem : atendimento).url, w: 1536, h: 1024, larguras: [400, 800], alt: tecnologia ? "Cena ilustrativa de colaboração em tecnologia" : "Cena ilustrativa de atendimento ocupacional" }} reserva={tecnologia ? FOTOS.esocial : FOTOS.equipe} sizes="(max-width: 700px) 90vw, 33vw" /><figcaption>Imagem ilustrativa</figcaption></figure>}
+                  <figure className="unidade-imagem">
+                    <Foto
+                      foto={{ src: FOTO_DA_UNIDADE[u.id], w: 1200, h: 800, alt: `${u.papel} em ${u.city}` }}
+                      sizes="(max-width: 700px) 90vw, 50vw"
+                    />
+                    {!u.fotoReal && <figcaption>Imagem ilustrativa</figcaption>}
+                  </figure>
                   <span className="unidade-icone">
                     <Icone size={26} aria-hidden="true" />
                   </span>
@@ -83,6 +163,7 @@ function PaginaUnidades() {
           </div>
         </div>
       </section>
+      <SantaCatarina />
       <MapaCobertura />
       <FormasDeAtender />
       <Duvidas titulo="Antes de levar a sua equipe." foto={FOTOS.equipe} />

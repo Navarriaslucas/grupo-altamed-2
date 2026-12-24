@@ -1,7 +1,8 @@
 /**
  * Página inicial do Grupo Altamed (rota "/"), dividida em telas: cada tela tem
  * uma mensagem só e um layout próprio, sobre fundo claro. Ordem: abertura com os
- * clientes, o que muda, serviços, Beto, estrutura, como funciona, dúvidas e proposta.
+ * clientes, o que muda, serviços, Beto, OrkeSSTra, estrutura, como funciona, parceiros,
+ * dúvidas e proposta.
  * O índice lateral (IndiceTelas) leva de uma tela à outra.
  * As demais páginas ficam em arquivos próprios; cabeçalho e rodapé em
  * src/components/site/SiteLayout.tsx. Estilos em src/styles/telas.css e claro.css.
@@ -14,6 +15,7 @@ import { ContatoSecao, Numeros } from "@/components/site/Blocos";
 import { ClientesCarrossel } from "@/components/site/ClientesCarrossel";
 import { Foto, FOTOS, type FotoSite } from "@/components/site/Foto";
 import { IndiceTelas, type Tela } from "@/components/site/IndiceTelas";
+import { Orkesstra, Parceiros } from "@/components/site/Plataforma";
 import { ComoFunciona, Duvidas, OQueMuda } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { LOGO_URL } from "@/components/site/Logo";
@@ -27,8 +29,10 @@ const TELAS: readonly Tela[] = [
   { id: "o-que-muda", rotulo: "O que muda" },
   { id: "solucoes", rotulo: "Serviços" },
   { id: "beto", rotulo: "Atendimento digital" },
+  { id: "orkesstra", rotulo: "Plataforma" },
   { id: "estrutura", rotulo: "Estrutura" },
   { id: "como-funciona", rotulo: "Como funciona" },
+  { id: "parceiros", rotulo: "Benefícios" },
   { id: "duvidas", rotulo: "Dúvidas" },
   { id: "proposta", rotulo: "Proposta" },
 ];
@@ -243,7 +247,10 @@ function Index() {
         </div>
       </section>
 
-      {/* 5. ESTRUTURA — foto larga com o cartão das cidades por cima e os números */}
+      {/* 5. ORKESSTRA — o que a empresa resolve sozinha no portal */}
+      <Orkesstra id="orkesstra" />
+
+      {/* 6. ESTRUTURA — foto larga com o cartão das cidades por cima e os números */}
       <section id="estrutura" className="tela tela-estrutura section-reveal" aria-labelledby="estrutura-titulo">
         <div className="container estrutura-tela">
           <Foto foto={FOTOS.unidade} sizes="(max-width: 900px) 92vw, 80vw" />
@@ -268,10 +275,13 @@ function Index() {
         <Numeros />
       </section>
 
-      {/* 6. COMO FUNCIONA */}
+      {/* 7. COMO FUNCIONA */}
       <ComoFunciona id="como-funciona" />
 
-      {/* 7. DÚVIDAS e outros caminhos (campanha do mês e franquia) */}
+      {/* 8. PARCEIROS — benefícios para os funcionários */}
+      <Parceiros id="parceiros" />
+
+      {/* 9. DÚVIDAS e outros caminhos (campanha do mês e franquia) */}
       <Duvidas id="duvidas" />
       <section className="caminhos section-reveal" aria-label="Franquia e calendário">
         <div className="container caminhos-grade">
@@ -300,7 +310,7 @@ function Index() {
         </div>
       </section>
 
-      {/* 8. PROPOSTA — formulário */}
+      {/* 10. PROPOSTA — formulário */}
       <div id="proposta">
         <ContatoSecao />
       </div>

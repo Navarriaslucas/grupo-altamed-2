@@ -6850,7 +6850,7 @@ a:hover > .need-link {
 /* ---------- Contato: acessos para clientes ---------- */
 .acessos-grade {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
+  grid-template-columns: repeat(3, minmax(0, 380px));
   justify-content: center;
   gap: 18px;
 }

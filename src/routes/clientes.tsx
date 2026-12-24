@@ -3,6 +3,7 @@ import { SetoresPainel } from "@/components/SetoresPainel";
 import { CtaFinal, Numeros, PageHero } from "@/components/site/Blocos";
 import { ClientesMural } from "@/components/site/ClientesCarrossel";
 import { FOTOS } from "@/components/site/Foto";
+import { Orkesstra, Parceiros } from "@/components/site/Plataforma";
 import { ComoFunciona, OQueMuda } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { sectors, whatsappNumber } from "@/lib/site-conteudo";
@@ -53,6 +54,8 @@ function PaginaClientes() {
       </section>
       <ComoFunciona />
       <OQueMuda titulo="O que muda para quem é cliente." />
+      <Orkesstra />
+      <Parceiros />
       <CtaFinal titulo="Sua empresa pode ser a próxima." />
     </>
   );

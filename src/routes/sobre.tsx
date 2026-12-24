@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaFinal, PageHero } from "@/components/site/Blocos";
 import { FOTOS } from "@/components/site/Foto";
 import { Diferenciais, Proposito, QuemSomos } from "@/components/site/Secoes";
+import { Parceiros } from "@/components/site/Plataforma";
 import { ComoFunciona, Mosaico } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
@@ -32,6 +33,7 @@ function PaginaSobre() {
       <Proposito />
       <Mosaico />
       <Diferenciais />
+      <Parceiros />
       <CtaFinal />
     </>
   );

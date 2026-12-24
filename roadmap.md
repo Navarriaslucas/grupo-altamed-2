@@ -33,3 +33,6 @@
 - [x] Cabeçalho em dois níveis, com "Seja um franqueado" sempre visível.
 - [x] Páginas internas mais completas (guia por serviço, formas de atender, dúvidas).
 - [ ] Revisão técnica dos guias de cada serviço (GUIAS em src/components/site/Vendas.tsx).
+- [x] Transições ao rolar, Área do cliente com o EAD, seções do OrkeSSTra e da rede de parceiros.
+- [x] Página Unidades com foto por unidade e destaque para Santa Catarina.
+- [ ] Trocar as ilustrações das unidades pelas fotos reais (src/assets/unidades + fotoReal em site-seo.ts).
