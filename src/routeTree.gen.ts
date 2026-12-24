@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarioSstRouteImport } from './routes/calendario-sst'
+import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntendaSstRouteImport } from './routes/entenda-sst'
 import { Route as SejaUmFranqueadoRouteImport } from './routes/seja-um-franqueado'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const CalendarioSstRoute = CalendarioSstRouteImport.update({
   id: '/calendario-sst',
   path: '/calendario-sst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -81,6 +87,7 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendario-sst': typeof CalendarioSstRoute
+  '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendario-sst': typeof CalendarioSstRoute
+  '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calendario-sst': typeof CalendarioSstRoute
+  '/clientes': typeof ClientesRoute
   '/contato': typeof ContatoRoute
   '/entenda-sst': typeof EntendaSstRoute
   '/seja-um-franqueado': typeof SejaUmFranqueadoRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/calendario-sst'
+    | '/clientes'
     | '/contato'
     | '/entenda-sst'
     | '/seja-um-franqueado'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/calendario-sst'
+    | '/clientes'
     | '/contato'
     | '/entenda-sst'
     | '/seja-um-franqueado'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/calendario-sst'
+    | '/clientes'
     | '/contato'
     | '/entenda-sst'
     | '/seja-um-franqueado'
@@ -163,6 +175,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarioSstRoute: typeof CalendarioSstRoute
+  ClientesRoute: typeof ClientesRoute
   ContatoRoute: typeof ContatoRoute
   EntendaSstRoute: typeof EntendaSstRoute
   SejaUmFranqueadoRoute: typeof SejaUmFranqueadoRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/calendario-sst'
       fullPath: '/calendario-sst'
       preLoaderRoute: typeof CalendarioSstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -259,6 +279,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarioSstRoute: CalendarioSstRoute,
+  ClientesRoute: ClientesRoute,
   ContatoRoute: ContatoRoute,
   EntendaSstRoute: EntendaSstRoute,
   SejaUmFranqueadoRoute: SejaUmFranqueadoRoute,
