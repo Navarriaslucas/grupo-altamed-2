@@ -56,7 +56,7 @@ function PaginaClientes() {
       <OQueMuda titulo="O que muda para quem é cliente." />
       <Orkesstra />
       <Parceiros />
-      <CtaFinal titulo="Sua empresa pode ser a próxima." />
+      <CtaFinal pessoa={false} titulo="Sua empresa pode ser a próxima." />
     </>
   );
 }

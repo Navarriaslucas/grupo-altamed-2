@@ -124,15 +124,18 @@ export function CtaFinal({
   texto = "Conte o que você precisa e receba uma proposta sob medida para a sua operação.",
   servico,
   mensagemWhats = "Olá, gostaria de receber uma proposta do Grupo Altamed.",
+  pessoa = true,
 }: {
   titulo?: string;
   texto?: string;
   servico?: string;
   mensagemWhats?: string;
+  /** false nas páginas em que o profissional já aparece em ComoFunciona */
+  pessoa?: boolean;
 }) {
   return (
     <section className="cta-final section-reveal">
-      <div className="container cta-final-inner">
+      <div className={`container cta-final-inner${pessoa ? "" : " sem-pessoa"}`}>
         <div>
           <h2>{titulo}</h2>
           <p>{texto}</p>
@@ -145,7 +148,7 @@ export function CtaFinal({
             <MessageCircle size={18} aria-hidden="true" /> Chamar no WhatsApp
           </a>
         </div>
-        <Foto foto={FOTOS.profissional} decorativa sizes="260px" className="cta-final-pessoa" />
+        {pessoa && <Foto foto={FOTOS.profissional} decorativa sizes="260px" className="cta-final-pessoa" />}
       </div>
     </section>
   );

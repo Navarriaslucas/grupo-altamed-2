@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ClipboardList, FileCheck2, IdCard, MessageCircle } from "lucide-react";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
-import { FOTOS } from "@/components/site/Foto";
+import { desenho } from "@/components/site/Foto";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { CartoesCidades } from "@/components/site/Unidades";
 import { Duvidas } from "@/components/site/Vendas";
@@ -75,7 +75,7 @@ function PaginaAdmissional() {
         etiqueta="Exame admissional"
         titulo="Vai contratar? Marque o exame admissional pelo WhatsApp."
         texto="Escolha a unidade mais próxima, diga o cargo e combine o horário. O colaborador só precisa levar um documento com foto."
-        foto={FOTOS.equipe}
+        foto={desenho("admissional", "Pessoa chegando para o exame admissional")}
       >
         <a className="button" href="#escolher-unidade">
           Escolher a unidade <ArrowRight size={18} aria-hidden="true" />
@@ -116,7 +116,6 @@ function PaginaAdmissional() {
       <Duvidas
         titulo="O que perguntam sobre o admissional."
         itens={DUVIDAS}
-        foto={FOTOS.dupla}
         fundo="tela-media"
       />
       <ContatoSecao

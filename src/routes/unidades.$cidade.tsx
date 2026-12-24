@@ -5,10 +5,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   ArrowRight,
   BellRing,
+  CalendarCheck,
   Check,
+  CircleHelp,
   Clock,
   Cpu,
+  FileText,
   Glasses,
+  GraduationCap,
   IdCard,
   MapPin,
   MapPinned,
@@ -20,10 +24,11 @@ import {
 import { RESUMO } from "@/components/ServicosPainel";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
 import { Foto } from "@/components/site/Foto";
+import { RedeNaCidade } from "@/components/site/Rede";
 import { CartoesIcone } from "@/components/site/ServicoExplica";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { Depoimentos, FOTO_DA_UNIDADE, MapaEstado } from "@/components/site/Unidades";
-import { Duvidas, DUVIDAS_COMERCIAIS, FormasDeAtender } from "@/components/site/Vendas";
+import { Duvidas, DUVIDAS_COMERCIAIS } from "@/components/site/Vendas";
 import {
   CIDADES,
   cidadePorId,
@@ -32,7 +37,9 @@ import {
   whatsappDaCidade,
   type Cidade,
 } from "@/lib/cidades";
+import { useConsentimento } from "@/lib/consentimento";
 import { examesDaCidade } from "@/lib/exames";
+import { fotosDaCidade } from "@/lib/unidade-fotos";
 import { serviceTabs } from "@/lib/site-conteudo";
 import { cabecalhoDaPagina, jsonLdParaScript, montarJsonLd, SITE_URL } from "@/lib/site-seo";
 import { LOGO_URL } from "@/components/site/Logo";
@@ -139,13 +146,16 @@ function PaginaCidade() {
         </div>
       </section>
 
-      <ExamesNaCidade cidade={c} />
+      <FotosDaUnidade cidade={c} />
       <ComoChegar key={`local-${c.id}`} cidade={c} />
+      <WhatsappDaUnidade cidade={c} />
+      <ExamesNaCidade cidade={c} />
       <ServicosNaCidade cidade={c} />
       <AntesDeVir cidade={c} />
-      <FormasDeAtender />
+      <RedeNaCidade key={`rede-${c.id}`} cidade={c} />
       <Depoimentos cidade={c.id} />
       <Duvidas
+        fundo="tela-suave"
         titulo={`Dúvidas de quem está em ${c.nome}.`}
         itens={[
           [c.pergunta[0], c.pergunta[1]],
@@ -255,23 +265,94 @@ function ServicosNaCidade({ cidade: c }: { cidade: Cidade }) {
   );
 }
 
+/** Galeria: os arquivos de src/assets/unidades/<cidade>/ (ver src/lib/unidade-fotos.ts). */
+function FotosDaUnidade({ cidade: c }: { cidade: Cidade }) {
+  const fotos = fotosDaCidade(c.id, c.nome);
+  if (fotos.length === 0) return null;
+  return (
+    <section className="tela tela-suave section-reveal" aria-labelledby="cidade-fotos">
+      <div className="container">
+        <h2 id="cidade-fotos">Conheça a unidade por dentro.</h2>
+        <div className={`galeria galeria-${CIDADES.indexOf(c) % 2 ? "b" : "a"}`}>
+          {fotos.map((f, n) => (
+            <figure key={f.src} className="reveal-item" style={{ "--i": n } as CSSProperties}>
+              <Foto foto={f} sizes="(max-width: 700px) 92vw, 50vw" />
+              <figcaption>
+                {f.legenda}
+                {f.ilustrativa && <small>Imagem ilustrativa</small>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ASSUNTOS = [
+  [CalendarCheck, "Marcar um exame", "Quero marcar um exame ocupacional."],
+  [FileText, "Pedir uma proposta", "Quero uma proposta para a minha empresa."],
+  [GraduationCap, "Contratar um treinamento", "Quero saber sobre treinamentos de NR."],
+  [CircleHelp, "Tirar uma dúvida", "Tenho uma dúvida sobre saúde e segurança do trabalho."],
+] as const;
+
+/** Atalhos de assunto: a mensagem já chega pronta para a unidade certa. */
+function WhatsappDaUnidade({ cidade: c }: { cidade: Cidade }) {
+  return (
+    <section className="tela section-reveal" aria-labelledby="cidade-whats">
+      <div className="container whats-grade">
+        <div>
+          <h2 id="cidade-whats">Fale com {c.nome} no WhatsApp.</h2>
+          <p className="tela-texto">Escolha o assunto. A mensagem já vai pronta para a equipe da unidade.</p>
+          <p className="whats-numero">
+            <MessageCircle size={26} aria-hidden="true" /> {unidadeDaCidade(c).display}
+          </p>
+        </div>
+        <ul className="whats-assuntos">
+          {ASSUNTOS.map(([Icone, rotulo, mensagem]) => (
+            <li key={rotulo}>
+              <a href={whatsappDaCidade(c, mensagem)} data-unidade={c.id} target="_blank" rel="noreferrer">
+                <span className="icone-turquesa">
+                  <Icone size={22} aria-hidden="true" />
+                </span>
+                {rotulo}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function ComoChegar({ cidade: c }: { cidade: Cidade }) {
   const u = unidadeDaCidade(c);
   const mapa = mapaDaCidade(c);
-  // O mapa do Google só carrega quando a pessoa pede (nada é enviado a ele antes disso)
-  const [verMapa, setVerMapa] = useState(false);
+  // O Google só é chamado por quem aceitou todos os cookies ou pediu para ver o mapa
+  const [pediu, setPediu] = useState(false);
+  const consentimento = useConsentimento();
+  const verMapa = Boolean(mapa) && (pediu || consentimento === "all");
   return (
     <section className="tela tela-forte section-reveal" aria-labelledby="cidade-local">
-      <div className="container sc-grade">
+      <div className="container sc-grade local-grade">
         {verMapa ? (
           <iframe
             className="cidade-mapa"
             title={`Mapa da unidade de ${c.nome}`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(`${u.endereco}, ${c.nome} - ${c.uf}`)}&output=embed`}
+            loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
         ) : (
-          <MapaEstado cidade={c} />
+          <div className="mapa-espera">
+            <MapaEstado cidade={c} />
+            {mapa && (
+              <button type="button" className="button" onClick={() => setPediu(true)}>
+                <MapPinned size={18} aria-hidden="true" /> Ver no Google Maps
+              </button>
+            )}
+          </div>
         )}
         <div>
           <h2 id="cidade-local">A unidade de {c.nome}.</h2>
@@ -279,7 +360,15 @@ function ComoChegar({ cidade: c }: { cidade: Cidade }) {
             <li>
               <MapPin size={24} aria-hidden="true" />
               <div>
-                <h3>{u.endereco || `${c.nome}, ${c.estado}`}</h3>
+                <h3>
+                  {mapa ? (
+                    <a href={mapa} target="_blank" rel="noopener noreferrer">
+                      {u.endereco}
+                    </a>
+                  ) : (
+                    `${c.nome}, ${c.estado}`
+                  )}
+                </h3>
                 <p>
                   {u.endereco
                     ? `${c.nome}, ${c.estado}`
@@ -328,13 +417,13 @@ function ComoChegar({ cidade: c }: { cidade: Cidade }) {
             >
               <MessageCircle size={18} aria-hidden="true" /> Falar com esta unidade
             </a>
-            {mapa && !verMapa && (
-              <button type="button" className="text-link" onClick={() => setVerMapa(true)}>
-                <MapPinned size={16} aria-hidden="true" /> Ver o mapa aqui
-              </button>
-            )}
             {mapa && (
-              <a className="text-link" href={mapa} target="_blank" rel="noopener noreferrer">
+              <a
+                className="text-link"
+                href={mapa.replace("/search/?api=1&query=", "/dir/?api=1&destination=")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Navigation size={16} aria-hidden="true" /> Traçar rota
               </a>
             )}

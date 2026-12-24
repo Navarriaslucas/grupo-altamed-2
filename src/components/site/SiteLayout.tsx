@@ -7,33 +7,44 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BookA,
+  BookOpen,
   Briefcase,
-  Building2,
+  CalendarDays,
   ChevronDown,
-  Computer,
+  CircleHelp,
+  Cpu,
   ExternalLink,
   Handshake,
   Instagram,
+  LayoutGrid,
   LogIn,
   Mail,
-  Map,
   MapPin,
+  MapPinned,
   Menu,
   MessageCircle,
   Moon,
+  Navigation,
+  Network,
+  Newspaper,
+  PenLine,
   ShieldCheck,
+  Stethoscope,
   Sun,
+  Users,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { RESUMO } from "@/components/ServicosPainel";
 import { LegalCenter, type LegalDoc } from "@/components/LegalCenter";
-import { CIDADES, cidadePorId, unidadeDaCidade, whatsappDaCidade } from "@/lib/cidades";
+import { CIDADES, cidadePorId, mapaDaCidade, unidadeDaCidade, whatsappDaCidade } from "@/lib/cidades";
 import { ligarMedicao } from "@/lib/medicao";
 import { alternarTema, useEscuro } from "@/lib/tema";
-import { linkWhatsapp, serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
-import { ACESSOS_CLIENTE, INSTAGRAM_URL, SITE_URL, units, VAGAS_URL } from "@/lib/site-seo";
+import { linkWhatsapp, serviceTabs } from "@/lib/site-conteudo";
+import { ACESSOS_CLIENTE, INSTAGRAM_URL, VAGAS_URL } from "@/lib/site-seo";
 import { Logo } from "./Logo";
 
 const SiteContext = createContext<{ abrirPolitica: () => void; paginaPronta: () => void }>({
@@ -53,35 +64,112 @@ export function usePaginaPronta() {
   useEffect(() => paginaPronta(), [paginaPronta]);
 }
 
-type ItemMenu = { rotulo: string; to: string; hash?: string; resumo?: string };
-/** Menu: as entradas com `itens` abrem uma lista (no celular, a lista já aparece aberta). */
-const NAV: readonly (ItemMenu | { rotulo: string; itens: readonly ItemMenu[] })[] = [
+type ItemMenu = { rotulo: string; to: string; hash?: string; resumo?: string; icone?: LucideIcon };
+type GrupoDoMenu = { rotulo: string; itens: readonly ItemMenu[]; destaque: ItemMenu & { icone: LucideIcon; acao: string } };
+/** Menu: cada grupo abre um painel com a lista e um cartão de destaque (no celular, abre em sanfona). */
+const NAV: readonly (ItemMenu | GrupoDoMenu)[] = [
   {
     rotulo: "Serviços",
     itens: [
-      ...serviceTabs.map((s) => ({ to: `/servicos/${s.id}`, rotulo: s.title, resumo: RESUMO[s.id]?.linha ?? "" })),
-      { to: "/exame-admissional", rotulo: "Exame admissional", resumo: "Marque na unidade mais próxima" },
-      { to: "/servicos", rotulo: "Todos os serviços", resumo: "Compare o que entregamos em cada área" },
+      ...serviceTabs.map((s) => ({
+        to: `/servicos/${s.id}`,
+        rotulo: s.title,
+        resumo: RESUMO[s.id]?.linha ?? "",
+        icone: s.icon as LucideIcon,
+      })),
+      { to: "/servicos", rotulo: "Todos os serviços", resumo: "Compare o que entregamos em cada área", icone: LayoutGrid },
     ],
+    destaque: {
+      to: "/exame-admissional",
+      rotulo: "Vai contratar?",
+      resumo: "Marque o exame admissional na unidade mais próxima.",
+      icone: Stethoscope,
+      acao: "Exame admissional",
+    },
   },
   {
     rotulo: "Unidades",
     itens: [
-      ...CIDADES.map((c) => ({ to: `/unidades/${c.id}`, rotulo: c.nome, resumo: unidadeDaCidade(c).display })),
-      { to: "/unidades", rotulo: "Todas as unidades", resumo: "Mapa e rede credenciada" },
+      ...CIDADES.map((c) => ({
+        to: `/unidades/${c.id}`,
+        rotulo: c.nome,
+        resumo: unidadeDaCidade(c).endereco || c.estado,
+        icone: MapPin,
+      })),
+      { to: "/unidades", rotulo: "Todas as unidades", resumo: "Compare e veja no mapa", icone: MapPinned },
     ],
+    destaque: {
+      to: "/rede-credenciada",
+      rotulo: "Equipe em outra cidade?",
+      resumo: "Temos clínicas credenciadas nos 27 estados.",
+      icone: Network,
+      acao: "Rede credenciada",
+    },
   },
-  { to: "/clientes", rotulo: "Clientes" },
-  { to: "/sobre", rotulo: "O Grupo" },
+  {
+    rotulo: "O Grupo",
+    itens: [
+      { to: "/sobre", rotulo: "Sobre nós", resumo: "História, missão e diferenciais", icone: ShieldCheck },
+      { to: "/clientes", rotulo: "Clientes", resumo: "Quem confia e os setores atendidos", icone: Users },
+    ],
+    destaque: {
+      to: "/inovacao",
+      rotulo: "Tecnologia própria",
+      resumo: "Conheça o Beto e a plataforma OrkeSSTra.",
+      icone: Cpu,
+      acao: "Inovação e tecnologia",
+    },
+  },
   {
     rotulo: "Conteúdo",
     itens: [
-      { to: "/calendario-sst", rotulo: "Calendário SST 2027" },
+      { to: "/entenda-sst", rotulo: "Entenda SST", resumo: "O guia para começar", icone: BookOpen },
+      { to: "/dicionario-sst", rotulo: "Dicionário", resumo: "Siglas e termos traduzidos", icone: BookA },
+      { to: "/noticias-sst", rotulo: "Notícias", resumo: "Com link para a fonte", icone: Newspaper },
+      { to: "/calendario-sst", rotulo: "Calendário SST 2027", resumo: "Datas e campanhas do ano", icone: CalendarDays },
+      { to: "/entenda-sst", hash: "perguntas", rotulo: "Perguntas frequentes", resumo: "As dúvidas mais comuns", icone: CircleHelp },
+    ],
+    destaque: {
+      to: "/blog",
+      rotulo: "Blog do Grupo Altamed",
+      resumo: "Artigos curtos, com o que fazer na prática.",
+      icone: PenLine,
+      acao: "Ler o blog",
+    },
+  },
+  { to: "/contato", rotulo: "Contato" },
+];
+
+const COLUNAS_RODAPE: readonly { titulo: string; itens: readonly ItemMenu[] }[] = [
+  {
+    titulo: "Serviços",
+    itens: [
+      ...serviceTabs.map((s) => ({ to: `/servicos/${s.id}`, rotulo: s.title })),
+      { to: "/exame-admissional", rotulo: "Exame admissional" },
+    ],
+  },
+  {
+    titulo: "O Grupo",
+    itens: [
+      { to: "/sobre", rotulo: "Sobre nós" },
+      { to: "/clientes", rotulo: "Clientes e setores" },
+      { to: "/inovacao", rotulo: "Inovação e tecnologia" },
+      { to: "/unidades", rotulo: "Unidades" },
+      { to: "/rede-credenciada", rotulo: "Rede credenciada" },
+      { to: "/seja-um-franqueado", rotulo: "Seja um franqueado" },
+    ],
+  },
+  {
+    titulo: "Conteúdo",
+    itens: [
       { to: "/entenda-sst", rotulo: "Entenda SST" },
+      { to: "/dicionario-sst", rotulo: "Dicionário de SST" },
+      { to: "/noticias-sst", rotulo: "Notícias" },
+      { to: "/blog", rotulo: "Blog" },
+      { to: "/calendario-sst", rotulo: "Calendário SST 2027" },
       { to: "/entenda-sst", hash: "perguntas", rotulo: "Perguntas frequentes" },
     ],
   },
-  { to: "/contato", rotulo: "Contato" },
 ];
 
 // Trabalhe Conosco: link da plataforma de vagas (VAGAS_URL); sem URL, vira botão com aviso (nunca href="#").
@@ -138,21 +226,24 @@ function useLista() {
   return { aberto, setAberto, caixa };
 }
 
-/** Entrada do menu com lista (Serviços, Unidades, Conteúdo). */
+/** Entrada do menu com painel (Serviços, Unidades, O Grupo, Conteúdo). */
 function GrupoMenu({
-  rotulo,
-  itens,
+  grupo: { rotulo, itens, destaque },
   pathname,
   aoEscolher,
 }: {
-  rotulo: string;
-  itens: readonly ItemMenu[];
+  grupo: GrupoDoMenu;
   pathname: string;
   aoEscolher: () => void;
 }) {
   const { aberto, setAberto, caixa } = useLista();
   const id = useId();
-  const nestaPagina = itens.some((i) => i.to === pathname);
+  const nestaPagina = [...itens, destaque].some((i) => i.to === pathname);
+  const IconeDestaque = destaque.icone;
+  const escolher = () => {
+    setAberto(false);
+    aoEscolher();
+  };
   return (
     <div className="nav-grupo" ref={caixa}>
       <button
@@ -164,29 +255,33 @@ function GrupoMenu({
       >
         {rotulo} <ChevronDown size={14} aria-hidden="true" />
       </button>
-      <p className="nav-grupo-titulo">{rotulo}</p>
-      <div
-        id={id}
-        className={`nav-grupo-lista${aberto ? " is-open" : ""}${itens.some((i) => i.resumo) ? " is-larga" : ""}`}
-      >
-        {itens.map((i) => (
-          <Link
-            key={i.rotulo}
-            to={i.to}
-            {...(i.hash ? { hash: i.hash } : {})}
-            activeOptions={{ exact: true, includeHash: true }}
-            activeProps={{ className: "is-active" }}
-            onClick={() => {
-              setAberto(false);
-              aoEscolher();
-            }}
-          >
-            <span>
-              {i.rotulo}
-              {i.resumo && <small>{i.resumo}</small>}
-            </span>
-          </Link>
-        ))}
+      <div id={id} className={`nav-grupo-lista nav-painel${aberto ? " is-open" : ""}`}>
+        <div className="nav-painel-itens">
+          {itens.map(({ icone: Icone, ...i }) => (
+            <Link
+              key={i.rotulo}
+              to={i.to}
+              {...(i.hash ? { hash: i.hash } : {})}
+              activeOptions={{ exact: true, includeHash: true }}
+              activeProps={{ className: "is-active" }}
+              onClick={escolher}
+            >
+              {Icone && <Icone size={20} aria-hidden="true" />}
+              <span>
+                {i.rotulo}
+                {i.resumo && <small>{i.resumo}</small>}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <Link to={destaque.to} className="nav-destaque" onClick={escolher}>
+          <IconeDestaque size={28} aria-hidden="true" />
+          <strong>{destaque.rotulo}</strong>
+          <span>{destaque.resumo}</span>
+          <span className="nav-destaque-acao">
+            {destaque.acao} <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
       </div>
     </div>
   );
@@ -370,8 +465,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {/* Barra de apoio (computador): o que não é venda sai do menu principal */}
         <div className="barra-apoio">
           <div className="container">
-            <a href={linkWhatsapp("Olá, gostaria de falar com o Grupo Altamed.")} target="_blank" rel="noreferrer">
-              <MessageCircle size={15} aria-hidden="true" /> (11) 98392-7335
+            {/* Na página de uma cidade, o número é o daquela unidade */}
+            <a {...whats} target="_blank" rel="noreferrer">
+              <MessageCircle size={15} aria-hidden="true" />{" "}
+              {cidade ? `${cidade.nome}: ${unidadeDaCidade(cidade).display}` : "(11) 98392-7335"}
             </a>
             <Link to="/unidades">
               <MapPin size={15} aria-hidden="true" /> Campinas, São Paulo, Valinhos e Blumenau
@@ -388,8 +485,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 "itens" in item ? (
                   <GrupoMenu
                     key={item.rotulo}
-                    rotulo={item.rotulo}
-                    itens={item.itens}
+                    grupo={item}
                     pathname={pathname}
                     aoEscolher={fecharMenu}
                   />
@@ -445,126 +541,85 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
         <footer className="site-footer">
           <div className="container footer-content-wrap">
-            <div className="footer-grid">
-              <div>
-                <div className="footer-logo-wrap">
-                  <Logo light />
-                </div>
-                <p className="footer-desc">
-                  Há mais de 22 anos oferecendo soluções completas em Medicina do Trabalho, Segurança e Gestão de SST
-                  integrada ao eSocial em todo o Brasil.
-                </p>
-                <div className="footer-socials">
-                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">
-                    <Instagram size={18} />
-                  </a>
-                  <a href={SITE_URL} target="_blank" rel="noreferrer" aria-label="Site">
-                    <Computer size={18} />
-                  </a>
-                  <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                    <MessageCircle size={18} />
-                  </a>
-                </div>
+            <section className="rodape-unidades" aria-labelledby="rodape-unidades">
+              <div className="rodape-topo">
+                <h2 id="rodape-unidades">Fale com a unidade mais perto de você.</h2>
+                <Link to="/rede-credenciada">
+                  Outra cidade? Veja a rede credenciada <ArrowRight size={16} aria-hidden="true" />
+                </Link>
               </div>
-
-              <div>
-                <h4 className="footer-heading">
-                  <Map size={16} color="var(--primary)" /> Mapa do Site
-                </h4>
-                <ul className="footer-links-list">
-                  <li>
-                    <Link to="/">Página Inicial</Link>
-                  </li>
-                  <li>
-                    <Link to="/servicos">Soluções e Serviços em SST</Link>
-                  </li>
-                  <li>
-                    <Link to="/clientes">Clientes e Setores</Link>
-                  </li>
-                  <li>
-                    <Link to="/sobre">Sobre o Grupo Altamed</Link>
-                  </li>
-                  <li>
-                    <Link to="/unidades">Unidades e Atuação Nacional</Link>
-                  </li>
-                  <li>
-                    <Link to="/exame-admissional">Exame Admissional</Link>
-                  </li>
-                  <li>
-                    <Link to="/calendario-sst">Calendário SST 2027</Link>
-                  </li>
-                  <li>
-                    <Link to="/entenda-sst">Entenda SST</Link>
-                  </li>
-                  <li>
-                    <Link to="/entenda-sst" hash="perguntas">
-                      Perguntas Frequentes
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/entenda-sst" hash="newsletter">
-                      Newsletter Altamed Informa
-                    </Link>
-                  </li>
-                  <li>
-                    <TrabalheConosco className="work-with-us-footer-link" size={14} />
-                  </li>
-                  <li>
-                    <Link to="/contato">Fale Conosco / Orçamento</Link>
-                  </li>
-                  <li>
-                    <Link to="/seja-um-franqueado">Seja um franqueado</Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="footer-heading">
-                  <ShieldCheck size={16} color="var(--primary)" /> Soluções Principais
-                </h4>
-                <ul className="footer-links-list">
-                  {serviceTabs.map((s) => (
-                    <li key={s.id}>
-                      <Link to="/servicos/$servico" params={{ servico: s.id }}>
-                        {s.title}
+              <ul>
+                {CIDADES.map((c) => {
+                  const u = unidadeDaCidade(c);
+                  const mapa = mapaDaCidade(c);
+                  return (
+                    <li key={c.id}>
+                      <Link to="/unidades/$cidade" params={{ cidade: c.id }}>
+                        {c.nome} <small>{c.uf}</small>
                       </Link>
+                      <p>{u.endereco || "Atendimento e Base de Operações de Tecnologia no mesmo local."}</p>
+                      <div>
+                        <a href={whatsappDaCidade(c)} data-unidade={c.id} target="_blank" rel="noreferrer">
+                          <MessageCircle size={16} aria-hidden="true" /> {u.display}
+                        </a>
+                        {mapa && (
+                          <a
+                            href={mapa}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Ver a unidade de ${c.nome} no Google Maps`}
+                          >
+                            <Navigation size={16} aria-hidden="true" /> Mapa
+                          </a>
+                        )}
+                      </div>
                     </li>
-                  ))}
-                </ul>
-                <h4 className="footer-heading footer-heading-extra">
-                  <LogIn size={16} color="var(--primary)" /> Área do cliente
-                </h4>
-                <ul className="footer-links-list">
+                  );
+                })}
+              </ul>
+            </section>
+
+            <div className="rodape-grade">
+              <div className="rodape-marca">
+                <Logo light />
+                <p>
+                  Há mais de 22 anos cuidando da Medicina do Trabalho, da Segurança e da gestão de SST de empresas em todo
+                  o Brasil.
+                </p>
+                <Link className="rodape-news" to="/entenda-sst" hash="newsletter">
+                  <Mail size={18} aria-hidden="true" /> Receber a newsletter
+                </Link>
+                <a className="rodape-news" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                  <Instagram size={18} aria-hidden="true" /> @grupoaltamed
+                </a>
+              </div>
+              {COLUNAS_RODAPE.map((coluna) => (
+                <nav key={coluna.titulo} aria-label={`Rodapé: ${coluna.titulo}`}>
+                  <h2>{coluna.titulo}</h2>
+                  <ul>
+                    {coluna.itens.map((i) => (
+                      <li key={i.rotulo}>
+                        <Link to={i.to} {...(i.hash ? { hash: i.hash } : {})}>
+                          {i.rotulo}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+              <nav aria-label="Rodapé: Área do cliente">
+                <h2>Área do cliente</h2>
+                <ul className="rodape-acessos">
                   {ACESSOS_CLIENTE.map((a) => (
                     <li key={a.nome}>
-                      <a href={a.url} target="_blank" rel="noopener noreferrer" className="footer-ead-link">
-                        Acessar {a.nome} ↗
+                      <a href={a.url} target="_blank" rel="noopener noreferrer">
+                        <LogIn size={16} aria-hidden="true" /> {a.nome}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div>
-                <h4 className="footer-heading">
-                  <Building2 size={16} color="var(--primary)" /> Nossas Unidades
-                </h4>
-                <p>Blumenau: duas operações distintas no mesmo local.</p>
-                <div className="footer-units-list">
-                  {units.map((unit) => (
-                    <div key={unit.id}>
-                      <strong>
-                        <Link to="/unidades/$cidade" params={{ cidade: unit.pagina.replace("/unidades/", "") }}>
-                          {unit.city} — {unit.uf}
-                          {unit.city === "Blumenau" ? ` (${unit.papel})` : ""}
-                        </Link>
-                        :
-                      </strong>{" "}
-                      {unit.display}
-                    </div>
-                  ))}
-                </div>
-              </div>
+                <TrabalheConosco className="work-with-us-footer-link" size={16} />
+              </nav>
             </div>
 
             <div className="footer-bottom">

@@ -13,7 +13,8 @@ import { ArrowRight, Award, Bell, CalendarCheck, MessageCircle, Receipt, Stethos
 import { RESUMO } from "@/components/ServicosPainel";
 import { ContatoSecao, Numeros } from "@/components/site/Blocos";
 import { ClientesCarrossel } from "@/components/site/ClientesCarrossel";
-import { Foto, FOTOS, type FotoSite } from "@/components/site/Foto";
+import { desenho, Foto, FOTOS, type FotoSite } from "@/components/site/Foto";
+import { IMAGENS_SERVICOS } from "@/components/site/ServicoLayouts";
 import { IndiceTelas, type Tela } from "@/components/site/IndiceTelas";
 import { PainelOrkesstra, Parceiros } from "@/components/site/Plataforma";
 import { ComoFunciona, Duvidas, OQueMuda } from "@/components/site/Vendas";
@@ -37,13 +38,14 @@ const TELAS: readonly Tela[] = [
   { id: "proposta", rotulo: "Proposta" },
 ];
 
-const FOTO_DO_SERVICO: Record<string, FotoSite> = {
-  medicina: FOTOS.equipe,
-  seguranca: FOTOS.capacete,
-  treinamentos: FOTOS.campo,
-  online: FOTOS.sala,
-  assessoria: FOTOS.esocial,
-};
+/** A mesma imagem que abre a página de cada serviço. */
+const fotoDoServico = (id: string): FotoSite => ({
+  src: IMAGENS_SERVICOS[id]!.url,
+  w: 1536,
+  h: 1024,
+  larguras: [480, 800, 1200],
+  alt: IMAGENS_SERVICOS[id]!.alt,
+});
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -182,7 +184,8 @@ function Index() {
                 style={{ "--i": i } as CSSProperties}
               >
                 <Foto
-                  foto={FOTO_DO_SERVICO[s.id] ?? FOTOS.equipe}
+                  foto={fotoDoServico(s.id)}
+                  reserva={desenho(`serv-${s.id}`, "")}
                   decorativa
                   sizes={i === 0 ? "(max-width: 900px) 92vw, 50vw" : "(max-width: 900px) 40vw, 25vw"}
                 />

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarClock, ChevronDown, Laptop, Mail, MessageCircle } from "lucide-react";
 import { RESUMO, VISUAIS } from "@/components/ServicosPainel";
-import { Foto, FOTOS, type FotoSite } from "./Foto";
+import { desenho, Foto, FOTOS, type FotoSite } from "./Foto";
 import { linkWhatsapp, serviceTabs, servicoDetalhes } from "@/lib/site-conteudo";
 import { EXPLICA } from "@/lib/servico-explica";
 import medicina from "@/assets/blumenau-atendimento.png.asset.json";
@@ -21,7 +21,7 @@ export const IMAGENS_SERVICOS: Record<string, { url: string; alt: string }> = {
   assessoria: { url: assessoria.url, alt: "Cena ilustrativa de planejamento e assessoria em SST" },
 };
 
-// Usada só se a foto do serviço ainda não estiver no ar
+// Usadas só se a foto do serviço não estiver no ar: foto na abertura, ilustração nos cartões (para não repetir)
 const RESERVAS: Record<string, FotoSite> = {
   medicina: FOTOS.equipe,
   seguranca: FOTOS.capacete,
@@ -33,7 +33,7 @@ const RESERVAS: Record<string, FotoSite> = {
 export function ImagemServico({ id, principal = false, className = "" }: { id: string; principal?: boolean; className?: string }) {
   const imagem = IMAGENS_SERVICOS[id] ?? IMAGENS_SERVICOS["medicina"]!;
   return <figure className={`novo-servico-foto ${className}`}>
-    <Foto foto={{ src: imagem.url, w: 1536, h: 1024, larguras: [480, 800, 1200, 1536], alt: imagem.alt }} reserva={RESERVAS[id] ?? FOTOS.equipe} prioridade={principal} />
+    <Foto foto={{ src: imagem.url, w: 1536, h: 1024, larguras: [480, 800, 1200, 1536], alt: imagem.alt }} reserva={principal ? (RESERVAS[id] ?? FOTOS.equipe) : desenho(`serv-${id}`, imagem.alt)} prioridade={principal} />
     <figcaption>Imagem ilustrativa</figcaption>
   </figure>;
 }

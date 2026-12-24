@@ -30,7 +30,7 @@ import {
   Zap,
 } from "lucide-react";
 import { comoFunciona } from "@/lib/site-conteudo";
-import { Foto, FOTOS, type FotoSite } from "./Foto";
+import { desenho, Foto, FOTOS, type FotoSite } from "./Foto";
 
 /** Fundo da faixa: branco (vazio), verde-menta, verde médio ou verde forte (src/styles/faixas.css). */
 export type Fundo = "" | "tela-suave" | "tela-media" | "tela-forte";
@@ -94,7 +94,7 @@ export function OQueMuda({ id, titulo = "Quando a SST atrasa, a operação sente
 
 const FORMAS: readonly { foto: FotoSite; titulo: string; texto: string }[] = [
   {
-    foto: FOTOS.equipe,
+    foto: desenho("na-unidade", "Recepção de uma unidade"),
     titulo: "Na nossa unidade",
     texto: "Atendimento em Campinas, São Paulo, Valinhos e Blumenau, com horário marcado.",
   },
@@ -104,7 +104,7 @@ const FORMAS: readonly { foto: FotoSite; titulo: string; texto: string }[] = [
     texto: "Levamos exames e treinamentos até a sua operação, sem deslocar a equipe.",
   },
   {
-    foto: FOTOS.capacete,
+    foto: desenho("credenciada", "Clínica credenciada"),
     titulo: "Na rede credenciada",
     texto: "Clínicas parceiras em todos os estados, para quem tem filiais em outras cidades.",
   },
@@ -212,7 +212,7 @@ export function Duvidas({
   id,
   titulo = "O que perguntam antes de fechar.",
   itens = DUVIDAS_COMERCIAIS,
-  foto = FOTOS.sala,
+  foto = desenho("duvidas", "Duas pessoas conversando, uma pergunta e a outra responde"),
   fundo = "",
 }: {
   id?: string;

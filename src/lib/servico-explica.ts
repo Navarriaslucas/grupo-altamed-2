@@ -33,7 +33,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import { FOTOS, type FotoSite } from "@/components/site/Foto";
+import { desenho, type FotoSite } from "@/components/site/Foto";
 import type { ServicoId } from "./site-conteudo";
 import { EXAMES } from "./exames";
 
@@ -66,7 +66,7 @@ export const EXPLICA: Record<ServicoId, Explica> = {
       itens: EXAMES.map((e) => [e.icone, e.nome, e.texto] as const),
     },
     partes: {
-      foto: FOTOS.unidade,
+      foto: desenho("serv-medicina", "Consulta entre médica e paciente"),
       empresa: [
         "Lista de colaboradores com função e setor",
         "PGR atual, se já existir",
@@ -113,7 +113,7 @@ export const EXPLICA: Record<ServicoId, Explica> = {
       ],
     },
     partes: {
-      foto: FOTOS.dupla,
+      foto: desenho("serv-seguranca", "Técnicos de segurança diante de uma fábrica"),
       empresa: [
         "Endereço e atividade de cada local",
         "Setores, funções e número de pessoas",
@@ -165,7 +165,7 @@ export const EXPLICA: Record<ServicoId, Explica> = {
       ],
     },
     partes: {
-      foto: FOTOS.campo,
+      foto: desenho("serv-treinamentos", "Treinamento prático de trabalho em altura"),
       empresa: [
         "Funções e atividades de risco",
         "Número de participantes e turnos",
@@ -205,7 +205,7 @@ export const EXPLICA: Record<ServicoId, Explica> = {
       ],
     },
     partes: {
-      foto: FOTOS.esocial,
+      foto: desenho("serv-online", "Aluna assistindo a uma aula no notebook"),
       empresa: [
         "Lista de participantes",
         "Cursos ou funções de cada grupo",
@@ -244,7 +244,7 @@ export const EXPLICA: Record<ServicoId, Explica> = {
       ],
     },
     partes: {
-      foto: FOTOS.dupla,
+      foto: desenho("serv-assessoria", "Reunião com gráficos sobre a mesa"),
       empresa: [
         "Avisar admissões e desligamentos",
         "Comunicar acidentes assim que acontecerem",

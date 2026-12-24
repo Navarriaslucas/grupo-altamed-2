@@ -1,0 +1,956 @@
+/* =============================================================================
+   CONTEÚDO E REDE — dicionário, notícias, blog, inovação, rede credenciada,
+   galeria/mapa/WhatsApp das unidades, painel do menu e rodapé.
+   Carregado depois de faixas.css e antes de transicoes.css (src/routes/__root.tsx).
+   Usa as variáveis de cada faixa: nunca escreva cor fixa de fundo aqui.
+   ========================================================================== */
+
+/* ---------- Painel do menu ---------- */
+.altamed-main .nav-painel a {
+  white-space: normal;
+}
+.nav-painel-itens a > svg {
+  flex: none;
+  color: var(--primary);
+}
+.altamed-main .nav-painel .nav-painel-itens a {
+  gap: 14px;
+  padding: 10px 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.altamed-main .nav-painel .nav-destaque {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--verde-forte);
+  color: #fff;
+}
+.altamed-main .nav-painel .nav-destaque:hover {
+  background: var(--verde-topo);
+}
+.nav-destaque > svg {
+  color: var(--turquesa-claro);
+}
+.nav-destaque strong {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+.nav-destaque > span {
+  line-height: 1.45;
+}
+.nav-destaque .nav-destaque-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--turquesa-claro);
+  font-weight: 700;
+}
+@media (min-width: 901px) {
+  .altamed-main .nav-painel.is-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: 12px;
+    width: 660px;
+    max-width: calc(100vw - 48px);
+    padding: 14px;
+    border-top: 3px solid var(--turquesa);
+    animation: painel-abre 0.18s var(--ease);
+  }
+  .nav-painel-itens {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+  }
+}
+@keyframes painel-abre {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .altamed-main .nav-painel.is-open {
+    animation: none;
+  }
+}
+/* Celular: uma sanfona por grupo */
+@media (max-width: 900px) {
+  .altamed-main .nav-grupo {
+    border-bottom: 1px solid var(--border);
+  }
+  .altamed-main .nav-grupo > button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .nav-grupo > button svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+  }
+  .altamed-main .nav-grupo-lista.nav-painel {
+    display: none;
+  }
+  .altamed-main .nav-grupo-lista.nav-painel.is-open {
+    display: grid;
+    gap: 8px;
+    padding: 0 0 16px;
+  }
+  .altamed-main .nav-painel .nav-painel-itens a {
+    min-height: 46px;
+    font-weight: 600;
+  }
+}
+
+/* ---------- Atalhos entre as páginas de conteúdo ---------- */
+.nav-conteudo {
+  border-bottom: 1px solid var(--border);
+  background: var(--papel);
+}
+.nav-conteudo .container {
+  display: flex;
+  gap: 4px 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-conteudo a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  border-bottom: 3px solid transparent;
+  color: var(--foreground);
+  font-weight: 600;
+}
+.nav-conteudo a svg {
+  color: var(--primary);
+}
+.nav-conteudo a:is(:hover, .is-active) {
+  border-color: var(--turquesa);
+  color: var(--primary-strong);
+}
+
+/* ---------- Busca e filtros ---------- */
+.campo-busca {
+  position: relative;
+  display: block;
+  max-width: 640px;
+}
+.campo-busca > span {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.campo-busca svg {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  color: var(--primary);
+}
+.campo-busca input,
+.consulta-cidade input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--papel);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1.05rem;
+}
+.campo-busca input {
+  padding-left: 52px;
+}
+.campo-busca input::placeholder,
+.consulta-cidade input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.campo-busca input:focus-visible,
+.consulta-cidade input:focus-visible {
+  outline: 3px solid var(--turquesa);
+  outline-offset: 2px;
+}
+.busca-aviso {
+  margin: 24px 0 14px;
+  color: var(--muted-foreground);
+}
+.filtros,
+.letras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.filtros button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--papel);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.filtros button:hover {
+  border-color: var(--primary);
+}
+.filtros button[aria-pressed="true"] {
+  border-color: var(--cheio);
+  background: var(--cheio);
+  color: #fff;
+}
+.filtros + .noticias-grade {
+  margin-top: 28px;
+}
+.letras a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+.letras a:hover {
+  background: var(--papel);
+}
+
+/* ---------- Dicionário ---------- */
+.termos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.termo {
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--papel);
+  scroll-margin-top: calc(var(--cabecalho, 76px) + 24px);
+}
+.termo:target {
+  outline: 3px solid var(--turquesa);
+}
+.termo dt {
+  color: var(--primary-strong);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.termo dt small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.termo dd {
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+.letra {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  margin-top: 28px;
+  scroll-margin-top: calc(var(--cabecalho, 76px) + 16px);
+}
+.altamed-main .letra h2 {
+  margin: 8px 0 0;
+  color: var(--primary);
+  font-size: 2.4rem;
+}
+
+/* ---------- Notícias ---------- */
+.noticias-grade,
+.artigos-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.noticias-grade a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--foreground);
+  transition: border-color 0.2s var(--ease);
+}
+.noticias-grade a:hover {
+  border-color: var(--turquesa);
+}
+.noticia-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+}
+.noticia-topo strong,
+.noticia-topo time {
+  display: block;
+}
+.noticia-topo time {
+  color: var(--muted-foreground);
+}
+:is(.noticias-grade, .artigos-grade) h3 {
+  margin: 18px 0 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+:is(.noticias-grade, .artigos-grade) p {
+  margin: 0 0 20px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.noticia-ler {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+:is(.noticias-grade, .artigos-grade) a:hover .noticia-ler {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.noticias-grade.com-destaque li:first-child {
+  grid-column: 1 / -1;
+}
+.noticias-grade.com-destaque li:first-child a {
+  padding: clamp(26px, 4vw, 44px);
+}
+.noticias-grade.com-destaque li:first-child :is(h3, p) {
+  max-width: 34ch;
+}
+.noticias-grade.com-destaque li:first-child h3 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+.noticias-grade.com-destaque li:first-child p {
+  max-width: 70ch;
+}
+
+/* ---------- Blog ---------- */
+.artigos-grade a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--foreground);
+}
+.artigos-grade img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.artigo-cartao {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 26px;
+}
+.artigos-grade .artigo-cartao h3 {
+  margin-top: 8px;
+}
+.artigo-meta {
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+}
+@media (min-width: 901px) {
+  .artigos-grade.com-destaque li:first-child {
+    grid-column: 1 / -1;
+  }
+  .artigos-grade.com-destaque li:first-child a {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+  .artigos-grade.com-destaque li:first-child .artigo-cartao {
+    padding: 40px 48px;
+  }
+  .artigos-grade.com-destaque li:first-child h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  }
+}
+.artigo {
+  padding-bottom: 72px;
+}
+.artigo-topo {
+  padding-top: 40px;
+  padding-bottom: 32px;
+}
+.altamed-main .artigo h1 {
+  max-width: 22ch;
+  margin: 20px 0 16px;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.12;
+}
+.artigo-resumo {
+  max-width: 60ch;
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.artigo-capa {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.artigo-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch) minmax(240px, 300px);
+  gap: clamp(32px, 6vw, 88px);
+  justify-content: space-between;
+  margin-top: 48px;
+}
+.artigo-texto {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+.altamed-main .artigo-texto h2 {
+  margin: 40px 0 12px;
+  font-size: 1.6rem;
+}
+.artigo-texto section:first-child h2 {
+  margin-top: 0;
+}
+.artigo-texto p {
+  margin: 0 0 16px;
+}
+.artigo-texto ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-left: 24px;
+  list-style: disc;
+}
+.artigo-texto li::marker {
+  color: var(--turquesa);
+}
+.artigo-fontes {
+  margin-top: 48px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+}
+.altamed-main .artigo-fontes h2 {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+.artigo-fontes a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.artigo-fontes a svg {
+  display: inline;
+}
+.artigo-fontes p {
+  color: var(--muted-foreground);
+}
+.artigo-lado {
+  position: sticky;
+  top: calc(var(--cabecalho, 76px) + 28px);
+  display: grid;
+  gap: 16px;
+  align-self: start;
+  justify-items: start;
+  padding: 26px;
+  border-radius: 14px;
+  background: var(--menta);
+}
+.altamed-main .artigo-lado h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.artigo-lado p {
+  margin: 0;
+  line-height: 1.55;
+}
+.artigo + .tela h2 {
+  margin-bottom: 28px;
+}
+
+/* ---------- Rede credenciada e inovação ---------- */
+.rede-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.rede-grade .foto-marca {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.consulta-cidade {
+  margin: 28px 0 0;
+}
+.consulta-cidade label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.consulta-cidade > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.consulta-cidade input {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 0;
+}
+.consulta-cidade .button {
+  min-height: 56px;
+}
+.consulta-cidade > p {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+.chips-cidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chips-cidades a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--menta);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.chips-cidades a:hover {
+  background: var(--menta-forte);
+}
+.chips-cidades svg {
+  color: var(--primary);
+}
+.rede-nota {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 16px;
+  line-height: 1.55;
+}
+.rede-nota svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--primary);
+}
+.cidade-nota a,
+.base-tecnologia a {
+  color: var(--primary-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lista-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin: 28px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.lista-dupla li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.lista-dupla svg {
+  flex: none;
+  color: var(--primary);
+}
+.base-tecnologia {
+  display: flex;
+  gap: 18px;
+  max-width: 74ch;
+  margin: 36px 0 0;
+  line-height: 1.6;
+}
+.base-tecnologia svg {
+  flex: none;
+  color: var(--primary-strong);
+}
+
+/* ---------- Páginas das unidades: galeria, mapa e WhatsApp ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  grid-auto-rows: clamp(150px, 17vw, 230px);
+  gap: 16px;
+  margin-top: 32px;
+}
+.galeria figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 12px;
+}
+.galeria figure:first-child {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+.galeria figure:nth-child(4) {
+  grid-column: span 2;
+}
+.galeria-b figure:first-child {
+  grid-column: 3 / span 2;
+}
+.galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galeria figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 8px 14px;
+  border-radius: 0 12px 0 0;
+  background: #04403f;
+  color: #fff;
+  font-weight: 700;
+}
+.galeria figcaption small {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.local-grade {
+  grid-template-columns: 1.3fr 1fr;
+}
+.local-grade .cidade-mapa {
+  height: clamp(380px, 42vw, 540px);
+}
+.mapa-espera {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+}
+.local-grade .sc-lista h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.whats-grade {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.whats-numero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.whats-numero svg {
+  color: var(--primary);
+}
+.whats-assuntos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.whats-assuntos a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--menta);
+  color: var(--foreground);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.whats-assuntos a:hover {
+  background: var(--menta-forte);
+}
+.whats-assuntos a > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--primary-strong);
+}
+
+/* ---------- Rodapé ---------- */
+.altamed-main .site-footer {
+  --primary: #7fdcc8;
+  padding-top: 64px;
+  border-top: 3px solid var(--turquesa);
+  background: #0b2b30;
+  color: #c9dedd;
+}
+.altamed-main .site-footer h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rodape-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.altamed-main .rodape-topo h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+.rodape-topo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--turquesa-claro);
+  font-weight: 600;
+}
+.rodape-unidades ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rodape-unidades li {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 12px;
+  background: #123c41;
+}
+.rodape-unidades li > a {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.rodape-unidades li p {
+  margin: 6px 0 16px;
+  line-height: 1.5;
+}
+.rodape-unidades li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: auto;
+}
+.rodape-unidades li > div a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--turquesa-claro);
+  font-weight: 700;
+}
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin-top: 56px;
+}
+.rodape-marca > p {
+  max-width: 34ch;
+  margin: 18px 0;
+  line-height: 1.6;
+}
+.rodape-news {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 40px;
+  color: #fff;
+  font-weight: 600;
+}
+.rodape-news svg,
+.rodape-acessos svg {
+  flex: none;
+  color: var(--turquesa-claro);
+}
+.rodape-grade nav ul {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rodape-grade nav li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+}
+.rodape-grade .work-with-us-footer-link {
+  min-height: 34px;
+  margin-top: 2px;
+  color: inherit;
+}
+@media (max-width: 1080px) {
+  .rodape-unidades ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rodape-grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 900px) {
+  .rede-grade,
+  .local-grade,
+  .whats-grade,
+  .artigo-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .artigo-lado {
+    position: static;
+  }
+  .artigo-capa {
+    aspect-ratio: 3 / 2;
+  }
+  .noticias-grade,
+  .artigos-grade {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+  .letra {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .galeria {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: clamp(150px, 40vw, 260px);
+  }
+  .galeria figure:nth-child(n) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .galeria figure:is(:first-child, :nth-child(4)) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .galeria {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .galeria figure {
+    aspect-ratio: 3 / 2;
+  }
+  .whats-assuntos,
+  .rodape-unidades ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .whats-assuntos a {
+    min-height: 68px;
+  }
+  .rodape-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+  .consulta-cidade .button {
+    width: 100%;
+  }
+}
+
+/* ---------- Ajustes gerais ---------- */
+/* As ilustrações aparecem inteiras, sem corte nas laterais */
+.altamed-main .foto-marca[src*=".svg"] {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* Blog: seis artigos fecham a grade (1 grande, 2 médios, 3 pequenos) */
+@media (min-width: 901px) {
+  .artigos-grade.com-destaque:has(> li:nth-child(3n):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .artigos-grade.com-destaque:has(> li:nth-child(3n):last-child) > li {
+    grid-column: span 2;
+  }
+  .artigos-grade.com-destaque:has(> li:nth-child(3n):last-child) > li:is(:nth-child(2), :nth-child(3)) {
+    grid-column: span 3;
+  }
+  .artigos-grade.com-destaque:has(> li:nth-child(3n):last-child) > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  .altamed-main .site-header .main-nav {
+    gap: 0;
+  }
+  .altamed-main .site-header .main-nav > a,
+  .altamed-main .site-header .main-nav > .nav-work-link.nav-so-celular {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    font-weight: 700;
+  }
+  .altamed-main .main-nav > div.nav-so-celular {
+    padding: 10px 0;
+  }
+}
+/* Entre 901 e 1200 px o painel do menu parte sempre do mesmo ponto, para não passar da borda */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .altamed-main .main-nav {
+    position: relative;
+  }
+  .altamed-main .main-nav > .nav-grupo {
+    position: static;
+  }
+  .altamed-main .nav-painel.is-open {
+    left: 0;
+    width: min(660px, calc(100vw - 270px));
+  }
+}
+.nav-destaque > span:not(.nav-destaque-acao) {
+  font-weight: 400;
+}
+@media (min-width: 1081px) {
+  .cta-final-inner.sem-pessoa {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}

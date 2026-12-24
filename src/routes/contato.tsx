@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, LogIn } from "lucide-react";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
-import { FOTOS } from "@/components/site/Foto";
+import { desenho } from "@/components/site/Foto";
 import { ComoFunciona, Duvidas } from "@/components/site/Vendas";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { campanhas } from "@/lib/calendario-sst-2027";
@@ -47,7 +47,7 @@ function PaginaContato() {
         etiqueta="Contato"
         titulo={s ? `Proposta de ${s.title}` : campanha ? `Ação de ${campanha}` : "Peça a sua proposta."}
         texto="Preencha o formulário e nossa equipe responde pelo canal que você escolher. Se preferir, chame uma das unidades no WhatsApp."
-        foto={FOTOS.equipe}
+        foto={desenho("contato", "Atendente com fone de ouvido e mensagens ao redor")}
       />
       <ContatoSecao
         mensagemInicial={mensagem}

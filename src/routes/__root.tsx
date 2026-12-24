@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import telasCss from "../styles/telas.css?url";
 import claroCss from "../styles/claro.css?url";
 import faixasCss from "../styles/faixas.css?url";
+import conteudoCss from "../styles/conteudo.css?url";
 import transicoesCss from "../styles/transicoes.css?url";
 import { SCRIPT_TEMA } from "@/lib/tema";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -118,6 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: telasCss },
       { rel: "stylesheet", href: claroCss },
       { rel: "stylesheet", href: faixasCss },
+      { rel: "stylesheet", href: conteudoCss },
       { rel: "stylesheet", href: transicoesCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

@@ -26,7 +26,7 @@ function PaginaSobre() {
         etiqueta="Sobre o Grupo Altamed"
         titulo="Mais de 22 anos cuidando de quem faz as empresas acontecerem."
         texto="Medicina ocupacional, engenharia de segurança e gestão de SST em uma atuação integrada, para empresas de todos os portes."
-        foto={FOTOS.dupla}
+        foto={FOTOS.capacete}
       />
       <QuemSomos />
       <ComoFunciona />
@@ -34,7 +34,7 @@ function PaginaSobre() {
       <Mosaico />
       <Diferenciais />
       <Parceiros />
-      <CtaFinal />
+      <CtaFinal pessoa={false} />
     </>
   );
 }

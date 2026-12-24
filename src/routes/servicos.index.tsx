@@ -7,6 +7,7 @@ import { ImagemServico } from "@/components/site/ServicoLayouts";
 import { serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
 import { Orkesstra } from "@/components/site/Plataforma";
 import { Duvidas, FormasDeAtender } from "@/components/site/Vendas";
+import { Foto, FOTOS } from "@/components/site/Foto";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { cabecalhoDaPagina } from "@/lib/site-seo";
 
@@ -42,7 +43,7 @@ function PaginaServicos() {
 
   return (
     <div className="vitrine-servicos">
-      <section className="vitrine-abertura"><div className="container vitrine-abertura-grade"><div><p className="eyebrow"><span /> Soluções · Grupo Altamed</p><h1>Prevenção que cuida.<br /><em>Gestão que conecta.</em></h1><p>Da prevenção especializada à gestão contínua e integrada ao eSocial. Tudo o que sua operação precisa em um só lugar.</p><Link className="button" to="/contato">Pedir proposta <ArrowRight size={18} /></Link><div className="vitrine-indice">{serviceTabs.map(s => <Link key={s.id} to="/servicos/$servico" params={{ servico: s.id }}>{s.short} <ArrowRight size={14} /></Link>)}</div></div><div className="vitrine-colagem"><ImagemServico id="medicina" principal /><ImagemServico id="seguranca" /><span>Saúde · Segurança · Gestão</span></div></div></section>
+      <section className="vitrine-abertura"><div className="container vitrine-abertura-grade"><div><p className="eyebrow"><span /> Soluções · Grupo Altamed</p><h1>Prevenção que cuida.<br /><em>Gestão que conecta.</em></h1><p>Da prevenção especializada à gestão contínua e integrada ao eSocial. Tudo o que sua operação precisa em um só lugar.</p><Link className="button" to="/contato">Pedir proposta <ArrowRight size={18} /></Link><div className="vitrine-indice">{serviceTabs.map(s => <Link key={s.id} to="/servicos/$servico" params={{ servico: s.id }}>{s.short} <ArrowRight size={14} /></Link>)}</div></div><div className="vitrine-colagem"><figure className="novo-servico-foto"><Foto foto={FOTOS.dupla} prioridade /></figure><figure className="novo-servico-foto"><Foto foto={FOTOS.colete} prioridade /></figure><span>Saúde · Segurança · Gestão</span></div></div></section>
 
       <section className="section section-reveal servicos-lista" aria-labelledby="servicos-lista-titulo">
         <div className="container">
