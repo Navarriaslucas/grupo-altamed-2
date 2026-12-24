@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { ContatoForm } from "@/components/forms/ContatoForm";
 import { linkWhatsapp } from "@/lib/site-conteudo";
+import { cidadePorId, type CidadeId } from "@/lib/cidades";
 import { formatarNumero, units, valorDoContador } from "@/lib/site-seo";
 import { Foto, FOTOS, type FotoSite } from "./Foto";
 import { useSite } from "./SiteLayout";
@@ -151,8 +152,17 @@ export function CtaFinal({
 }
 
 /** Seção de contato: texto, WhatsApp de cada unidade e o formulário de proposta. */
-export function ContatoSecao({ mensagemInicial = "" }: { mensagemInicial?: string }) {
+export function ContatoSecao({
+  mensagemInicial = "",
+  servico,
+  unidade,
+}: {
+  mensagemInicial?: string;
+  servico?: string;
+  unidade?: CidadeId;
+}) {
   const { abrirPolitica } = useSite();
+  const cidade = cidadePorId(unidade);
   return (
     <section className="contact-section section-reveal" id="contato">
       <div className="container contact-grid">
@@ -160,16 +170,17 @@ export function ContatoSecao({ mensagemInicial = "" }: { mensagemInicial?: strin
           <p className="eyebrow">
             <span /> Fale com a Altamed
           </p>
-          <h2>Pronto para cuidar melhor do seu maior ativo?</h2>
+          <h2>{cidade ? `Peça a sua proposta em ${cidade.nome}.` : "Pronto para cuidar melhor do seu maior ativo?"}</h2>
           <p>
             Conte o que sua empresa precisa. Nossa equipe vai indicar a solução ideal em Saúde e Segurança do
             Trabalho.
           </p>
-          <p>Em Blumenau: duas operações distintas no mesmo local.</p>
+          {(!cidade || cidade.id === "blumenau") && <p>Em Blumenau: duas operações distintas no mesmo local.</p>}
           <div className="phone-list">
-            {units.map((unit) => (
+            {units.filter((u) => !cidade || u.pagina.endsWith(`/${cidade.id}`)).map((unit) => (
               <a
                 key={unit.id}
+                data-unidade={unit.pagina.replace("/unidades/", "")}
                 href={linkWhatsapp(
                   `Olá, falo pelo site do Grupo Altamed (${unit.city} — ${unit.papel}). Gostaria de falar sobre os serviços de SST.`,
                   unit.tel.slice(1),
@@ -192,7 +203,13 @@ export function ContatoSecao({ mensagemInicial = "" }: { mensagemInicial?: strin
           </div>
         </div>
         {/* Formulário: lead no OrkeSSTra + e-mail ao comercial como reserva (src/components/forms) */}
-        <ContatoForm key={mensagemInicial} aoAbrirPolitica={abrirPolitica} mensagemInicial={mensagemInicial} />
+        <ContatoForm
+          key={`${mensagemInicial}|${servico ?? ""}|${unidade ?? ""}`}
+          aoAbrirPolitica={abrirPolitica}
+          mensagemInicial={mensagemInicial}
+          {...(servico ? { servico } : {})}
+          {...(unidade ? { unidade } : {})}
+        />
       </div>
     </section>
   );

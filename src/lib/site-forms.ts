@@ -242,12 +242,26 @@ export function montarLead(
 }
 
 /** Propostas exigem porte; interessados em franquia não precisam ter equipe. */
-export function validarContatoSite(v: LeadCampos & { porte: string }, envio = true, franquia = false): Erros<keyof (LeadCampos & { porte: string })> {
-  const erros: Erros<keyof (LeadCampos & { porte: string })> = validarLead(v, envio);
+export function validarContatoSite(v: LeadCampos & { porte: string }, envio = true, franquia = false): Erros<keyof (LeadCampos & { porte: string; unidade: string })> {
+  const erros: Erros<keyof (LeadCampos & { porte: string; unidade: string })> = validarLead(v, envio);
   if (!franquia && !v.porte) erros.porte = "Escolha o porte da empresa.";
   if (v.empresa.length > 160) erros.empresa = "Use até 160 caracteres.";
   if (v.email.length > 254) erros.email = "Use até 254 caracteres.";
   return erros;
+}
+
+/** Interesse do OrkeSSTra que corresponde a cada serviço do site (link "Pedir proposta" já vem marcado). */
+export const INTERESSE_DO_SERVICO: Record<string, Interesse> = {
+  medicina: "exames",
+  seguranca: "pgr_pcmso",
+  treinamentos: "treinamentos",
+  online: "treinamentos",
+  assessoria: "assessoria",
+};
+
+/** A API não tem campo de unidade: ela vai na primeira linha da mensagem, para o lead chegar identificado. */
+export function mensagemComUnidade(mensagem: string, unidade: string) {
+  return unidade ? `Unidade escolhida: ${unidade}.\n${mensagem.trim()}`.trim() : mensagem;
 }
 
 export function mensagemDeFranquia(mensagem: string) {

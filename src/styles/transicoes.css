@@ -2,7 +2,7 @@
    TRANSIÇÕES AO DESCER A PÁGINA — carregado por último (src/routes/__root.tsx).
    1. O conteúdo de cada tela sobe em cascata quando ela entra (.is-visible, SiteLayout).
    2. As fotos se abrem de baixo para cima, com um leve ajuste de zoom.
-   3. As telas verde-claras entram arredondadas e se abrem até a largura toda,
+   3. As telas verdes entram arredondadas e se abrem até a largura toda,
       acompanhando a rolagem (navegador sem suporte mostra a tela já aberta).
    Usa translate/scale, e não transform, para não apagar posições já definidas.
    Quem pede "reduzir movimento" vê tudo parado.
@@ -67,7 +67,7 @@
   /* Telas verde-claras: de cartão arredondado a tela cheia, conforme a rolagem */
   @supports (animation-timeline: view()) {
     .altamed-main
-      :is(.tela-suave, .contact-section, .news-area, .novo-servico-etapas, .immersive-services-section).section-reveal {
+      :is(.tela-suave, .tela-media, .tela-forte, .contact-section, .news-area, .novo-servico-etapas, .immersive-services-section).section-reveal {
       animation: tela-abre linear backwards;
       animation-timeline: view();
       animation-range: entry 0px entry 60vh;

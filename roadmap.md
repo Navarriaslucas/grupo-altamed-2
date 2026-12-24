@@ -17,7 +17,7 @@
 - [x] Três imagens ilustrativas e conferência no computador e celular.
 - [x] Testar regras, navegação, validação e falha real de envio.
 - [ ] Confirmar recebimento dos contatos: OrkeSSTra recusou a chave atual; atualização recusada pelo usuário.
-- [ ] Telefone próprio de Blumenau (aguardando o Grupo Altamed).
+- [x] Telefone próprio de Blumenau: (11) 99788-6286.
 - [ ] Vincular Brevo e confirmar entrega de reserva (autorização recusada pelo usuário).
 
 - [x] Renovar a vitrine de Serviços com imagens.
@@ -36,3 +36,12 @@
 - [x] Transições ao rolar, Área do cliente com o EAD, seções do OrkeSSTra e da rede de parceiros.
 - [x] Página Unidades com foto por unidade e destaque para Santa Catarina.
 - [ ] Trocar as ilustrações das unidades pelas fotos reais (src/assets/unidades + fotoReal em site-seo.ts).
+
+- [x] Cabeçalho turquesa, fundos alternados e modo claro/escuro.
+- [x] Página de cada cidade, menu Unidades e unidades no começo do Início.
+- [x] Proposta em quatro etapas com a unidade escolhida e página Exame admissional.
+- [x] Início mais curto (Beto e OrkeSSTra na mesma tela).
+- [ ] Endereço de Campinas, Valinhos e Blumenau e horário das quatro unidades (`units` em src/lib/site-seo.ts).
+- [ ] Depoimentos reais autorizados (src/lib/depoimentos.ts).
+- [ ] Código do Google Analytics 4 (MEDICAO_ID em src/lib/medicao.ts) para ligar a medição.
+- [ ] Revisão médica da página Exame admissional.

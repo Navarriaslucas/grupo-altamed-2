@@ -14,7 +14,9 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import appCss from "../styles.css?url";
 import telasCss from "../styles/telas.css?url";
 import claroCss from "../styles/claro.css?url";
+import faixasCss from "../styles/faixas.css?url";
 import transicoesCss from "../styles/transicoes.css?url";
+import { SCRIPT_TEMA } from "@/lib/tema";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -115,6 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Depois do principal: telas do início, clientes e menu
       { rel: "stylesheet", href: telasCss },
       { rel: "stylesheet", href: claroCss },
+      { rel: "stylesheet", href: faixasCss },
       { rel: "stylesheet", href: transicoesCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -130,8 +133,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    // O script do tema pode pôr a classe "escuro" antes de o React assumir a página
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
         <HeadContent />
       </head>
       <body>

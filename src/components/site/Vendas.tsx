@@ -9,6 +9,9 @@ import { ArrowRight, Check, Plus } from "lucide-react";
 import { comoFunciona } from "@/lib/site-conteudo";
 import { Foto, FOTOS, type FotoSite } from "./Foto";
 
+/** Fundo da faixa: branco (vazio), verde-menta, verde médio ou verde forte (src/styles/faixas.css). */
+export type Fundo = "" | "tela-suave" | "tela-media" | "tela-forte";
+
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 const MUDANCAS: readonly [string, string, string][] = [
@@ -35,9 +38,9 @@ const MUDANCAS: readonly [string, string, string][] = [
 ];
 
 /** Problema de um lado, o que a Altamed faz do outro. */
-export function OQueMuda({ id, titulo = "Quando a SST atrasa, a operação sente." }: { id?: string; titulo?: string }) {
+export function OQueMuda({ id, titulo = "Quando a SST atrasa, a operação sente.", fundo = "tela-forte" }: { id?: string; titulo?: string; fundo?: Fundo }) {
   return (
-    <section {...(id ? { id } : {})} className="tela section-reveal" aria-label={titulo}>
+    <section {...(id ? { id } : {})} className={`tela ${fundo} section-reveal`} aria-label={titulo}>
       <div className="container muda-grade">
         <div className="muda-lado">
           <h2>{titulo}</h2>
@@ -85,9 +88,9 @@ const FORMAS: readonly { foto: FotoSite; titulo: string; texto: string }[] = [
 ];
 
 /** As três formas de atender, em cartões altos com foto. */
-export function FormasDeAtender() {
+export function FormasDeAtender({ fundo = "" }: { fundo?: Fundo }) {
   return (
-    <section className="tela section-reveal" aria-labelledby="formas-titulo">
+    <section className={`tela ${fundo} section-reveal`} aria-labelledby="formas-titulo">
       <div className="container">
         <div className="tela-topo">
           <h2 id="formas-titulo">Três formas de atender a sua equipe.</h2>
@@ -142,7 +145,7 @@ const MOSAICO: readonly [FotoSite, string][] = [
 /** Mosaico de fotos da atuação. */
 export function Mosaico({ titulo = "O nosso trabalho, de perto." }: { titulo?: string }) {
   return (
-    <section className="tela section-reveal" aria-label={titulo}>
+    <section className="tela tela-media section-reveal" aria-label={titulo}>
       <div className="container">
         <h2>{titulo}</h2>
         <div className="mosaico">
@@ -187,14 +190,16 @@ export function Duvidas({
   titulo = "O que perguntam antes de fechar.",
   itens = DUVIDAS_COMERCIAIS,
   foto = FOTOS.sala,
+  fundo = "",
 }: {
   id?: string;
   titulo?: ReactNode;
   itens?: readonly [string, string][];
   foto?: FotoSite;
+  fundo?: Fundo;
 }) {
   return (
-    <section {...(id ? { id } : {})} className="tela section-reveal" aria-labelledby="duvidas-titulo">
+    <section {...(id ? { id } : {})} className={`tela ${fundo} section-reveal`} aria-labelledby="duvidas-titulo">
       <div className="container duvidas-grade">
         <div>
           <h2 id="duvidas-titulo">{titulo}</h2>
@@ -278,7 +283,7 @@ export function GuiaServico({ id }: { id: string }) {
   const guia = GUIAS[id];
   if (!guia) return null;
   return (
-    <section className="tela tela-guia section-reveal" aria-labelledby="guia-titulo">
+    <section className="tela tela-guia tela-forte section-reveal" aria-labelledby="guia-titulo">
       <div className="container guia-grade">
         <Foto foto={guia.foto} className="foto-marca" />
         <div>

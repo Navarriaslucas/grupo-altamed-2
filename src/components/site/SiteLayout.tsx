@@ -20,13 +20,18 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Moon,
   ShieldCheck,
+  Sun,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { RESUMO } from "@/components/ServicosPainel";
 import { LegalCenter, type LegalDoc } from "@/components/LegalCenter";
+import { CIDADES, cidadePorId, unidadeDaCidade, whatsappDaCidade } from "@/lib/cidades";
+import { ligarMedicao } from "@/lib/medicao";
+import { alternarTema, useEscuro } from "@/lib/tema";
 import { linkWhatsapp, serviceTabs, whatsappNumber } from "@/lib/site-conteudo";
 import { ACESSOS_CLIENTE, INSTAGRAM_URL, SITE_URL, units, VAGAS_URL } from "@/lib/site-seo";
 import { Logo } from "./Logo";
@@ -55,17 +60,19 @@ const NAV: readonly (ItemMenu | { rotulo: string; itens: readonly ItemMenu[] })[
     rotulo: "Serviços",
     itens: [
       ...serviceTabs.map((s) => ({ to: `/servicos/${s.id}`, rotulo: s.title, resumo: RESUMO[s.id]?.linha ?? "" })),
+      { to: "/exame-admissional", rotulo: "Exame admissional", resumo: "Marque na unidade mais próxima" },
       { to: "/servicos", rotulo: "Todos os serviços", resumo: "Compare o que entregamos em cada área" },
     ],
   },
-  { to: "/clientes", rotulo: "Clientes" },
   {
-    rotulo: "O Grupo",
+    rotulo: "Unidades",
     itens: [
-      { to: "/sobre", rotulo: "Sobre o Grupo Altamed" },
-      { to: "/unidades", rotulo: "Unidades" },
+      ...CIDADES.map((c) => ({ to: `/unidades/${c.id}`, rotulo: c.nome, resumo: unidadeDaCidade(c).display })),
+      { to: "/unidades", rotulo: "Todas as unidades", resumo: "Mapa e rede credenciada" },
     ],
   },
+  { to: "/clientes", rotulo: "Clientes" },
+  { to: "/sobre", rotulo: "O Grupo" },
   {
     rotulo: "Conteúdo",
     itens: [
@@ -131,7 +138,7 @@ function useLista() {
   return { aberto, setAberto, caixa };
 }
 
-/** Entrada do menu com lista (Serviços, O Grupo, Conteúdo). */
+/** Entrada do menu com lista (Serviços, Unidades, Conteúdo). */
 function GrupoMenu({
   rotulo,
   itens,
@@ -185,6 +192,17 @@ function GrupoMenu({
   );
 }
 
+/** Sol e lua: troca entre o modo claro e o escuro. */
+function BotaoTema() {
+  const escuro = useEscuro();
+  const rotulo = escuro ? "Usar o modo claro" : "Usar o modo escuro";
+  return (
+    <button type="button" className="botao-tema" onClick={alternarTema} aria-label={rotulo} title={rotulo}>
+      {escuro ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+    </button>
+  );
+}
+
 /** Botão "Área do cliente": abre os acessos ao SOC, ao OrkeSSTra e ao EAD. */
 function AreaCliente({ aoEscolher }: { aoEscolher?: () => void }) {
   const { aberto, setAberto, caixa } = useLista();
@@ -235,6 +253,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [cookieBannerSignal, setCookieBannerSignal] = useState(0);
   const [floatRecolhido, setFloatRecolhido] = useState(false);
   const fecharMenu = () => setMenuOpen(false);
+
+  useEffect(() => ligarMedicao(), []);
 
   // Troca de página fecha o menu do celular
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -331,6 +351,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   }, []);
 
   const naPaginaDeContato = pathname === "/contato" || pathname === "/seja-um-franqueado";
+  // Na página de uma cidade, os botões de proposta e WhatsApp já vão para aquela unidade
+  const cidade = cidadePorId(/^\/unidades\/([^/]+)/.exec(pathname)?.[1]);
+  const whats = {
+    href: cidade ? whatsappDaCidade(cidade) : linkWhatsapp("Olá, gostaria de falar com o Grupo Altamed."),
+    ...(cidade ? { "data-unidade": cidade.id } : {}),
+  };
+  const buscaProposta = cidade ? { unidade: cidade.id } : {};
 
   const contexto = useMemo(() => ({ abrirPolitica: () => setLegalDoc("privacidade"), paginaPronta }), [paginaPronta]);
 
@@ -355,7 +382,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <header className={`site-header${rolou ? " is-scrolled" : ""}`}>
           <div className="container header-inner">
-            <Logo />
+            <Logo light />
             <nav id="main-nav" className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Navegação principal">
               {NAV.map((item) =>
                 "itens" in item ? (
@@ -367,7 +394,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     aoEscolher={fecharMenu}
                   />
                 ) : (
-                  <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }} onClick={fecharMenu}>
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    // No computador, "Pedir proposta" já leva à mesma página
+                    {...(item.to === "/contato" ? { className: "nav-so-celular" } : {})}
+                    activeProps={{ className: "is-active" }}
+                    onClick={fecharMenu}
+                  >
                     {item.rotulo}
                   </Link>
                 ),
@@ -387,10 +421,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </nav>
 
             <div className="header-cta-wrapper">
-              <Link className="button button-small header-cta" to="/contato" onClick={fecharMenu}>
+              <Link className="button button-small header-cta" to="/contato" search={buscaProposta} onClick={fecharMenu}>
                 Pedir proposta <ArrowRight size={16} />
               </Link>
             </div>
+            <BotaoTema />
             <Button
               className="menu-button"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -451,6 +486,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </li>
                   <li>
                     <Link to="/unidades">Unidades e Atuação Nacional</Link>
+                  </li>
+                  <li>
+                    <Link to="/exame-admissional">Exame Admissional</Link>
                   </li>
                   <li>
                     <Link to="/calendario-sst">Calendário SST 2027</Link>
@@ -516,8 +554,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   {units.map((unit) => (
                     <div key={unit.id}>
                       <strong>
-                        {unit.city} — {unit.uf}
-                        {unit.city === "Blumenau" ? ` (${unit.papel})` : ""}:
+                        <Link to="/unidades/$cidade" params={{ cidade: unit.pagina.replace("/unidades/", "") }}>
+                          {unit.city} — {unit.uf}
+                          {unit.city === "Blumenau" ? ` (${unit.papel})` : ""}
+                        </Link>
+                        :
                       </strong>{" "}
                       {unit.display}
                     </div>
@@ -564,7 +605,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       {/* WhatsApp flutuante (computador e tablet) */}
       <a
-        href={linkWhatsapp("Olá, gostaria de falar com o Grupo Altamed.")}
+        {...whats}
         target="_blank"
         rel="noreferrer"
         className={`whatsapp-float${floatRecolhido ? " is-tucked" : ""}`}
@@ -577,11 +618,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       {/* Barra de ação fixa no celular: proposta e WhatsApp sempre a um toque */}
       {!naPaginaDeContato && (
         <div className={`barra-acao${floatRecolhido ? " is-tucked" : ""}`}>
-          <Link to="/contato" className="barra-acao-proposta">
+          <Link to="/contato" search={buscaProposta} className="barra-acao-proposta">
             <Mail size={18} aria-hidden="true" /> Pedir proposta
           </Link>
           <a
-            href={linkWhatsapp("Olá, gostaria de falar com o Grupo Altamed.")}
+            {...whats}
             target="_blank"
             rel="noreferrer"
             className="barra-acao-whats"

@@ -36,6 +36,32 @@ const FUNCOES = [
   { icone: Megaphone, titulo: "Ouvir os funcionários", texto: "Canal de denúncias e sugestões por QR Code, sem identificar quem envia." },
 ] as const;
 
+/** Desenho ilustrativo do Portal do Cliente. */
+export function PainelOrkesstra() {
+  return (
+    <figure className="orkesstra-painel">
+      <div className="orkesstra-janela" aria-hidden="true">
+        <p>Portal do Cliente</p>
+        <ul>
+          <li>
+            <Stethoscope size={18} /> ASOs da equipe <span className="em-dia">Em dia</span>
+          </li>
+          <li>
+            <Award size={18} /> Certificado NR-35 <span className="em-dia">Assinado</span>
+          </li>
+          <li>
+            <CalendarCheck size={18} /> Exame periódico <span className="a-vencer">A vencer</span>
+          </li>
+          <li>
+            <FileText size={18} /> Fatura do mês <span>Baixar</span>
+          </li>
+        </ul>
+      </div>
+      <figcaption>Tela ilustrativa</figcaption>
+    </figure>
+  );
+}
+
 /** OrkeSSTra: o que a empresa consegue fazer no Portal do Cliente. */
 export function Orkesstra({ id }: { id?: string }) {
   return (
@@ -47,26 +73,7 @@ export function Orkesstra({ id }: { id?: string }) {
             O OrkeSSTra é a plataforma do Grupo Altamed. O seu RH entra no Portal do Cliente e resolve sozinho o que
             antes dependia de ligação e e-mail.
           </p>
-          <figure className="orkesstra-painel">
-            <div className="orkesstra-janela" aria-hidden="true">
-              <p>Portal do Cliente</p>
-              <ul>
-                <li>
-                  <Stethoscope size={18} /> ASOs da equipe <span className="em-dia">Em dia</span>
-                </li>
-                <li>
-                  <Award size={18} /> Certificado NR-35 <span className="em-dia">Assinado</span>
-                </li>
-                <li>
-                  <CalendarCheck size={18} /> Exame periódico <span className="a-vencer">A vencer</span>
-                </li>
-                <li>
-                  <FileText size={18} /> Fatura do mês <span>Baixar</span>
-                </li>
-              </ul>
-            </div>
-            <figcaption>Tela ilustrativa</figcaption>
-          </figure>
+          <PainelOrkesstra />
           <a className="text-link" href={ORKESSTRA_URL} target="_blank" rel="noopener noreferrer">
             Já sou cliente: acessar o OrkeSSTra <ExternalLink size={16} aria-hidden="true" />
           </a>
@@ -96,7 +103,7 @@ const PASSOS = [
 /** Rede de parceiros: benefícios e descontos para os funcionários dos clientes. */
 export function Parceiros({ id }: { id?: string }) {
   return (
-    <section {...(id ? { id } : {})} className="tela section-reveal" aria-labelledby="parceiros-titulo">
+    <section {...(id ? { id } : {})} className="tela tela-media section-reveal" aria-labelledby="parceiros-titulo">
       <div className="container">
         <div className="parceiros-cartao">
           <div className="parceiros-texto">

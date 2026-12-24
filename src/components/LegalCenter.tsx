@@ -92,13 +92,13 @@ const docs: Record<LegalDoc, { tag: string; title: string; intro: string; sectio
       {
         title: "Cookies necessários",
         paragraphs: [
-          "Essenciais para o funcionamento do site, como guardar sua escolha de consentimento. Não podem ser desativados.",
+          "Essenciais para o funcionamento do site, como guardar sua escolha de consentimento e o modo claro ou escuro. Não podem ser desativados.",
         ],
       },
       {
         title: "Cookies de desempenho e análise",
         paragraphs: [
-          "Ajudam a medir visitas e melhorar o conteúdo. Só são utilizados se você clicar em “Aceitar todos”.",
+          "Ajudam a medir visitas, pedidos de proposta e cliques no WhatsApp por unidade, sem enviar nome ou contato, para melhorar o conteúdo. Só são utilizados se você clicar em “Aceitar todos”.",
         ],
       },
       {

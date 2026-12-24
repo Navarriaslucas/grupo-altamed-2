@@ -165,14 +165,14 @@
   }
   .indice-telas a[aria-current]::before {
     height: 20px;
-    background: var(--primary);
+    background: var(--cheio);
   }
   .indice-telas span {
     position: absolute;
     right: 40px;
     padding: 5px 10px;
     border-radius: 6px;
-    background: var(--foreground);
+    background: var(--cheio-escuro);
     color: var(--background);
     font-size: 0.8rem;
     font-weight: 600;
@@ -204,7 +204,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--raio-foto);
-  background: #fff;
+  background: var(--papel);
 }
 .clientes-mural img {
   max-width: 100%;
