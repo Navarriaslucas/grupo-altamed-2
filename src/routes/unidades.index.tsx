@@ -125,7 +125,7 @@ function PaginaUnidades() {
                   <p className="unidade-papel">{u.papel}</p>
                   <h3>{u.city === "Blumenau" ? (tecnologia ? "Blumenau — Tecnologia" : "Unidade Blumenau — Atendimento") : u.city}</h3>
                   <p className="unidade-local">
-                    <MapPin size={15} aria-hidden="true" /> {u.city} — {u.uf}
+                    <MapPin size={15} aria-hidden="true" /> {u.endereco ? `${u.endereco} · ` : ""}{u.city} — {u.uf}
                   </p>
                   <p className="unidade-resumo">{u.resumo}</p>
                   {!tecnologia && (

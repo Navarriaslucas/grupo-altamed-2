@@ -5,7 +5,30 @@
  * ============================================================= */
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import {
+  Accessibility,
+  ArrowRight,
+  CalendarClock,
+  Check,
+  FileClock,
+  FileText,
+  HardHat,
+  HeartPulse,
+  LogOut,
+  type LucideIcon,
+  MapPinned,
+  Mountain,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Shuffle,
+  Siren,
+  TriangleAlert,
+  UserPlus,
+  Users,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { comoFunciona } from "@/lib/site-conteudo";
 import { Foto, FOTOS, type FotoSite } from "./Foto";
 
@@ -224,57 +247,57 @@ export function Duvidas({
  * Guia rápido de cada serviço: o que é cada exame, laudo, norma ou evento.
  * REVISÃO TÉCNICA: textos gerais; peça conferência ao time técnico ao alterar.
  */
-const GUIAS: Record<string, { titulo: string; foto: FotoSite; itens: readonly [string, string][] }> = {
+const GUIAS: Record<string, { titulo: string; foto: FotoSite; itens: readonly [string, string, LucideIcon][] }> = {
   medicina: {
     titulo: "Qual exame fazer, e quando.",
     foto: FOTOS.dupla,
     itens: [
-      ["Admissional", "Antes de o colaborador começar a trabalhar."],
-      ["Periódico", "Durante o contrato, no prazo definido pelo PCMSO."],
-      ["Retorno ao trabalho", "Depois de um afastamento de 30 dias ou mais."],
-      ["Mudança de risco ocupacional", "Antes de assumir uma atividade com riscos diferentes."],
-      ["Demissional", "No encerramento do contrato."],
+      ["Admissional", "Antes de o colaborador começar a trabalhar. Confirma se ele está apto para a função.", UserPlus],
+      ["Periódico", "Durante o contrato: todo ano para quem tem exposição a riscos e, em geral, a cada dois anos para os demais.", CalendarClock],
+      ["Retorno ao trabalho", "Antes de voltar, depois de 30 dias ou mais afastado por doença, acidente ou parto.", RotateCcw],
+      ["Mudança de risco ocupacional", "Antes de assumir uma atividade com riscos diferentes dos atuais.", Shuffle],
+      ["Demissional", "Em até 10 dias do fim do contrato. Pode ser dispensado se houver exame recente; nós conferimos.", LogOut],
     ],
   },
   seguranca: {
     titulo: "Para que serve cada documento.",
     foto: FOTOS.colete,
     itens: [
-      ["PGR", "Reúne os riscos da empresa e o plano de ação para controlá-los."],
-      ["LTCAT", "Registra a exposição a agentes nocivos, base para a aposentadoria especial."],
-      ["PPP", "Conta o histórico de trabalho e de exposição de cada colaborador."],
-      ["AET", "Avalia a ergonomia: postura, esforço, mobiliário e organização do trabalho."],
-      ["Insalubridade e periculosidade", "Laudos que indicam se há direito ao adicional."],
+      ["PGR", "Reúne os riscos da empresa e o plano de ação para controlá-los. É revisto a cada dois anos ou quando algo muda.", ShieldCheck],
+      ["LTCAT", "Registra a exposição a agentes nocivos. É a base para a aposentadoria especial e o S-2240.", FileText],
+      ["PPP", "Conta o histórico de trabalho e de exposição de cada colaborador. Hoje é eletrônico, a partir do eSocial.", FileClock],
+      ["AET", "Avalia a ergonomia: postura, esforço, mobiliário e organização do trabalho.", Accessibility],
+      ["Insalubridade e periculosidade", "Laudos que indicam se há direito ao adicional e o que pode reduzir a exposição.", TriangleAlert],
     ],
   },
   treinamentos: {
     titulo: "Os treinamentos mais pedidos.",
     foto: FOTOS.sala,
     itens: [
-      ["NR-05 · CIPA", "Prevenção de acidentes e de assédio."],
-      ["NR-06 · EPI", "Uso, guarda e conservação dos equipamentos de proteção."],
-      ["NR-10 · Eletricidade", "Segurança em instalações e serviços elétricos."],
-      ["NR-12 · Máquinas", "Operação segura de máquinas e equipamentos."],
-      ["NR-33 e NR-35", "Espaços confinados e trabalho em altura."],
+      ["NR-05 · CIPA", "Prevenção de acidentes e de assédio. Feito a cada nova gestão da comissão.", Users],
+      ["NR-06 · EPI", "Uso, guarda e conservação dos equipamentos de proteção. Sempre que houver um EPI novo.", HardHat],
+      ["NR-10 · Eletricidade", "Segurança em instalações e serviços elétricos. Reciclagem a cada dois anos.", Zap],
+      ["NR-12 · Máquinas", "Operação segura de máquinas. Refeito quando a máquina ou o processo muda.", Wrench],
+      ["NR-33 e NR-35", "Espaço confinado, com reciclagem todo ano, e trabalho em altura, a cada dois anos.", Mountain],
     ],
   },
   online: {
     titulo: "Quando o curso online é a melhor escolha.",
     foto: FOTOS.esocial,
     itens: [
-      ["Equipe espalhada", "Cada pessoa estuda de onde estiver, a qualquer hora."],
-      ["Reciclagem de conteúdo", "Atualize a teoria sem parar a operação inteira."],
-      ["Liderança e gestão", "Desenvolva quem coordena as equipes."],
-      ["Quando há prática obrigatória", "Combine com o treinamento presencial; nós orientamos caso a caso."],
+      ["Equipe espalhada", "Cada pessoa estuda de onde estiver, a qualquer hora.", MapPinned],
+      ["Reciclagem de conteúdo", "Atualize a teoria sem parar a operação inteira.", RotateCcw],
+      ["Liderança e gestão", "Desenvolva quem coordena as equipes.", Users],
+      ["Quando há prática obrigatória", "Combine com o treinamento presencial; nós orientamos caso a caso.", HardHat],
     ],
   },
   assessoria: {
     titulo: "Os três eventos de SST no eSocial.",
     foto: FOTOS.equipe,
     itens: [
-      ["S-2210 · CAT", "Comunica o acidente de trabalho."],
-      ["S-2220 · Monitoramento da saúde", "Informa os exames ocupacionais e o ASO de cada colaborador."],
-      ["S-2240 · Condições ambientais", "Informa a exposição a agentes nocivos."],
+      ["S-2210 · CAT", "Comunica o acidente de trabalho. Prazo: até o primeiro dia útil seguinte e, em caso de morte, na hora.", Siren],
+      ["S-2220 · Monitoramento da saúde", "Informa os exames e o ASO de cada colaborador. Prazo: até o dia 15 do mês seguinte ao exame.", HeartPulse],
+      ["S-2240 · Condições ambientais", "Informa a exposição a agentes nocivos. Prazo: até o dia 15 do mês seguinte à admissão ou à mudança.", FileText],
     ],
   },
 };
@@ -289,9 +312,14 @@ export function GuiaServico({ id }: { id: string }) {
         <div>
           <h2 id="guia-titulo">{guia.titulo}</h2>
           <dl>
-            {guia.itens.map(([nome, texto]) => (
+            {guia.itens.map(([nome, texto, Icone]) => (
               <div key={nome}>
-                <dt>{nome}</dt>
+                <dt>
+                  <span className="icone-turquesa">
+                    <Icone size={20} aria-hidden="true" />
+                  </span>
+                  {nome}
+                </dt>
                 <dd>{texto}</dd>
               </div>
             ))}

@@ -23,7 +23,7 @@ export const units = [
   {
     id: "campinas",
     pagina: "/unidades/campinas",
-    endereco: "" as string,
+    endereco: "Rua Álvaro Muller, 506, Vila Itapura" as string,
     horario: "" as string,
     fotoReal: false,
     city: "Campinas",
@@ -51,7 +51,7 @@ export const units = [
   {
     id: "valinhos",
     pagina: "/unidades/valinhos",
-    endereco: "" as string,
+    endereco: "Rua Doutor Aníbal Lélis de Miranda, 35, Vila Embaré" as string,
     horario: "" as string,
     fotoReal: false,
     city: "Valinhos",
@@ -154,10 +154,12 @@ export function montarJsonLd(logoUrl: string) {
         "@type": "LocalBusiness",
         "@id": `${SITE_URL}/#unidade-${u.id}`,
         name: `Grupo Altamed — ${u.city} — ${u.papel}`,
-        url: `${SITE_URL}/`,
+        url: `${SITE_URL}${u.pagina}`,
         telephone: u.tel,
+        ...(u.horario ? { openingHours: u.horario } : {}),
         address: {
           "@type": "PostalAddress",
+          ...(u.endereco ? { streetAddress: u.endereco } : {}),
           addressLocality: u.city,
           addressRegion: u.uf,
           addressCountry: "BR",

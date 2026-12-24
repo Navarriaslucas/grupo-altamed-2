@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Laptop, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, CalendarClock, ChevronDown, Laptop, Mail, MessageCircle } from "lucide-react";
 import { RESUMO, VISUAIS } from "@/components/ServicosPainel";
 import { Foto, FOTOS, type FotoSite } from "./Foto";
 import { linkWhatsapp, serviceTabs, servicoDetalhes } from "@/lib/site-conteudo";
+import { EXPLICA } from "@/lib/servico-explica";
 import medicina from "@/assets/blumenau-atendimento.png.asset.json";
 import seguranca from "@/assets/servico-seguranca.png.asset.json";
 import treinamentos from "@/assets/servico-treinamentos.png.asset.json";
@@ -57,7 +58,7 @@ function Entregas({ s }: { s: ServicoPagina }) {
   return <section className="section section-reveal novo-servico-entregas" aria-labelledby="entregas-titulo">
     <div className="container">
       <div className="novo-servico-intro"><p className="eyebrow"><span /> O que a empresa recebe</p><h2 id="entregas-titulo">{s.intro}</h2><p><strong>Para quem é:</strong> {RESUMO[s.id]?.paraQuem}</p></div>
-      <div className="novo-entregas-grade">{s.cards.map((c, i) => { const I = c.icon; return <article key={c.title} className="novo-entrega"><span className="novo-entrega-numero">0{i + 1}</span><I size={27} aria-hidden /><h3>{c.title}</h3><p>{c.desc}</p></article>; })}</div>
+      <div className="novo-entregas-grade">{s.cards.map((c, i) => { const I = c.icon; return <article key={c.title} className="novo-entrega"><span className="icone-turquesa"><I size={25} aria-hidden /></span><h3>{c.title}</h3><p>{c.desc}</p></article>; })}</div>
     </div>
   </section>;
 }
@@ -73,7 +74,7 @@ function Etapas({ s }: { s: ServicoPagina }) {
 function Apoio({ s }: { s: ServicoPagina }) {
   const Visual = VISUAIS[s.id];
   if (!Visual) return null;
-  return <section className="section section-reveal novo-servico-apoio"><div className="container novo-apoio-corpo"><div><p className="eyebrow"><span /> {s.short} na prática</p><h2>{RESUMO[s.id]?.linha}</h2><p>{RESUMO[s.id]?.paraQuem}</p>{s.id === "assessoria" && <div className="novo-eventos"><span>S-2210</span><span>S-2220</span><span>S-2240</span></div>}<Acoes s={s} /></div><div className="novo-apoio-visual"><Visual /><small>Representação ilustrativa</small></div></div></section>;
+  return <section className="section section-reveal novo-servico-apoio"><div className="container novo-apoio-corpo"><div><p className="eyebrow"><span /> {s.short} na prática</p><h2>{EXPLICA[s.id].titulo}</h2>{EXPLICA[s.id].texto.map((t) => <p key={t}>{t}</p>)}<div className="sinais"><h3><CalendarClock size={20} aria-hidden /> Está na hora quando</h3><ul>{EXPLICA[s.id].sinais.map((t) => <li key={t}>{t}</li>)}</ul></div>{s.id === "assessoria" && <div className="novo-eventos"><span>S-2210</span><span>S-2220</span><span>S-2240</span></div>}<Acoes s={s} /></div><div className="novo-apoio-visual"><Visual /><small>Representação ilustrativa</small></div></div></section>;
 }
 
 export function LayoutMedicina({ s }: { s: ServicoPagina }) {

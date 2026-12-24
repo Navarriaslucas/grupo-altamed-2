@@ -45,7 +45,7 @@ export function CartoesCidades({ assunto }: { assunto?: string }) {
               />
               <strong>{c.nome}</strong>
               <span>
-                <MapPin size={15} aria-hidden="true" /> {c.estado}
+                <MapPin size={15} aria-hidden="true" /> {u.endereco || c.estado}
               </span>
               <span className="cidade-ver">
                 Ver a unidade <ArrowRight size={16} aria-hidden="true" />

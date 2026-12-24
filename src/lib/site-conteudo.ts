@@ -390,6 +390,14 @@ export const servicoDetalhes: Record<
         "Os exames podem ser feitos na minha empresa?",
         "Sim. No atendimento in company a equipe de saúde vai até a sua operação. Consulte a disponibilidade para a sua região.",
       ],
+      [
+        "O que o colaborador precisa levar?",
+        "Um documento oficial com foto e, se tiver, os óculos ou lentes que usa e os exames anteriores. O preparo de cada exame é informado na marcação.",
+      ],
+      [
+        "Quem define quais exames cada função faz?",
+        "O PCMSO, com base nos riscos que o PGR identificou. Por isso os dois documentos precisam conversar.",
+      ],
     ],
   },
   seguranca: {
@@ -408,6 +416,14 @@ export const servicoDetalhes: Record<
       [
         "Quais laudos vocês elaboram?",
         "LTCAT, PPP, AET e laudos de insalubridade e periculosidade, além do PGR previsto na NR-01.",
+      ],
+      [
+        "Vocês precisam visitar a empresa?",
+        "Sim. A visita mostra os riscos reais de cada setor e torna o documento útil, e não só um papel na gaveta.",
+      ],
+      [
+        "De quanto em quanto tempo o PGR é revisto?",
+        "A cada dois anos, no máximo, ou antes se houver acidente, mudança de processo ou novos riscos.",
       ],
     ],
   },
@@ -428,6 +444,10 @@ export const servicoDetalhes: Record<
         "De quanto em quanto tempo o treinamento precisa ser refeito?",
         "Cada NR define o seu prazo de reciclagem. Nossa equipe indica os prazos que valem para as funções da sua empresa.",
       ],
+      [
+        "Quem pode participar?",
+        "Quem vai exercer a atividade. Para atividades de risco, como altura e espaço confinado, a pessoa também precisa estar apta no ASO.",
+      ],
     ],
   },
   online: {
@@ -446,6 +466,10 @@ export const servicoDetalhes: Record<
       [
         "Como acesso a plataforma?",
         "Quem já é aluno entra pelo botão “Acessar Plataforma EAD” desta página. Para contratar, peça uma proposta.",
+      ],
+      [
+        "O curso online vale para qualquer NR?",
+        "Vale para a teoria quando a norma permite. Treinamentos com prática obrigatória precisam da parte presencial, e nós avisamos antes de você contratar.",
       ],
     ],
   },
@@ -467,6 +491,10 @@ export const servicoDetalhes: Record<
       [
         "Minha empresa já tem os programas. A assessoria ainda faz sentido?",
         "Sim. A assessoria cuida da rotina: prazos, atualização dos documentos, envios ao eSocial e preparo para fiscalizações.",
+      ],
+      [
+        "Como acompanho o que está sendo feito?",
+        "Pelo Portal do Cliente, no OrkeSSTra, e com a equipe que atende a sua empresa.",
       ],
     ],
   },

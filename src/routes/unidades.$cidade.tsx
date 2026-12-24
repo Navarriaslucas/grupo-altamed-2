@@ -1,11 +1,26 @@
 /* Página de cada cidade (/unidades/campinas, /sao-paulo, /valinhos, /blumenau).
  * Textos em src/lib/cidades.ts; telefone, endereço e horário em src/lib/site-seo.ts. */
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Clock, Cpu, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  BellRing,
+  Check,
+  Clock,
+  Cpu,
+  Glasses,
+  IdCard,
+  MapPin,
+  MapPinned,
+  MessageCircle,
+  Navigation,
+  Phone,
+  Utensils,
+} from "lucide-react";
 import { RESUMO } from "@/components/ServicosPainel";
 import { ContatoSecao, PageHero } from "@/components/site/Blocos";
 import { Foto } from "@/components/site/Foto";
+import { CartoesIcone } from "@/components/site/ServicoExplica";
 import { usePaginaPronta } from "@/components/site/SiteLayout";
 import { Depoimentos, FOTO_DA_UNIDADE, MapaEstado } from "@/components/site/Unidades";
 import { Duvidas, DUVIDAS_COMERCIAIS, FormasDeAtender } from "@/components/site/Vendas";
@@ -17,6 +32,7 @@ import {
   whatsappDaCidade,
   type Cidade,
 } from "@/lib/cidades";
+import { examesDaCidade } from "@/lib/exames";
 import { serviceTabs } from "@/lib/site-conteudo";
 import { cabecalhoDaPagina, jsonLdParaScript, montarJsonLd, SITE_URL } from "@/lib/site-seo";
 import { LOGO_URL } from "@/components/site/Logo";
@@ -101,6 +117,11 @@ function PaginaCidade() {
                 <MessageCircle size={18} aria-hidden="true" /> {u.display}
               </a>
             </div>
+            {u.endereco && (
+              <p className="cidade-endereco">
+                <MapPin size={20} aria-hidden="true" /> {u.endereco}, {c.nome} - {c.uf}
+              </p>
+            )}
           </div>
           <figure className="cidade-foto">
             <Foto
@@ -118,8 +139,10 @@ function PaginaCidade() {
         </div>
       </section>
 
+      <ExamesNaCidade cidade={c} />
+      <ComoChegar key={`local-${c.id}`} cidade={c} />
       <ServicosNaCidade cidade={c} />
-      <ComoChegar cidade={c} />
+      <AntesDeVir cidade={c} />
       <FormasDeAtender />
       <Depoimentos cidade={c.id} />
       <Duvidas
@@ -134,15 +157,78 @@ function PaginaCidade() {
   );
 }
 
-function ServicosNaCidade({ cidade: c }: { cidade: Cidade }) {
+const TIPOS_DE_EXAME = [
+  "Admissional",
+  "Periódico",
+  "Retorno ao trabalho",
+  "Mudança de risco",
+  "Demissional",
+];
+
+function ExamesNaCidade({ cidade: c }: { cidade: Cidade }) {
+  const exames = examesDaCidade(c.id);
+  // Só o clínico cadastrado = a lista de complementares da unidade ainda não foi confirmada
+  const completa = exames.length > 1;
   return (
-    <section className="tela tela-suave section-reveal" aria-labelledby="cidade-servicos">
+    <section className="tela tela-suave section-reveal" aria-labelledby="cidade-exames">
       <div className="container">
         <div className="tela-topo">
-          <h2 id="cidade-servicos">O que a sua empresa resolve em {c.nome}.</h2>
+          <h2 id="cidade-exames">Exames em {c.nome}.</h2>
           <Link className="text-link" to="/exame-admissional">
             Preciso de um exame admissional <ArrowRight size={16} aria-hidden="true" />
           </Link>
+        </div>
+        <ul className="tipos-exame" aria-label="Tipos de exame ocupacional">
+          {TIPOS_DE_EXAME.map((t) => (
+            <li key={t}>
+              <Check size={16} aria-hidden="true" /> {t}
+            </li>
+          ))}
+        </ul>
+        {completa ? (
+          <CartoesIcone itens={exames.map((e) => [e.icone, e.nome, e.texto] as const)} />
+        ) : (
+          <p className="tela-texto">
+            O exame clínico e o ASO são combinados direto com a unidade. Para audiometria, exames de
+            laboratório e outros complementares, confirme pelo WhatsApp o que é feito aqui e o que é
+            feito na rede credenciada.
+          </p>
+        )}
+        <p className="cidade-nota">
+          Os exames de cada pessoa dependem da função e do PCMSO da empresa.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function AntesDeVir({ cidade: c }: { cidade: Cidade }) {
+  const itens = [
+    [IdCard, "Documento com foto", "RG, CNH ou outro documento oficial, com o CPF."],
+    [Glasses, "Óculos ou lentes", "Quem usa precisa trazer para o teste de visão."],
+    [Utensils, "Preparo dos exames", "Se houver jejum ou descanso do ruído, avisamos na marcação."],
+    [
+      BellRing,
+      "Lembrete no WhatsApp",
+      "Marcando pelo Beto, dá para receber um aviso um dia antes.",
+    ],
+  ] as const;
+  return (
+    <section className="tela tela-media section-reveal" aria-labelledby="cidade-antes">
+      <div className="container">
+        <h2 id="cidade-antes">Antes de vir à unidade de {c.nome}.</h2>
+        <CartoesIcone itens={itens} />
+      </div>
+    </section>
+  );
+}
+
+function ServicosNaCidade({ cidade: c }: { cidade: Cidade }) {
+  return (
+    <section className="tela section-reveal" aria-labelledby="cidade-servicos">
+      <div className="container">
+        <div className="tela-topo">
+          <h2 id="cidade-servicos">O que a sua empresa resolve em {c.nome}.</h2>
         </div>
         <ul className="cidade-servicos">
           {serviceTabs.map((s, n) => {
@@ -150,9 +236,14 @@ function ServicosNaCidade({ cidade: c }: { cidade: Cidade }) {
             return (
               <li key={s.id} className="reveal-item" style={{ "--i": n } as CSSProperties}>
                 <Link to="/servicos/$servico" params={{ servico: s.id }}>
-                  <Icone size={26} aria-hidden="true" />
+                  <span className="icone-turquesa">
+                    <Icone size={24} aria-hidden="true" />
+                  </span>
                   <strong>{s.title}</strong>
-                  <span>{RESUMO[s.id]?.linha}</span>
+                  <span>
+                    {RESUMO[s.id]?.linha}
+                    <small>{s.cards.map((k) => k.title).join(" · ")}</small>
+                  </span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </li>
@@ -167,10 +258,21 @@ function ServicosNaCidade({ cidade: c }: { cidade: Cidade }) {
 function ComoChegar({ cidade: c }: { cidade: Cidade }) {
   const u = unidadeDaCidade(c);
   const mapa = mapaDaCidade(c);
+  // O mapa do Google só carrega quando a pessoa pede (nada é enviado a ele antes disso)
+  const [verMapa, setVerMapa] = useState(false);
   return (
     <section className="tela tela-forte section-reveal" aria-labelledby="cidade-local">
       <div className="container sc-grade">
-        <MapaEstado cidade={c} />
+        {verMapa ? (
+          <iframe
+            className="cidade-mapa"
+            title={`Mapa da unidade de ${c.nome}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(`${u.endereco}, ${c.nome} - ${c.uf}`)}&output=embed`}
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        ) : (
+          <MapaEstado cidade={c} />
+        )}
         <div>
           <h2 id="cidade-local">A unidade de {c.nome}.</h2>
           <ul className="sc-lista">
@@ -226,9 +328,14 @@ function ComoChegar({ cidade: c }: { cidade: Cidade }) {
             >
               <MessageCircle size={18} aria-hidden="true" /> Falar com esta unidade
             </a>
+            {mapa && !verMapa && (
+              <button type="button" className="text-link" onClick={() => setVerMapa(true)}>
+                <MapPinned size={16} aria-hidden="true" /> Ver o mapa aqui
+              </button>
+            )}
             {mapa && (
               <a className="text-link" href={mapa} target="_blank" rel="noopener noreferrer">
-                <Navigation size={16} aria-hidden="true" /> Abrir no mapa
+                <Navigation size={16} aria-hidden="true" /> Traçar rota
               </a>
             )}
           </div>

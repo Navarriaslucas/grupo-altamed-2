@@ -41,7 +41,10 @@
 - [x] Página de cada cidade, menu Unidades e unidades no começo do Início.
 - [x] Proposta em quatro etapas com a unidade escolhida e página Exame admissional.
 - [x] Início mais curto (Beto e OrkeSSTra na mesma tela).
-- [ ] Endereço de Campinas, Valinhos e Blumenau e horário das quatro unidades (`units` em src/lib/site-seo.ts).
+- [x] Cabeçalho verde com detalhes em turquesa; serviços com ícones, explicações e fotos.
+- [x] Endereço de Campinas, São Paulo e Valinhos (vindos do OrkeSSTra) e exames por unidade.
+- [ ] Endereço de Blumenau, lista de exames de Blumenau e horário das quatro unidades (`units` em src/lib/site-seo.ts e src/lib/exames.ts).
+- [ ] Revisão técnica dos textos de src/lib/servico-explica.ts e dos prazos em GUIAS.
 - [ ] Depoimentos reais autorizados (src/lib/depoimentos.ts).
 - [ ] Código do Google Analytics 4 (MEDICAO_ID em src/lib/medicao.ts) para ligar a medição.
 - [ ] Revisão médica da página Exame admissional.
